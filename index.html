@@ -1,0 +1,2383 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>窟行光枢 · 敦煌莫高窟全程参观</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#09191a;--gold:#edb671;--bone:#fff0d9;--dim:#cbbc9f;--edge:#ebc88a33;--serif:"Songti SC","STSong","SimSun",serif;color-scheme:dark}
+body{margin:0;background:radial-gradient(ellipse at center,#203636,#041011 74%);color:var(--bone);font:14px/1.5 "PingFang SC","Microsoft Yahei",sans-serif}
+button,a{font:inherit;cursor:pointer;border:0;background:none;color:inherit;text-decoration:none;padding:0;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+svg{width:1.48em;height:1.48em;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.55;flex-shrink:0}
+button,.flex,header,nav,.row,.line{display:flex;align-items:center;justify-content:center;gap:6px}
+main{margin:auto;max-width:500px;background:var(--ink);min-height:660px;height:100vh;height:100dvh;display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;box-shadow:0 0 50px #0005;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+header{padding:0 5%;height:clamp(53px,7.6vh,76px);flex:none;position:relative;z-index:2;gap:12px}
+.brand{font:600 21px var(--serif);letter-spacing:.09em;display:flex;align-items:center;gap:8px;margin-right:auto}
+.brand svg{color:var(--gold);width:30px;height:33px;stroke-width:1.1}
+.brand small{font:12px 'Microsoft Yahei',sans-serif;color:var(--dim);letter-spacing:.13em;border-left:1px solid var(--edge);padding-left:10px}
+#choose{font-size:13px;letter-spacing:.06em;border:1px solid var(--edge);border-radius:22px;padding:7px 11px}
+#choose svg{width:13px;height:13px}
+#bookmark{color:var(--gold);width:30px;height:40px}
+#bookmark.on svg{fill:currentColor}
+#scene{flex:1;position:relative;min-height:215px;isolation:isolate;overflow:hidden;touch-action:none;background:radial-gradient(ellipse at 50% 40%,#243f3e,var(--ink) 75%);cursor:crosshair}
+#photo,#surface,#diagram,#clip{position:absolute;width:100%;height:100%;top:0;left:0;pointer-events:none}
+#photo{width:auto;height:auto;max-width:none}
+#diagram{display:none}
+#clip{object-fit:contain;background:#071516}
+#scene:after{position:absolute;inset:0;content:'';background:linear-gradient(180deg,var(--ink) 0%,#09191a9c 14%,transparent 38%,transparent 70%,#09191a90 89%,var(--ink));pointer-events:none}
+#scene.science:after{background:linear-gradient(180deg,var(--ink),transparent 18%,transparent 90%,var(--ink))}
+.heading{position:absolute;left:6%;top:3%;pointer-events:none;z-index:2;text-shadow:0 2px 9px #041011a8}
+#where{font-size:12px;letter-spacing:.18em;color:#f4c88d;display:flex;align-items:center;gap:10px}
+#where:before{content:"";display:block;width:21px;height:1px;background:var(--gold)}
+h1,h2,h3,p{margin:0}
+h1{font:500 clamp(27px,7.9vw,38px)/1.25 var(--serif);letter-spacing:.09em;margin-top:6px}
+#bar{position:absolute;top:22%;height:65%;width:1px;z-index:3;background:linear-gradient(transparent,#ffe6b8 18%,#ffe6b8 87%,transparent);box-shadow:0 0 8px #33221188;pointer-events:none}
+#bar span{position:absolute;top:65%;left:50%;transform:translate(-50%,-50%);border:1px solid #ffe6b8;width:31px;height:31px;border-radius:50%;background:#132321ad;display:grid;place-items:center;color:#fff2de;backdrop-filter:blur(5px)}
+#caption{position:absolute;bottom:4%;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.06em;z-index:3;text-shadow:0 1px 5px #000;pointer-events:none}
+#caption span:last-child{color:#ffda9e}
+#lens{position:relative;margin:0 6%;height:clamp(34px,5.2vh,57px);flex:none;touch-action:none;cursor:ew-resize}
+#thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.88}
+#window{height:100%;position:absolute;border:1.5px solid #ffe3ad;box-shadow:0 0 0 800px #03121491}
+#window:before,#window:after{content:'';position:absolute;height:12px;border:1.5px solid #ffe4b6;border-radius:4px;left:-2px;top:calc(50% - 7px)}
+#window:after{left:auto;right:-2px}
+#mini{overflow:hidden;position:absolute;inset:0;border-radius:4px}
+#scrub{height:100%;display:flex;align-items:center;gap:12px;color:var(--dim);font-size:12px;white-space:nowrap}
+input{appearance:none;height:2px;background:#e7c88c55;flex:1;min-width:45px;cursor:ew-resize}
+input::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border:3px solid var(--ink);border-radius:50%;background:#ffcc84;box-shadow:0 0 0 1px var(--gold)}
+#modes{margin:0 5%;height:clamp(51px,7.8vh,76px);flex:none;gap:0;border-bottom:1px solid var(--edge)}
+#modes button{position:relative;flex:1;height:100%;font-size:14px;color:var(--dim);white-space:nowrap}
+#modes button:last-child{flex:1.33}
+#modes button.on{color:var(--gold)}
+#modes button.on:after{position:absolute;bottom:-1px;left:13%;width:74%;height:2px;background:var(--gold);content:'';box-shadow:0 -3px 12px #edb67166}
+article{padding:clamp(12px,2.2vh,26px) 6% 0;flex:none}
+.line{font-size:11px;letter-spacing:.13em;color:var(--gold);justify-content:space-between}
+.line button{color:var(--dim);letter-spacing:.05em}
+.line svg{width:15px}
+h2{font:600 clamp(17px,4.9vw,22px)/1.4 var(--serif);letter-spacing:.025em;margin:7px 0}
+article p{font-size:clamp(13px,3.55vw,15px);text-align:justify;color:#d8d1bd;line-height:1.78;min-height:5.34em}
+#player{padding:0 6%;height:clamp(58px,8.6vh,82px);flex:none;gap:10px}
+#play{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#132422;flex-shrink:0}
+#play svg{width:17px;fill:currentColor}
+#steps{flex:1;gap:4px}
+#steps button{height:44px;flex:1;position:relative}
+#steps button:before,#steps button i{content:'';position:absolute;background:#d3be943d;height:3px;left:0;width:100%;border-radius:4px}
+#steps button i{background:var(--gold)}
+#prev,#next{height:40px;padding:0 3px;font-size:13px;white-space:nowrap}
+#next{color:var(--gold)}
+#player #next svg{width:18px}
+nav{height:clamp(52px,7.8vh,84px);border-top:1px solid var(--edge);flex:none;position:relative;z-index:6;background:var(--ink)}
+nav button{flex:1;color:var(--dim);height:100%;font-size:13px;letter-spacing:.08em;gap:8px}
+nav button.on{color:var(--gold)}
+#panel{position:absolute;inset:0;bottom:calc(clamp(52px,7.8vh,84px) + env(safe-area-inset-bottom));z-index:5;overflow:auto;background:var(--ink);padding:calc(20px + env(safe-area-inset-top)) 6% 32px}
+.row{justify-content:space-between}
+#panel h2{font:normal 27px var(--serif)}
+#panel p{color:var(--dim);font-size:14px;line-height:1.85;margin:10px auto 18px}
+#panel h3{font-size:14px;color:var(--gold);font-weight:400;margin:22px 0 10px;letter-spacing:.12em}
+.list{width:100%;display:flex;align-items:center;gap:16px;text-align:left;padding:13px 0;border-bottom:1px solid var(--edge)}
+.list img{width:27%;height:66px;object-fit:cover;border-radius:4px}
+.list b{font:500 18px var(--serif);display:block;letter-spacing:.025em;margin-top:6px}
+.list small{font-size:12px;color:var(--gold);letter-spacing:.07em}
+.list svg{margin-left:auto;color:var(--dim)}
+.cover{display:block;width:100%;max-height:38vh;object-fit:contain;margin:22px auto;background:#051112}
+.primary{width:100%;padding:13px;background:var(--gold);border-radius:32px;color:var(--ink);margin:18px 0}
+#panel a{display:block;color:var(--gold);padding:13px 0;border-bottom:1px solid var(--edge)}
+#toast{position:absolute;top:13%;align-self:center;z-index:9;padding:9px 18px;border:1px solid var(--edge);color:var(--bone);border-radius:40px;background:#09191aee;pointer-events:none;font-size:13px}
+[hidden]{display:none!important}
+@media(max-height:740px){#modes{height:47px}article{padding-top:10px}article p{line-height:1.6;min-height:4.8em;font-size:13px}h2{margin:4px 0}h1{font-size:26px}#player{height:54px}#lens{height:30px}nav{height:52px}#panel{bottom:52px}#scene{min-height:190px}}
+@media(max-width:360px){#modes button{font-size:12px;gap:3px}.brand small{display:none}#caption{font-size:10px}#modes svg{width:17px}}
+#full{position:absolute;right:5.5%;top:6%;color:var(--bone);border:1px solid #ffe1a744;z-index:3;background:#08191888;border-radius:50%;width:35px;height:35px}
+#viewer{position:absolute;inset:0;z-index:10;background:#071415;display:flex;flex-direction:column;padding:24px 0;gap:14px}
+#viewer .row{padding:0 6%;font:20px var(--serif)}#viewer p{font-size:12px;color:var(--dim);text-align:center}
+#scroll{flex:1;overflow:auto;display:grid;align-items:center}#whole{display:block;width:100%;cursor:zoom-in;touch-action:pan-x pan-y}
+#viewer button{min-height:38px}#scene:has(#full:not([hidden])){cursor:crosshair}
+@media(max-width:375px){#full{width:30px;height:30px}#question{font-size:16px}h1{font-size:24px}}
+@media(max-height:690px){#player{height:50px}header{height:48px}main{min-height:655px}#question{font-size:16px}article p{font-size:12px}#where{font-size:11px}#heading{top:1%}h1{font-size:22px}}
+#meshPane{display:flex;flex:1;flex-direction:column;min-height:0;padding:0 0 8%}
+#meshCanvas{touch-action:none;flex:1;min-height:0;width:100%;background:radial-gradient(ellipse,#23433e,#071415 73%);cursor:grab}
+#meshTabs button{font-size:14px;color:var(--dim);padding:0 16px;border-bottom:1px solid var(--edge)}
+#meshTabs .on{color:var(--gold);border-color:var(--gold)}
+#meshTools{padding:18px 6% 0}
+#meshTools .flex{gap:16px;margin-bottom:12px}
+#meshTools button{border:1px solid var(--edge);font-size:13px;padding:0 20px;border-radius:27px;color:var(--gold)}
+#fallback{width:100%;margin:auto}
+
+:root{--paper:#faf4e7;--green:#123e3d;--red:#aa422a;--grey:#626558;--rule:#d8cdb8;--serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;--art:url("assets/4e8ad21be16880f5fe19.webp")}
+main{container-type:inline-size}
+body:has(#journey:not([hidden])) main{min-height:0}
+#journey,#sheet{color-scheme:light;color:var(--green);background:var(--paper)}
+#journey{position:absolute;inset:0;display:flex;flex-direction:column;z-index:12;padding-top:env(safe-area-inset-top)}
+#journeyBody{flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;min-height:0}
+.jh{height:54px;padding:0 5.5%;justify-content:space-between}
+.jbrand{display:flex;align-items:center;font:700 18px var(--serif);letter-spacing:.11em;gap:7px;min-height:44px}
+.jbrand svg{color:var(--red);width:25px;height:25px}
+#journeyStatus{display:flex;align-items:center;gap:7px;font-size:12px;color:#76442d;letter-spacing:.07em}
+#journeyStatus i{width:7px;height:7px;transform:rotate(45deg);background:#bb5132}
+#journeyNav{height:calc(65px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fffaf0;border-color:var(--rule);gap:0}
+#journeyNav button{flex-direction:column;gap:3px;color:#505d54;font-size:12px}
+#journeyNav svg{width:23px;height:23px}
+#journeyNav [aria-current=page]{color:var(--red);font-weight:bold}
+#journeyNav [aria-current=page] svg{stroke-width:1.75;fill:#d36d4125}
+.poster{height:67cqw;background:var(--art) center calc(100% + 3cqw) /100% auto no-repeat;padding:5.7cqw 0 0 5.5%}
+.poster h1{display:flex;align-items:center;gap:1.9cqw;font-size:11.5cqw;letter-spacing:.04em;font-weight:800;line-height:1.21;margin:0}
+.poster span{font:600 3cqw/1.35 var(--serif);color:var(--paper);writing-mode:vertical-rl;letter-spacing:.16em;background:#b2472f;border-radius:3px;padding:.9cqw .48cqw .5cqw;transform:rotate(3deg)}
+.poster p{font:600 2.45cqw Georgia,serif;letter-spacing:.55cqw;margin:2.4cqw 0 0 .7cqw}
+#journeyTicket{padding:0 5% 1px;background:linear-gradient(to bottom,var(--green) 0 36%,transparent 36%)}
+.ticket{background:#fffaf0;border-radius:12px;box-shadow:0 5px 16px #684e2620;position:relative}
+.tbar,.sec,.pageTitle,.stub,.jtype{display:flex;align-items:center;justify-content:space-between}
+.tbar{padding:11px 5.7% 0}
+.tbar b{font:700 19px var(--serif);letter-spacing:.06em}
+.tbar span{font:italic 16px Georgia;color:var(--red);letter-spacing:.08em}
+.jroute{padding:4px 2% 7px;display:grid;grid-template-columns:repeat(6,1fr)}
+.jstop{flex-direction:column;gap:7px;position:relative;min-height:48px;color:var(--grey);font-size:13px}
+.jstop:before{content:"";position:absolute;top:13px;height:1px;background:#d3bda2;left:0;right:0}
+.jstop:first-child:before{left:50%}.jstop:last-child:before{right:50%}
+.jstop i{display:block;width:8px;height:8px;border-radius:50%;border:1px solid #aa8965;background:#fffaf0;position:absolute;top:9px}
+.jstop{padding-top:20px}
+.jstop.active{color:var(--red);font-weight:700}
+.jstop.active i{background:var(--red);border:0;box-shadow:0 0 0 3px #fffaf0,0 0 0 4px var(--red)}
+.stub{gap:10px;border-top:1px dashed #d2bea1;padding:11px 5.7% 13px;position:relative}
+.stub:before,.stub:after{content:'';position:absolute;top:-7px;left:-7px;width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.stub:after{left:auto;right:-7px}
+.stub h2{margin:0 0 4px;font-family:inherit;font-size:16px}
+.stub p{font-size:13px;line-height:1.65;color:#5a6056}
+.ticketGo{flex-shrink:0;flex-direction:column;color:var(--red);font-size:12px;gap:4px}
+.ticketGo svg{width:39px;height:39px;border-radius:50%;padding:8px;background:var(--red);color:#fff7e2}
+.jpage{padding:0 5.5% 28px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);margin:8px -3% 4px}
+.quick button{font-size:13px;flex-direction:column;min-height:63px;gap:7px}
+.quick svg{width:24px;height:24px}
+.quick button:last-child svg{color:var(--red)}
+.sec{margin:6px 0 7px;min-height:44px}
+.sec h2,.stopCard h2,#sheet h2{font:700 21px/1.5 var(--serif);margin:0;letter-spacing:.05em}
+.sec h2{display:flex;align-items:center;gap:9px}
+.sec h2:before{content:'';width:8px;height:8px;background:var(--red);transform:rotate(45deg);box-shadow:0 0 0 2px var(--paper),0 0 0 3px #b66442;margin:0 4px}
+.jl{color:var(--red);font-size:13px;min-height:44px;gap:3px}
+.jl svg{width:16px}
+.featured,.folio{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.featured button,.jcave{position:relative;display:block;text-align:left;overflow:hidden;border-radius:8px}
+.featured button{height:32cqw;color:#fff4dc;padding:0 8% 8%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:3px}
+.featured img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.featured button:before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 19%,#0b1514df);z-index:1}
+.featured span,.featured strong{z-index:1;position:relative;font-size:12px}
+.featured strong{font:600 4.3cqw var(--serif)}
+.pageTitle{margin:15px 0 24px;align-items:baseline}
+.pageTitle h1{margin:0;font:700 8cqw/1.4 var(--serif);letter-spacing:.04em}
+.pageTitle span,.fine{color:var(--grey);font-size:12px}
+.fine{line-height:1.8;margin:17px 0 4px}
+.filters{display:flex;gap:3%;margin:-8px 0 20px}
+.filters button{flex:1;min-height:44px;border-bottom:1px solid var(--rule)}
+.filters [aria-pressed=true]{color:var(--red);border-bottom:2px solid;font-weight:600}
+.folio{row-gap:20px}
+.jcave{border-radius:0}
+.jcave img{width:100%;height:34cqw;display:block;object-fit:cover;border-radius:6px}
+.jcave small,.jcave b,.jcave em{display:block;margin-top:6px;font-style:normal}
+.jcave small{color:var(--red);font-size:12px;margin-top:10px}
+.jcave b{font:650 4.45cqw/1.35 var(--serif);margin-top:4px}
+.jcave em{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--grey)}
+
+
+
+
+
+
+
+
+
+
+
+.stopCard{margin-top:16px;border-bottom:1px solid var(--rule);padding:0 0 16px;display:grid;grid-template-columns:1fr auto;align-items:center}
+.stopCard p{grid-column:span 2;color:#515d53;margin-top:7px;line-height:1.7}
+.stopCard small{color:var(--red);font-size:13px}
+.stopCard h2{font-size:19px}
+.stopCard~.quick{margin-top:0}
+.memo,.busPic{background:var(--art) center 62%/cover;border-radius:8px;height:44cqw}
+.memo{padding:4%;background-position:center 36%;position:relative;isolation:isolate;overflow:hidden}
+.memo:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#f5e6ca,#f9ecd4da 29%,transparent 63%);z-index:-1}
+.memo h2{font-size:6.5cqw}.memo small,.memo p{font-size:13px}
+#journey .list{border-color:var(--rule)}
+#journey .list small{color:var(--red)}
+#journey .list b{font-size:16px}
+#journey .list svg{color:var(--green)}
+.help,.serviceRow,.jtype{width:100%;justify-content:flex-start;min-height:63px;font-size:16px;border-bottom:1px solid var(--rule);gap:15px}
+.help{background:#a54029;color:#fff6e3;border-radius:8px;padding:0 14px;margin-bottom:8px}
+.help svg:last-child,.serviceRow svg:last-child{margin-left:auto;width:17px}
+.jtype{justify-content:space-between}
+.jtype i{height:26px;width:46px;background:#877f6f;border-radius:16px;padding:3px}
+.jtype i:before{content:'';display:block;width:20px;height:20px;background:white;border-radius:50%}
+.jtype[aria-pressed=true] i{background:var(--green)}
+.jtype[aria-pressed=true] i:before{margin-left:auto}
+#sheet{border:0;width:min(94%,460px);border-radius:18px;padding:20px 6% 25px;padding-inline:min(6%,27px);max-height:88dvh}
+#sheet::backdrop{background:#071d1ccc}
+#sheet .row button,#panel .row button,#viewer .row button{width:44px;height:44px}
+#sheet p{line-height:1.8;margin:14px 0}
+#sheet label{display:flex;min-height:57px;align-items:center;border-bottom:1px solid var(--rule);gap:10px}
+#sheet input{appearance:auto;flex:none;width:19px;min-width:19px;height:19px;accent-color:var(--green)}
+.solid,.speech button{background:var(--green);color:var(--paper);min-height:48px;width:100%;border-radius:7px;margin-top:16px}
+.speech{display:flex;gap:10px}
+.speech button{margin:0}
+.speech button:first-child{background:var(--red)}
+.busPic{height:clamp(124px,24vh,240px);margin:10px 0 16px}
+.type-large :is(.fine,.stub p,.stopCard p,.jstop,.serviceRow,.quick button,.jcave small,#sheet p,#sheet label,#panel p,#answer){font-size:16px}
+
+/* A full-height visual workspace is entered only when a visitor asks for experiments. */
+.labPage{min-height:100%;background:#080d14;color:#e9f0f5;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.labHead{height:52px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 5%;border-bottom:1px solid #25323d;color:#b8c5cf}
+.labHead button{justify-content:flex-start;font-size:12px}
+.labHead i{justify-self:end;font:10px Consolas,monospace;color:#71dfe7;font-style:normal}
+.labFilm{height:clamp(245px,43dvh,460px);position:relative;overflow:hidden;background:#05090d}
+.labFilm video{width:100%;height:100%;object-fit:cover;object-position:center 44%;filter:saturate(.76) contrast(1.03)}
+.labFilm:after{position:absolute;inset:45% 0 0;content:'';background:linear-gradient(transparent,#080d14e8);pointer-events:none}
+.labFilm>span{position:absolute;left:5.5%;bottom:17px;z-index:2;font-size:12px;letter-spacing:.07em;color:#eff3f5}
+.labFilm>button{position:absolute;right:5%;bottom:8px;z-index:2;border:1px solid #dcecf966;border-radius:50%;width:44px;height:44px;background:#0b141bbd;color:#edf7f7;font-size:17px}
+.labContent{padding:0 5.5% 12px}
+.labTitle{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:16px 0 10px}
+.labTitle h1{font:600 clamp(20px,5.5vw,26px)/1.3 "Microsoft Yahei",sans-serif;letter-spacing:.025em;margin:0;color:#f0f3f5}
+.labTitle>span{font-size:10px;color:#8c9da9;white-space:nowrap}
+.labGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.labTile{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:160px;overflow:hidden;text-align:left;padding:12px;border:1px solid #d8e4ed1c;border-radius:5px;background:#101924;isolation:isolate}
+.labTile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72;filter:saturate(.68);z-index:-2}
+.labTile:after{position:absolute;content:'';inset:0;background:linear-gradient(180deg,#07111a09 5%,#07111a1f 30%,#07111ae8 100%);z-index:-1}
+.labTile b{font-size:15px;line-height:1.3;font-weight:600;color:#f2f5f6}
+.labTile small{font-size:10px;line-height:1.45;color:#bdc9d0;margin-top:4px}
+.labTileNo{position:absolute;top:10px;left:11px;font:11px Consolas,monospace;color:#8ee4e8;letter-spacing:.1em}
+.labTile i{position:absolute;right:10px;bottom:12px;font-size:18px;color:#8be6e8;font-style:normal}
+.labTile--wide{grid-column:1/-1;min-height:clamp(170px,29vw,290px)}
+.labTile--wide img{object-position:center 39%}
+.labFoot{margin:13px 0 0;color:#8293a0;font-size:10px;line-height:1.5}
+@media(min-width:560px){.labGrid{grid-template-columns:repeat(3,1fr)}.labTile--wide{grid-column:span 2;grid-row:span 2;min-height:330px}.labTile{min-height:160px}}
+@media(prefers-reduced-motion:reduce){.labFilm video{animation:none}}
+.type-large #answer{max-height:16vh;overflow-y:auto;min-height:0;line-height:1.65}
+#choose,#bookmark,#play,#full{min-width:44px;min-height:44px}
+#info{position:relative}#info:after{content:'';position:absolute;inset:-12px -4px}
+#journey :focus-visible,#sheet :focus-visible{outline:2px solid #aa422a;outline-offset:-2px}
+#journey button:active{opacity:.74}
+#journey[hidden]~dialog{display:none}
+.brand{font-size:17px;gap:5px;letter-spacing:.06em}
+.brand svg{width:24px}
+#choose{padding:5px 9px}
+#panel .cover{border-radius:5px}
+#panel .primary{border-radius:7px}
+#panel .primary+button{min-height:44px}
+@media(max-width:350px){.brand{font-size:15px}header{gap:6px}.ticketGo{font-size:11px}.pageTitle span{font-size:11px}.stopCard h2{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){
+ .jpage,.stub,.poster,#sheet[open]{animation:arrive .24s ease-out}
+ @keyframes arrive{from{transform:translateY(4px);opacity:.45}to{transform:none;opacity:1}}
+}
+
+#journey .poster{position:relative}
+#journey .poster:before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,var(--paper),transparent 5%,transparent 93%,var(--green) 100%)}
+#journeyNav button,#journey .quick button,.filters button{letter-spacing:.03em}
+#journey .featured button:first-child img{object-position:center 34%}
+#journey .featured button{padding-bottom:7%}
+@container(max-width:375px){.featured button{height:30cqw}.stub p{font-size:12px}.sec{margin:4px 0}.quick{margin-top:5px}}
+#full{gap:4px}
+#meshTools button{min-height:44px}
+#sheet:focus{outline:none}
+@media(min-width:600px){main{max-width:min(500px,max(380px,47vh))}}
+
+:root{--paper:#080e17;--green:#e8edf3;--red:#69e3ef;--grey:#94a3b4;--rule:#202d3b;--serif:"Segoe UI","Microsoft Yahei",sans-serif;--cyan:#70e7ed;--gold:#c8aa72}
+body:has(#journey:not([hidden])){background:#080e17;color:#eaf0f6}
+#journey,#sheet{color-scheme:dark;color:#e8edf3;background:#080e17}
+#journey{background:radial-gradient(ellipse at 76% 2%,#18303a 0%,#0b1521 34%,#080e17 77%)}
+.jh{height:58px;padding:0 6%;border-bottom:1px solid #a9d9e41a;background:#09111bdc;backdrop-filter:blur(14px)}
+.jbrand{font:650 16px/1.2 "Segoe UI","Microsoft Yahei",sans-serif;letter-spacing:.13em;color:#eef4f7}
+.jbrand svg{color:var(--cyan)}
+#journeyStatus{color:#a8bbc7;font-size:10px;letter-spacing:.11em}
+#journeyStatus i{width:6px;height:6px;border-radius:50%;transform:none;background:#d5ae68;box-shadow:0 0 9px #d5ae6870}
+#journeyNav{height:calc(66px + env(safe-area-inset-bottom));background:#09111bf2;border-top:1px solid #a9d9e420;backdrop-filter:blur(18px)}
+#journeyNav button{font-size:10px;letter-spacing:.08em;color:#8493a2;gap:4px}
+#journeyNav svg{width:20px;height:20px}
+#journeyNav [aria-current=page]{color:var(--cyan);font-weight:650}
+#journeyNav [aria-current=page] svg{stroke-width:1.6;fill:#70e7ed14}
+#journeyBody{scrollbar-color:#263b49 transparent}
+.heroModel{height:clamp(420px,106cqw,575px);position:relative;overflow:hidden;background:#101921;color:#f2f5f6}
+.heroModel>img{width:100%;height:100%;object-fit:cover;object-position:50% 48%;position:absolute;inset:0;filter:saturate(.79) brightness(.84)}
+.heroShade{position:absolute;inset:0;background:linear-gradient(90deg,#07111af2 0%,#07111aba 46%,#07111a32 100%),linear-gradient(0deg,#080e17 0%,transparent 31%)}
+.heroOver{position:absolute;left:7%;right:6%;top:16%}
+.eyebrow{font-size:9px;letter-spacing:.16em;color:#91a4b2;display:flex;align-items:center;gap:8px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px #70e7ed90}
+.eyebrow span{margin-left:auto;color:#aec1c9;font-variant-numeric:tabular-nums}
+.heroKicker{margin:clamp(44px,16cqw,72px) 0 10px;color:#9db1bb;font-size:12px;letter-spacing:.12em}
+.heroOver h1{font-size:clamp(34px,9.4cqw,43px);line-height:1.28;letter-spacing:.025em;font-weight:500;margin:0;color:#f5f4ef}
+.heroOver h1 em{font-style:normal;color:#d7c59c}
+.heroSub{font-size:12px;letter-spacing:.08em;color:#b6c1c3;margin:17px 0 24px}
+.heroCTA,.modelPrimary{min-height:45px;padding:0 17px;background:#72e3e8;color:#061318;border-radius:3px;font-size:12px;letter-spacing:.04em;font-weight:700;gap:22px}
+.heroCTA span{font-size:17px}
+.heroFoot{position:absolute;bottom:16px;left:7%;right:7%;display:flex;justify-content:space-between;color:#91a0a9;font-size:9px;letter-spacing:.1em;border-top:1px solid #d1e2e41c;padding-top:10px}
+#journeyTicket{padding:0 5% 1px;background:linear-gradient(transparent,#080e17 7%)}
+.ticket{background:linear-gradient(145deg,#111e2a,#0d1721);border:1px solid #9cc1d01f;border-radius:8px;box-shadow:0 12px 28px #0004;overflow:hidden}
+.tbar{padding:13px 5.7% 0}.tbar b{font:600 15px "Segoe UI","Microsoft Yahei",sans-serif;letter-spacing:.06em;color:#e5edf0}.tbar span{font:11px "Segoe UI",sans-serif;color:#82dce5;font-style:normal}
+.jroute{padding:2px 2% 7px}.jstop{font-size:11px;color:#81909e;min-height:45px}.jstop:before{background:#344350}.jstop i{background:#101a24;border-color:#607582}.jstop.active{color:#87e6ec}.jstop.active i{background:#70e7ed;box-shadow:0 0 0 3px #111c27,0 0 0 4px #70e7ed}
+.stub{border-top:1px solid #9db2be1d;padding:10px 5.7% 13px}.stub:before,.stub:after{display:none}.stub h2{font-size:14px;color:#e7edf0}.stub p{font-size:11px;color:#9babb8;margin:2px 0}.ticketGo{color:#74dce4;font-size:10px}.ticketGo svg{width:34px;height:34px;padding:7px;background:#13303a;color:#76e5ed;border:1px solid #70e7ed3b;border-radius:4px}
+.jpage{padding:2px 6% 28px}.quick{margin:11px -2% 10px}.quick button{color:#bdc9d0;font-size:10px;min-height:61px;gap:6px}.quick svg{color:#7bdfe7;width:20px;height:20px;stroke-width:1.35}.quick button:last-child svg{color:#d5b879}
+.sec{margin:13px 0 8px;min-height:39px}.sec h2,.stopCard h2,#sheet h2{font:600 17px/1.45 "Segoe UI","Microsoft Yahei",sans-serif;letter-spacing:.015em;color:#e4eaed}.sec h2:before{width:5px;height:17px;transform:none;background:#70e7ed;box-shadow:none;margin:0 5px 0 0}.jl{font-size:11px;color:#81dfe7}.jl svg{width:14px}
+.modelEntry{width:100%;display:flex;text-align:left;align-items:stretch;background:#101b26;border:1px solid #a9d6df22;border-radius:6px;overflow:hidden;margin:9px 0 18px;min-height:133px}.modelThumb{width:38%;position:relative;flex:none;overflow:hidden}.modelThumb img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;filter:brightness(.81) saturate(.74)}.modelThumb i{position:absolute;left:8px;bottom:8px;font-style:normal;font-size:7px;letter-spacing:.1em;color:#9aebed;background:#09151ccf;padding:4px 5px}.modelInfo{padding:14px 10px 12px 13px;display:flex;flex-direction:column;justify-content:center;gap:7px}.modelInfo small{font-size:9px;color:#8cdfe5;letter-spacing:.1em}.modelInfo b{font-size:14px;line-height:1.5;font-weight:550;color:#e9eff1}.modelInfo em{font-style:normal;color:#91a0ad;font-size:9px;line-height:1.55}
+.featured,.folio{gap:9px}.featured button,.jcave{border-radius:4px;background:#101b25}.featured button{height:34cqw;padding:0 8% 7%}.featured img{filter:saturate(.72) brightness(.79)}.featured button:before{background:linear-gradient(transparent 5%,#08111ae8)}.featured span{color:#bdcbd1;font-size:9px;letter-spacing:.04em}.featured strong{font:550 13px/1.35 "Segoe UI","Microsoft Yahei",sans-serif}.fine{color:#8493a1;font-size:10px;line-height:1.7}.featured{margin-bottom:9px}
+.pageTitle{margin:18px 0 20px}.pageTitle h1{font:550 25px/1.35 "Segoe UI","Microsoft Yahei",sans-serif;letter-spacing:.01em;color:#eaf0f3}.pageTitle span{font-size:10px;color:#8fa0ad}.filters{margin:-6px 0 15px}.filters button{font-size:11px;color:#9aaab4;border-color:#293742}.filters [aria-pressed=true]{color:#75e0e7;border-color:#70e7ed;font-weight:550}.folio{row-gap:14px}.jcave img{height:31cqw;border-radius:3px;filter:saturate(.75)}.jcave small{color:#88dfe5;font-size:9px}.jcave b{font:550 13px/1.35 "Segoe UI","Microsoft Yahei",sans-serif;color:#e5ecef}.jcave em{font-size:9px;color:#96a3ad}
+.stopCard{border-color:#23323d}.stopCard small{color:#78dfe7;font-size:10px}.stopCard h2{font-size:15px}.stopCard p{font-size:11px;color:#9aaab4}.stopCard .jl{font-size:10px}
+.memo{border:1px solid #a9d6df22;border-radius:5px;filter:saturate(.7)}.memo:before{background:linear-gradient(90deg,#08111a,#08111ad9 43%,transparent)}.memo h2{font-size:20px}.memo small,.memo p{font-size:10px}.help{background:#432c23;color:#eed5bc;border:1px solid #d5a56850;border-radius:4px}.serviceRow,.jtype{border-color:#263540;color:#d6dfe3;font-size:13px}.serviceRow>svg:first-child{color:#76dce5}.jtype i{background:#34434d}.jtype[aria-pressed=true] i{background:#14636a}
+#sheet{border:1px solid #31404c;border-radius:9px;background:#101a24;color:#e7edf0}#sheet::backdrop{background:#030810c9;backdrop-filter:blur(5px)}#sheet p{font-size:13px;color:#b5c0c7;line-height:1.75}#sheet label{border-color:#283640}#sheet input{accent-color:#68dce5}.solid,.speech button{background:#68dce5;color:#071419;border-radius:4px}.speech button:first-child{background:#273c46;color:#d5e4e7}.busPic{border-radius:4px}.type-large :is(.fine,.stub p,.stopCard p,.jstop,.serviceRow,.quick button,.jcave small,#sheet p,#sheet label,#panel p,#answer){font-size:15px}
+#journey :focus-visible,#sheet :focus-visible{outline:2px solid #72e3e8;outline-offset:2px}#journey button:active{opacity:.78}
+
+.modelPage{min-height:100%;padding:0 5.5% 24px;background:linear-gradient(155deg,#0e1a26,#080e17 48%)}.modelToolbar{height:49px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #a9d6df1c}.modelToolbar button{min-height:44px;font-size:10px;color:#a5b4be;letter-spacing:.03em}.modelToolbar span{font-size:11px;color:#e0e9eb}.modelToolbar i{font-style:normal;color:#75dfe6;margin-left:5px;font-variant-numeric:tabular-nums}.modelSteps{display:flex;gap:3px;margin:13px 0 11px}.modelSteps button{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:48px;padding:7px 6px;text-align:left;border:1px solid #a9d6df1b;border-radius:3px;color:#9aa9b4;font-size:9px}.modelSteps button i{font-size:8px;font-style:normal;color:#728490}.modelSteps button.active{background:#142732;border-color:#64d8e152;color:#bceff0}.modelSteps button.active i{color:#79e0e7}.modelStage{height:clamp(205px,57cqw,320px);position:relative;overflow:hidden;background:#121a20;border:1px solid #9bbbc41d;border-radius:4px}.modelVisual{width:100%;height:100%;object-fit:cover;display:block}.modelVideo{background:#070c12}.stageTag{position:absolute;left:10px;bottom:9px;font-size:8px;letter-spacing:.1em;color:#dbdedc;background:#07111bc7;border:1px solid #b9d4d822;padding:5px 7px;pointer-events:none}.modelCopy{padding:17px 2px 16px;border-bottom:1px solid #a9d6df1d}.modelCopy>small{font-size:9px;letter-spacing:.11em;color:#78dce5}.modelCopy h1{font-size:21px;font-weight:550;line-height:1.35;margin:7px 0;color:#ecf0f1}.modelCopy p{font-size:12px;line-height:1.8;color:#a1b0ba;margin:0 0 13px}.modelPrimary{font-size:11px;min-height:42px;border-radius:3px;padding:0 13px}.modelDisclosure{padding:13px 2px}.modelDisclosure b{font-size:10px;color:#c3aa79;letter-spacing:.04em}.modelDisclosure p{font-size:10px;line-height:1.75;color:#8797a2;margin:6px 0 0}
+@media(max-width:360px){.heroModel{height:clamp(420px,119cqw,545px)}.heroOver h1{font-size:33px}.modelInfo{padding-left:9px}.modelInfo b{font-size:12px}.modelSteps button{font-size:8px;padding:6px 4px}.modelToolbar button{font-size:9px}}
+@media(prefers-reduced-motion:no-preference){.heroModel img,.modelVisual{animation:modelFade .42s ease-out}@keyframes modelFade{from{opacity:.45;transform:scale(1.012)}to{opacity:1;transform:scale(1)}}}
+#panel .spaceAction{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:47px;margin:14px 0 7px;padding:0 12px;border:1px solid #70e7ed56;background:#10242d;color:#88e6ed;border-radius:4px;font-size:12px;text-align:left}
+#panel .spaceAction svg{width:17px}#panel .spaceBack{width:100%;min-height:43px;font-size:11px;color:#92a1ac}
+#panel .spaceModes{display:flex;align-items:center;gap:7px;margin:4px 0 12px}
+#panel .spaceModes button{min-height:37px;padding:0 11px;border:1px solid #a9d6df29;border-radius:3px;font-size:11px;color:#aab8c1}
+#panel .spaceModes button.active{color:#8de7eb;border-color:#62d6df;background:#142831}
+#panel .spaceModes span{margin-left:auto;font-size:7px;letter-spacing:.07em;color:#80919a}
+#panel .spaceStage{margin:0;position:relative;overflow:hidden;border:1px solid #a9d6df2b;border-radius:4px;background:#071019;aspect-ratio:3/2}
+#panel .spaceStage img{display:block;width:100%;height:100%;object-fit:contain}
+#panel .spaceStage figcaption{position:absolute;left:9px;bottom:9px;padding:5px 7px;border:1px solid #a9d6df25;background:#08131dcf;color:#b3c0c5;font-size:8px;letter-spacing:.08em}
+#panel .spaceTitle{margin:13px 0 5px;font-size:19px;font-weight:550;color:#eef2f3}
+#panel .spaceDesc{margin:0 0 12px;font-size:12px;line-height:1.75;color:#b0bec5}
+#panel .spaceNotice{padding:10px 11px;border-left:2px solid #c7a96b;background:#101a23}
+#panel .spaceNotice b{font-size:10px;color:#d0b677;letter-spacing:.04em}
+#panel .spaceNotice p{margin:5px 0 0;font-size:10px;line-height:1.65;color:#8f9da7}
+#panel .spaceEnter{margin-top:13px;min-height:45px;border-radius:3px}
+
+#journey .heroCTA{min-height:52px;padding:0 19px;background:#6fe3ec;color:#061318}
+.labWhole{position:relative;width:100%;height:clamp(125px,30vw,190px);overflow:hidden;text-align:left;background:#101b24}
+.labWhole img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 43%;filter:saturate(.8)}
+.labWhole:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#071019eb)}
+.labWhole span,.labWhole i{position:absolute;z-index:1;left:5.5%;bottom:28px;color:#f3f1e9;font-size:18px;font-weight:600;font-style:normal}
+.labWhole i{bottom:10px;font-size:10px;font-weight:400;color:#c3d1d3}
+.labGrid{gap:5px;background:#091017;padding-top:3px}
+.labTile{border:0;border-radius:0;min-height:clamp(124px,33vw,170px);padding:11px}
+.labTile--wide{min-height:clamp(170px,42vw,220px)}
+.labTile img{opacity:.85;filter:saturate(.72) contrast(1.06)}
+.labTile:after{background:linear-gradient(180deg,#07111a03 4%,#07111a05 41%,#07111aeb 100%)}
+.labTile b{font-size:17px}
+.labTile i{font-size:10px;left:11px;right:auto;bottom:8px;color:#b9c9cc}
+.labTile--structure img{filter:saturate(.58) contrast(1.1)}
+.labTile--structure:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,transparent 15%,#f4d29b70 16%,transparent 17%,transparent 29%,#f4d29b60 30%,transparent 31%,transparent 43%,#f4d29b50 44%,transparent 45%);mix-blend-mode:screen}
+.labTile--relief img{filter:grayscale(.75) sepia(.42) contrast(1.15)}
+.labTile--relief:before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(0deg,transparent 0 15px,#e9c78a12 16px 17px);mix-blend-mode:screen}
+.labTile--layers img{filter:saturate(.45) contrast(1.16)}
+.labTile--layers:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,transparent 22%,#e8c88b7d 22.5%,transparent 23%,transparent 34%,#e8c88b69 34.5%,transparent 35%,transparent 45%,#e8c88b50 45.5%,transparent 46%)}
+.labTileNo{font-family:inherit;letter-spacing:.02em;background:#07131d99;padding:2px 5px}
+.labFoot{padding:9px 0 0}
+#choose{min-height:38px}
+@media(max-width:360px){.labTile{min-height:128px}.labTile--wide{min-height:155px}.labTile b{font-size:15px}.labTile i{font-size:9px}}
+.guidePage{padding:0 5% 28px}
+.guidePage .pageTitle{align-items:center;margin:10px 0 12px}
+.guidePage .pageTitle h1{font-size:23px}
+.ticketSelect{display:flex;padding:3px;background:#08121c;border-radius:7px;box-shadow:inset 0 0 0 1px #b4eaf21f}
+.ticketSelect button{font-size:13px;border-radius:5px;height:36px;width:clamp(64px,18vw,82px);color:#abbbca}
+.ticketSelect [aria-pressed=true]{color:#87f4ef;background:#1a3b46;box-shadow:inset 0 0 0 1px #77ede83b}
+.atlas{position:relative;overflow:hidden;border:1px solid #b5cfd42e;border-radius:8px;background:#101e2a}
+.mapWindow{aspect-ratio:400/420;overflow:hidden;scrollbar-width:none;position:relative}
+.mapArt{width:100%;aspect-ratio:400/420;position:relative;background:linear-gradient(180deg,#09151fa6,transparent 13%,transparent 55%,#08151e70 71%,#04101ce0 72%,#0b172598 72.3%,transparent 82%,#10172259),url("assets/e05bc1174af189e108af.webp") center/cover}
+.zoomed .mapWindow{overflow:auto;overscroll-behavior:contain}
+.zoomed .mapArt{width:185%}
+.zoomRoute{position:absolute;right:5px;top:5px;width:40px;height:40px;background:#08121de3;color:#f6faf8;border-radius:6px;border:1px solid #fbffff3b}
+.zoomRoute svg{width:19px;height:19px}
+#mapOverlay,.routeOverlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.siteName{position:absolute;left:3.6%;top:3%;color:white;text-shadow:0 1px 5px #000;font-size:13px;font-weight:600;letter-spacing:.05em}
+.siteName.centre{top:73.3%}
+.waymark{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:auto;height:40px;font-size:clamp(11px,3vw,13px)}
+.waymark span{border:1px solid #def2fa59;color:#fff;display:flex;align-items:center;gap:4px;padding:3px 7px;background:#07141ee8;border-radius:4px;box-shadow:0 3px 9px #040b1185;font-weight:500;line-height:1.55}
+.waymark svg{width:15px;height:15px}
+.waymark[aria-pressed=true] span{background:#84f7ec;border-color:#98ffff;color:#08282b;font-weight:700}
+.zoomed .waymark{font-size:15px}
+.zoomed .siteName{font-size:17px}
+.mapKey{display:flex;align-items:center;gap:4%;padding:0 3.5%;height:36px;font-size:11px;color:#d4e4ed}
+.mapKey span{display:flex;align-items:center;gap:5px}
+.mapKey span:before{content:'';width:15px;border-top:2px solid #73fcf2}
+.mapKey span:nth-child(2):before{border-color:#ffce7d}
+.mapKey span:nth-child(3):before{border-top:2px dashed #fff6da}
+.mapKey em{font-style:normal;color:#aab8c3;margin-left:auto}
+.legSelect{display:flex;margin:9px 0 12px;border-bottom:1px solid #aecaca2b}
+.legSelect button{flex:1;padding:0;gap:5px;color:#a9bac7;min-height:44px;font-size:13px}
+.legSelect i{font:11px Consolas,monospace;opacity:.85}
+.legSelect [aria-pressed=true]{color:#79efec;box-shadow:0 2px #79efec}
+.guidePage .stopCard{margin-top:0;padding:1px 0 13px}
+.guidePage .stopCard h2{font-size:17px;margin-top:3px}
+.guidePage .stopCard p{font-size:13px;color:#b8c5d0;margin:6px 0 0;line-height:1.7}
+.guidePage .stopCard .jl,.guidePage .fine{font-size:12px}
+.guidePage .fine a{color:var(--cyan);padding:4px}
+.type-large .guidePage .stopCard p,.type-large .guidePage .fine{font-size:16px}
+@media(max-width:350px){.guidePage .pageTitle h1{font-size:21px}.mapKey{font-size:10px;gap:3%}.waymark span{padding:3px 5px}.guidePage .stopCard h2{font-size:15px}.waymark{height:34px}}
+
+
+.guidePage .mapWindow:focus-visible{outline-offset:-3px!important}
+@media(max-width:350px){.waymark#mark-bus span{padding-inline:3px;gap:2px}}
+.sr-status{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.guidePage{--trail-gold:#e8bd81}
+.guidePage .pageTitle{margin:12px 0 10px}
+.guidePage .pageTitle h1{font-size:24px}
+.guidePage .ticketSelect button{height:44px}
+.guidePage .legSelect{margin:0 0 10px;border-bottom:0;gap:5px}
+.guidePage .legSelect button{background:#111e29;border:1px solid #263744;border-radius:5px;gap:5px}
+.guidePage .legSelect [aria-pressed=true]{background:#18333e;border-color:#487079;color:#96f2f2;box-shadow:none}
+.guidePage .stopCard{padding:12px 13px 13px;margin:11px 0 12px;border:1px solid #2c414f;background:#111d28;border-radius:8px}
+.guidePage .stopCard h2{margin:0;line-height:1.35;font-size:17px}
+.guidePage .stopCard > div:first-child small{display:block;font-size:11px;color:#8bb8c3;margin-bottom:3px}
+.guidePage .stopCard p{margin:5px 0 8px;color:#c0ced6}
+.guidePage .stopCard .jl{font-size:12px;color:#8ee6eb;margin-left:9px}
+.guidePage .zoomRoute{width:44px;height:44px}
+.routeActions{grid-column:1/-1;display:flex;gap:7px}
+.routeConfirm{padding:0 12px;min-height:44px;background:#74e1e7;color:#072129;justify-content:center;font-size:13px;font-weight:650;border-radius:4px}
+.routeConfirm:disabled{background:#173b40;color:#a7efea;cursor:default}
+.routeConfirm svg{width:14px}
+.routeTrailCard{width:100%;display:grid;grid-template-columns:74px minmax(0,1fr) 16px;gap:10px;text-align:left;min-height:82px;border:1px solid #d6b48038;border-radius:7px;background:linear-gradient(121deg,#2a2827,#151e27 78%);overflow:hidden;padding-right:11px}
+.routeTrailArt{align-self:stretch;background:#30302a;overflow:hidden}
+.routeTrailArt img{width:100%;height:100%;display:block;object-fit:cover}
+.routeTrailCard--arrival .routeTrailArt img{padding:7px 10px 5px;object-fit:contain}
+.routeTrailCard > span:nth-child(2){display:grid;align-content:center;gap:2px;padding:8px 0}
+.routeTrailCard small,.memoryTrail small{font-size:11px;color:#e4bc87}
+.routeTrailCard strong{color:#f2e8d9;font-size:15px;font-weight:650;line-height:1.3}
+.routeTrailCard em{font-size:11.5px;color:#c8cbd0;font-style:normal}
+.routeTrailCard > svg,.homeTrail > svg{width:15px;color:#e6bd85}
+.routeServiceHead{margin:11px 0 0}
+.guidePage .quick{border:1px solid #2b3c49;border-radius:6px;margin:0}
+.guidePage .quick button{font-size:11px}
+.guidePage .quick button + button{border-left:1px solid #24333d}
+.guidePage .routeFoot{display:flex;justify-content:space-between;gap:5px;align-items:center}
+.routeFoot .jl{color:#e8bd81;flex:none}
+.homeTrail{margin-top:12px;width:100%;min-height:78px;display:grid;grid-template-columns:60px minmax(0,1fr) 15px;text-align:left;gap:10px;padding-right:12px;border:1px solid #d9af754b;border-radius:7px;background:linear-gradient(115deg,#322d28,#111c26 82%);overflow:hidden}
+.homeTrailArt{align-self:stretch;display:grid;place-items:center}
+.homeTrailArt img{width:48px;height:66px;object-fit:contain;filter:drop-shadow(0 0 9px #b4844975)}
+.homeTrail strong,.homeTrail small{display:block}
+.homeTrail strong{font-size:15px;color:#f3ebdf}
+.homeTrail small{font-size:11px;color:#d5bc9d;margin-top:4px}
+.memoryTrail{padding:14px;margin:12px 0 18px;border:1px solid #c9a97855;background:radial-gradient(ellipse at 18% 15%,#372f28,#121d27 73%);border-radius:7px;display:grid;gap:9px 12px;grid-template-columns:60px minmax(0,1fr);align-items:center}
+.memoryTrail img{width:59px;height:77px;object-fit:contain}
+.memoryTrail h2{font-size:17px;color:#f2eadc;margin:1px 0 4px}
+.memoryTrail p{font-size:12px;color:#bcc8d1;margin:0;line-height:1.65}
+.memoryTrail .trailPair{grid-column:1/-1}
+#sheet.trailSheet{inset:auto 0 0;margin-inline:auto;margin-bottom:0;width:min(100%,500px);padding:10px 19px max(17px,env(safe-area-inset-bottom));border-radius:16px 16px 0 0;max-height:89dvh;background:#101c27;border:1px solid #4b5964;box-shadow:0 -18px 75px #0008;overscroll-behavior:contain}
+#sheet.trailSheet::backdrop{background:#030910bc;backdrop-filter:blur(4px)}
+#sheet.trailSheet > div > .row{margin:0 0 7px}
+#sheet.trailSheet #sheetTitle{font-size:15px;color:#dfebf0}
+#sheet.trailSheet #sheetTitle:focus{outline:none}
+.trailSheet .row button{background:#1b2a37;border-radius:50%;color:#e8eef3}
+.trailBody{--story-gold:#ecc690}
+.trailBody figure{position:relative;margin:0;overflow:hidden;border-radius:7px;background:#201e1c;border:1px solid #d3bf962d}
+.trailBody figure figcaption,.busWindow > span{position:absolute;left:0;bottom:0;padding:6px 9px 5px;color:#e7daca;background:#0a1520de;line-height:1.4;font-size:10px;border-top-right-radius:5px}
+.storyChase{height:clamp(171px,51vw,239px);isolation:isolate}
+.chaseMural{position:absolute;width:100%;height:100%;object-fit:cover;object-position:75% 52%;opacity:.66;filter:saturate(.75)}
+.storyChase::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 43% 43%,transparent 15%,#0a131d24 45%,#08111dd4 100%);pointer-events:none}
+.chaseBeam{position:absolute;inset:-30% -4%;background:conic-gradient(from 241deg at 100% 80%,transparent 0deg,#fbd68b50 21deg,transparent 53deg);animation:cross-wall 1.35s ease-out both}
+.chaseDeer{position:absolute;z-index:2;width:35%;height:92%;object-fit:contain;top:3%;left:22%;filter:drop-shadow(2px 3px 3px #0d111a) drop-shadow(0 0 19px #f2bd755e);animation:deer-arrival 1.35s cubic-bezier(.23,.76,.2,1) both}
+.storyChase figcaption{z-index:3}
+@keyframes cross-wall{from{opacity:0;transform:translateX(32%) rotate(7deg)}35%{opacity:.85}to{opacity:.28;transform:translateX(0)}}
+@keyframes deer-arrival{from{transform:translate(165%,13%) skewX(-16deg) scale(.86);opacity:0}20%{opacity:1}55%{transform:translate(34%,-8%) skewX(-7deg)}to{transform:translate(0,0)}}
+@media(prefers-reduced-motion:reduce){.chaseDeer,.chaseBeam,.busWindow i{animation:none;transition:none!important}}
+.tokenReveal{height:clamp(156px,46vw,220px);display:grid;place-items:center;padding:9px;background:radial-gradient(ellipse at 50% 49%,#554539,#23313a 47%,#152331 74%);border:1px solid #d3b78044;border-radius:8px}
+.tokenReveal img{height:clamp(105px,34vw,154px);filter:drop-shadow(0 0 20px #daab64ae)}
+.tokenReveal span{font-size:11px;letter-spacing:.12em;color:#e7c18e}
+.trailSheet:has(.storyChase){width:min(100%,600px);max-width:600px;max-height:min(94dvh,900px);padding:12px 0 calc(16px + env(safe-area-inset-bottom));border-radius:12px;overflow-y:auto;overscroll-behavior:contain;background:#10151b}
+.trailSheet:has(.storyChase)>.row{padding:0 5.5%;height:38px}
+.storyChase{height:clamp(285px,54dvh,515px);margin:0!important;border-radius:7px!important}
+.storyChase .chaseMural{object-position:67% 51%;opacity:.77;filter:saturate(.9) contrast(1.02)}
+.storyChase::after{background:linear-gradient(0deg,#08111cd9 0%,transparent 23%),radial-gradient(ellipse at 48% 47%,transparent 22%,#08111d16 54%,#07101d9e 100%)}
+.storyChase .chaseDeer{width:42%;height:94%;top:0;left:20%;object-fit:contain;filter:drop-shadow(2px 5px 4px #080b13) drop-shadow(0 0 18px #ffde9b85)}
+.storyChase .chaseBeam{background:conic-gradient(from 231deg at 94% 86%,transparent 0deg,#fff2d6a1 16deg,#fbd68b72 25deg,transparent 64deg);mix-blend-mode:screen}
+.chaseToken{position:absolute;z-index:4;width:clamp(69px,19vw,110px);aspect-ratio:1;right:10%;bottom:15%;display:grid;place-items:center;border:1px solid #f2d393ad;border-radius:50%;background:#141b24ac;box-shadow:0 0 30px #ffe1a455;opacity:0;transform:scale(.45) rotate(-28deg)}
+.chaseToken img{width:67%;height:75%;object-fit:contain;filter:drop-shadow(0 0 11px #e9c77d)}
+.storyChase.arriving .chaseToken{animation:token-arrival .64s .85s cubic-bezier(.2,.72,.3,1) forwards}
+.storyChase.arriving .chaseDeer{animation:deer-arrival 1.5s cubic-bezier(.18,.79,.2,1) both}
+.storyChase.arriving .chaseBeam{animation:cross-wall 1.5s ease-out both}
+.deerFootprint{position:absolute;z-index:2;left:25%;top:68%;font-size:18px;color:#fae3ad;opacity:0;text-shadow:0 0 13px #ffe5a7}
+.arriving .deerFootprint--one{animation:hoof-mark .5s .73s ease-out both}
+.arriving .deerFootprint--two{animation:hoof-mark .5s 1.02s ease-out both;left:34%;top:62%}
+@keyframes token-arrival{0%{opacity:0;transform:translate(-35px,-18px) scale(.35) rotate(-30deg)}65%{opacity:1;transform:translate(8px,3px) scale(1.12) rotate(8deg)}100%{opacity:1;transform:translate(0,0) scale(1) rotate(0)}}
+@keyframes hoof-mark{0%{opacity:0;transform:scale(.2) rotate(-30deg)}55%{opacity:.9;transform:scale(1.4) rotate(8deg)}100%{opacity:.18;transform:scale(.85)}}
+.arrivalActions{display:flex;align-items:center;gap:8px;padding:12px 5.5% 0}
+.arrivalReplay{width:48px;height:48px;flex:none;border:1px solid #c4a46f78!important;border-radius:50%;color:#e8c88f;font-size:22px}
+.arrivalCollect{height:48px;flex:1;display:flex;justify-content:space-between;padding:0 17px;border-radius:5px;background:#e5c28a!important;color:#20242a!important;font-size:14px;font-weight:650}
+.arrivalNudge{padding:0 5.5%;font-size:12px!important;color:#a8b5be!important;margin:8px 0 0!important;text-align:center}
+.arrivalActions+.arrivalNudge+.trailPair{padding:0 5.5%;margin-top:7px}
+.tokenReveal{position:relative;height:clamp(230px,40dvh,390px);overflow:hidden;margin:0 5.5%;background:radial-gradient(ellipse at 50% 50%,#443c30 0%,#18212a 55%,#101720 100%);border-color:#dcc28a66}
+.tokenReveal img{position:relative;z-index:2;height:68%;width:76%;object-fit:contain;animation:token-float 3.6s ease-in-out infinite;filter:drop-shadow(0 0 22px #e6be76cc)}
+.tokenOrbit{position:absolute;width:55%;aspect-ratio:1;border:1px solid #dac18c56;border-radius:50%;box-shadow:0 0 25px #d5b57628,inset 0 0 28px #debd7720}
+.tokenOrbit:before,.tokenOrbit:after{content:'';position:absolute;width:5px;height:5px;border-radius:50%;background:#efd29b;box-shadow:0 0 10px #f5dcae;top:13%;left:22%}
+.tokenOrbit:after{top:75%;left:87%;width:4px;height:4px}
+.tokenActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 5.5%;padding-top:12px}
+.tokenActions button{min-height:47px;padding:5px 10px;background:#182634;border:1px solid #d3bb8250;border-radius:5px;color:#f0dfc1;font-size:12px}
+.tokenActions button:last-child{background:#dfc28b;color:#1e242a}
+@keyframes token-float{0%,100%{transform:translateY(3px) scale(1);filter:drop-shadow(0 0 18px #e6be7680)}50%{transform:translateY(-7px) scale(1.03);filter:drop-shadow(0 0 26px #e6be76de)}}
+@media(min-width:560px){.storyChase{height:min(63vh,515px)}}
+@media(prefers-reduced-motion:reduce){.chaseDeer,.chaseBeam,.busWindow i,.chaseToken,.deerFootprint,.tokenReveal img{animation:none!important;transition:none!important}.tokenReveal img{filter:drop-shadow(0 0 15px #e6be76a8)}}
+.storyCopy{margin:13px 0 8px}
+.storyCopy > span{color:var(--story-gold);font-size:11px;font-weight:600;letter-spacing:.05em}
+.storyCopy h3{color:#f2eadf;font-weight:650;font-size:clamp(23px,6vw,31px);line-height:1.23;margin:5px 0 7px;text-wrap:balance}
+#sheet.trailSheet .storyCopy p{font-size:14px;color:#cad7dd;line-height:1.65;margin:0}
+#sheet.trailSheet .trailIntro{margin:0 0 9px}
+.trailPair{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.trailPair > *{flex:1 0 auto}
+.trailButton{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px 12px;border:1px solid #ddbb8866;border-radius:5px;font-size:13px;font-weight:650}
+.trailButton--primary{background:#eaca9a;color:#2a2118;border-color:#eaca9a}
+.trailButton--quiet{background:#182b39;color:#e1ebef;border-color:#425663}
+.trailButton[aria-disabled=true]{opacity:.58;cursor:default}
+.trailChoices,.gateChoices{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:7px;margin-top:13px}
+.trailChoices button,.gateChoice{min-height:44px;background:#182a39;border-radius:5px;border:1px solid #4e6070;color:#d9e5eb;font-size:13px}
+.trailChoices [aria-pressed=true],.gateChoice[aria-pressed=true]{background:#3c352e;border-color:#c6a271;color:#f2d3a7}
+#sheet.trailSheet .storyFeedback{margin:9px 0 0;padding:7px 9px;border-left:2px solid #937d61;background:#1a2935;color:#d3e0e4;font-size:13px}
+.busWindow{position:relative;height:clamp(150px,49vw,221px);overflow:hidden;border:1px solid #54636b;border-radius:7px;background:#172431}
+.busWindow img{width:100%;height:100%;object-fit:cover;border:5px solid #283642;border-radius:7px}
+.busWindow i{display:block;position:absolute;border:2px solid #ffe2aa;transform:translate(-50%,-50%);width:19%;height:33%;background:#f7dc940e;box-shadow:0 0 0 1px #252b36,0 0 0 190px #060c1634;transition:top .28s,left .28s}
+.busWindow i[hidden]{display:none}
+.gateChoice{display:flex;flex-direction:column;gap:0;overflow:hidden;padding:0;min-width:0}
+.gateChoice img{display:block;width:100%;aspect-ratio:1.75;object-fit:cover}
+.gateChoice span{display:flex;align-items:center;min-height:44px}
+.gateChoice.gateCorrect{border-color:#7ce5dc;color:#9ff2f0}
+.towerStoryFigure img{display:block;width:100%;height:clamp(170px,52vw,242px);object-fit:contain;object-position:50% 50%;background:#17232a}
+.towerControl{display:flex;align-items:center;gap:9px;white-space:nowrap;color:#edca9b;margin-top:10px;font-size:12px}
+#sheet .towerControl input{flex:1;min-width:0;width:100%;height:44px;margin:0;accent-color:#e6bb82}
+.scrollArt{height:clamp(165px,48vw,218px)}
+.scrollArt img{position:absolute;width:270%;height:100%;object-fit:cover;left:0}
+.scrollArt--full img{width:100%;height:100%;padding-bottom:10px;object-fit:contain;background:linear-gradient(#231f1f,#131d26)}
+.scrollArt--middle img{left:-86%}
+.scrollArt--right img{left:-170%}
+.giftArt img{display:block;width:100%;height:clamp(145px,43vw,200px);object-fit:cover}
+#storyPostcard{display:block;width:100%;height:auto;background:#0a1822;border-radius:5px}
+.postcardChoices button{padding-inline:3px}
+.trailIndex{display:grid}
+.trailIndexRow{padding:7px 5px;display:grid;grid-template-columns:29px minmax(0,1fr) 44px;gap:6px;text-align:left;min-height:57px;border-bottom:1px solid #344351}
+.trailIndexRow span > *{display:block}
+.trailIndexRow i{font:12px Consolas,monospace;color:#dcab71}
+.trailIndexRow small{font-size:11px;color:#aec2cc}
+.trailIndexRow b{font-size:14px;color:#f1eee7}
+.trailIndexRow em{color:#dfb781;font-style:normal;font-size:11px}
+.trailIndexRow > svg{width:14px;justify-self:end;color:#ddbc94}
+.trailSetting{display:flex;justify-content:space-between;gap:9px;width:100%;min-height:44px;color:#d5e4ed;font-size:13px;text-align:left}
+.trailSetting strong{color:#8fe1e0;font-size:12px;white-space:nowrap}
+.trailSetting[aria-pressed=false] strong{color:#b5bbc0}
+.type-large #sheet.trailSheet .storyCopy p,.type-large #sheet.trailSheet .storyFeedback{font-size:16px}
+@media(max-width:360px){
+ .guidePage .pageTitle h1{font-size:21px}
+ .guidePage .stopCard{padding-inline:9px}
+ .guidePage .stopCard h2{font-size:15px}
+ .guidePage .stopCard .jl{font-size:11px;margin-left:5px}
+ .routeTrailCard{grid-template-columns:60px minmax(0,1fr) 16px}
+ #sheet.trailSheet{padding-inline:14px}
+ .trailButton,.postcardChoices button{font-size:12px}
+}
+
+.guidePage .stopCard{margin:0 0 10px;padding:11px 13px;border-color:#41616d;background:linear-gradient(115deg,#172e3a,#11202e 58%)}
+.guidePage .stopCard h2{font-size:clamp(17px,4.9vw,21px);text-wrap:balance}
+.guidePage .stopCard > div:first-child small{color:#9de9ec;margin-bottom:4px}
+.guidePage .stopCard p{margin:5px 0 8px}
+.guidePage .stopCard .routeActions .jl{margin:0}
+.routeActions{justify-content:space-between;align-items:center;flex-wrap:wrap}
+.routeArrived{display:flex;align-items:center;gap:5px;color:#adede5;font-size:12px;min-height:44px}
+.routeArrived svg{width:15px;height:15px}
+#stationPrompt{grid-column:1/-1;display:grid;gap:5px}
+#stationPrompt:empty{display:none}
+.routeNotice,.caveCue{display:flex;align-items:center;justify-content:space-between;text-align:left;min-height:44px;border-radius:5px;padding:5px 10px;font-size:13px}
+.routeNotice{background:#392f26;color:#ffdbad;border:1px solid #bc905373}
+.routeNotice svg,.caveCue svg{width:14px;height:14px}
+.caveCue{justify-content:flex-start;color:#9ee9ed;background:#1a3440;border:1px solid #385965}
+.caveCue svg:last-child{margin-left:auto}
+#routeStorySpot{margin-top:12px}
+#sheet.trailSheet p.caveCueText{font-size:17px;color:#f3ede5;line-height:1.7;margin:10px 0}
+.windowAudio{width:100%;min-height:44px;background:#ead0a5;color:#272015;border-radius:5px;font-weight:650;margin-top:10px}
+.windowAudio svg{width:17px;height:17px}
+#speechNote:empty{display:none}
+.busWindow{margin-top:10px}
+#sheet .busMemoryStatus{margin:7px 0 0;color:#e6be89}
+.busMemoryStatus:empty{display:none}
+.scrollChoices i{width:6px;height:6px;border-radius:50%;background:#ebc68f}
+.storySeal{min-height:211px;position:relative;isolation:isolate;display:grid;place-items:center;border-radius:8px;overflow:hidden;border:1px solid #785e49;background:#241f1b}
+.sealMural{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.48) saturate(.65);z-index:-1}
+.sealDial{--seal-angle:0deg;position:relative;width:144px;height:144px;display:grid;place-items:center;border-radius:50%;border:1px solid #e7bb7b;background:radial-gradient(ellipse,#614333,#3b2b25 74%);box-shadow:inset 0 0 0 6px #362a24,inset 0 0 0 7px #c19554cf,0 0 32px #160e0a;transform:rotate(var(--seal-angle));transition:transform .14s ease}
+.sealDial img{position:absolute;inset:26px 29px;width:86px;height:91px;object-fit:contain;filter:drop-shadow(0 0 9px #e8bb7670)}
+.sealMark{width:11px;height:11px;background:#ffe4a7;border:1px solid #d1a55b;position:absolute;left:calc(50% - 5px);top:-6px;box-shadow:0 0 9px #f0c88c}
+.sealMark--promise{border-radius:100%}
+.sealMark--betrayal{top:auto;bottom:-6px;transform:rotate(45deg)}
+.sealClue{position:absolute;z-index:1;color:#fce1b9;font-size:12px;padding:3px 6px;background:#1e211f;border:1px solid #b68b5b;border-radius:4px}
+.sealClue--promise{top:calc(50% - 77px);right:calc(50% + 59px)}
+.sealClue--betrayal{bottom:calc(50% - 77px);left:calc(50% + 59px)}
+.sealControl{display:flex;gap:10px;align-items:center;margin-top:8px}
+.sealControl button{flex:0 0 44px;height:44px;background:#21313d;border:1px solid #42535f;border-radius:5px;font-size:22px;color:#eacda3}
+#sheet .sealControl input{min-width:0;flex:1;height:44px;accent-color:#edbe81}
+.trailButton:disabled{background:#24313b;color:#b4bac0;border-color:#384652;cursor:default}
+.savedPostcard{margin:0 0 14px;padding:12px;border:1px solid #54616b;border-radius:7px;background:#132330}
+.savedPostcard h2{font-size:16px;margin:0}
+.savedPostcard p{color:#d3c09e;margin:3px 0 6px}
+.savedPostcard > button:not(.trailButton),#postcardFragments button{display:flex;justify-content:space-between;gap:5px;align-items:center;width:100%;min-height:44px;padding:0 3px;border-bottom:1px solid #3c4c59;text-align:left;font-size:13px;color:#dfecee}
+.savedPostcard svg,#postcardFragments svg{width:14px;height:14px;color:#ecca9a}
+.savedPostcard .trailButton{margin-top:9px}
+#sheet #postcardShare{width:100%;height:44px;padding-inline:6px;background:#152633;color:#f1f3f5;border:1px solid #607889;margin-top:8px}
+@media(max-width:360px){
+ .guidePage .stopCard{padding-inline:9px}
+ .guidePage .stopCard h2{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){.sealDial{transition:none}}
+
+.sealTarget{position:absolute;z-index:2;width:17px;height:17px;pointer-events:none;border:1px dashed #ffdb9a;transform:translate(-50%,-50%)}
+.sealTarget--promise{left:calc(50% - 51px);top:calc(50% - 51px);border-radius:50%}
+.sealTarget--betrayal{left:calc(50% + 51px);top:calc(50% + 51px);transform:translate(-50%,-50%) rotate(45deg)}
+.sealAligned .sealTarget{border-style:solid;box-shadow:0 0 12px #f3c96b}
+
+.chaseToken{color:#f4ddb0;padding:0;cursor:pointer}
+.chaseToken:focus-visible{outline:3px solid #fff0c2;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){
+ .storyChase.arriving .chaseToken{opacity:1;transform:none}
+ .storyChase.arriving .chaseDeer{opacity:1;transform:none}
+ .storyChase.arriving .chaseBeam{opacity:.24;transform:none}
+ .labFilm video{animation:none}
+}
+.folio .photoCard{border-radius:5px;background:#101b26;padding:0 0 12px;align-self:stretch}
+.folio .photoCard img{object-fit:contain;background:#050a10;filter:none;height:32cqw}
+.folio .photoCard span{display:block;padding:0 10px}
+.folio .photoCard :is(small,em){font-size:11px}
+.folio .photoCard b{font-size:15px}
+.folio .photoCard em{justify-content:space-between}
+.folio .photoCard[data-cave="257"]{grid-column:1/-1;grid-row:2}
+.folio .photoCard[data-cave="257"] img{height:auto}
+.folio .photoCard[data-cave="257"] span{display:grid;grid-template-columns:1fr auto;align-items:center}
+.folio .photoCard[data-cave="257"] em{grid-area:1/2/3/3}
+.folio .photoCard[data-cave="257"]:first-child{grid-row:1}
+.folio:has([data-cave="257"]:nth-child(2)) .photoCard:nth-child(3){grid-area:1/2}
+.photoRecord img{object-fit:contain;background:#05090e}
+#gallery,#photoZoom{width:min(100%,500px);height:100dvh;max-width:none;max-height:none;padding:0;border:none;margin:auto;background:#090f18;color:#eaf0f4;color-scheme:dark;overflow:hidden;overscroll-behavior:contain;--teal:#75e2e7;--muted:#a4b4c2;--line:#263442;--pad:5.5%}
+:is(#gallery,#photoZoom)[open]{display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+:is(#gallery,#photoZoom)::backdrop{background:#03080ed9}
+#gallery button,#photoZoom button{min-height:44px;min-width:44px}
+.albumHead,.albumNav,.photoActions,.sourceLine,.tourDoor,.zoomBar,.muralRange{display:flex;justify-content:space-between;align-items:center}
+.albumHead{flex:none;height:54px;border-bottom:1px solid var(--line);padding:0 var(--pad);font-size:13px;color:var(--muted)}
+.albumHead strong{font-weight:550;color:#e7edf1;letter-spacing:.04em}
+.albumHead svg{width:17px}
+#photoMark[aria-pressed=true]{color:var(--teal)}
+#photoMark[aria-pressed=true] svg{fill:currentColor}
+#albumScroll{min-height:0;flex:1;overflow:auto;scrollbar-width:none;padding-bottom:28px;overscroll-behavior:contain}
+.albumIntro{padding:18px var(--pad) 14px}
+.albumIntro h1{font:550 26px/1.35 "Microsoft Yahei",sans-serif;letter-spacing:.04em;margin:0 0 4px}
+.albumIntro span,.photoActions,.photoCopy p,.scopeNote,.sourceLine,.tourDoor small{color:var(--muted);font-size:12px}
+.photoPlate{width:100%;overflow:hidden;background:#050910;cursor:zoom-in}
+.photoPlate img{width:100%;height:auto;max-height:40dvh;object-fit:contain;display:block}
+.photoActions{margin:0 var(--pad);min-height:46px}
+.photoActions button{font-size:13px;color:var(--teal)}
+.photoActions svg{width:17px}
+.photoActions .timeDoor{color:#e3c388}
+.photoCopy{margin:0 var(--pad);padding:10px 0 12px;border-top:1px solid var(--line)}
+.photoCopy h2{font:550 18px/1.4 "Microsoft Yahei",sans-serif;margin:0 0 6px}
+.photoCopy p{font-size:14px;line-height:1.72;color:#c2cfd9}
+.type-large .photoCopy p{font-size:17px}
+.albumNav{margin:0 var(--pad);font-size:13px;border-top:1px solid var(--line)}
+.albumNav button{color:var(--teal)}
+#priorPic{justify-content:flex-start}
+#nextPic{justify-content:flex-end}
+#plateNames span{font:12px/1.3 Consolas,monospace;color:var(--teal)}
+.filmStrip{position:relative;display:flex;gap:8px;overflow-x:auto;padding:0 var(--pad) 10px;scrollbar-width:none;overscroll-behavior-inline:contain}
+.filmStrip button{display:flex;flex-direction:column;gap:5px;flex:0 0 76px;font-size:12px;color:var(--muted)}
+.filmStrip img{width:76px;height:54px;object-fit:contain;background:#03080e;border:1px solid var(--line);border-radius:3px}
+.filmStrip button[aria-pressed=true] img{border-color:var(--teal)}
+.filmStrip button[aria-pressed=true]{color:var(--teal)}
+#gallery .tourDoor{margin:8px var(--pad);padding:12px 14px;border:1px solid #296476;border-radius:5px;color:var(--teal);background:#0c222e}
+.tourDoor b,.tourDoor small{display:block;font-weight:500}
+.tourDoor small{margin-top:3px;line-height:1.6}
+.sourceLine{margin:6px var(--pad) 0;border-top:1px solid var(--line);gap:6px;font-size:11px}
+.sourceLine a{padding:14px 0;color:var(--teal)}
+.scopeNote{margin:0 var(--pad);line-height:1.7;font-size:11px;color:#899bac}
+#muralView,#muralLens{position:relative;overflow:hidden;cursor:ew-resize;touch-action:none;user-select:none;background:#05090e}
+#muralView{aspect-ratio:5701/934;margin:0 var(--pad) 9px}
+#muralView img{width:100%;display:block}
+#positionBand{position:absolute;top:0;height:100%;border:1.5px solid #fff3cc;box-shadow:0 0 0 800px #02081170}
+#muralLens{height:clamp(135px,23dvh,245px)}
+#muralLens img{height:100%;width:auto;max-width:none;display:block;will-change:transform}
+.muralRange{padding:0 var(--pad);gap:14px;font-size:13px;color:var(--muted)}
+#muralPan{appearance:auto;height:40px;margin:0;accent-color:var(--teal);background:none}
+.storyBeats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 var(--pad) 12px}
+.storyBeats button{font-size:13px;color:#c5d2dd;background:#13202e;border-radius:3px}
+.storyBeats [aria-pressed=true]{background:#74e2e6;color:#09121b;font-weight:600}
+#photoZoom{background:#04080e}
+#zoomStage{flex:1;min-height:0;display:grid;place-items:center;position:relative;overflow:hidden;touch-action:none;cursor:grab}
+#zoomOriginal{position:absolute;max-width:none;max-height:none;pointer-events:none;user-select:none;transform-origin:center}
+.zoomBar{margin:auto var(--pad);min-height:56px;gap:6px}
+.zoomBar button{color:var(--teal);font-size:14px}
+.zoomBar span{font-variant-numeric:tabular-nums}
+#photoZoom p{color:var(--muted);text-align:center;font-size:12px;padding:0 0 18px}
+@media(prefers-reduced-motion:no-preference){
+ #plateArea .photoPlate,#plateArea .photoCopy{animation:galleryIn .24s ease-out}
+ .filmStrip{scroll-behavior:smooth}
+ @keyframes galleryIn{from{opacity:.6;transform:translateY(3px)}}
+}
+@media(max-width:355px){
+ .folio .photoCard b{font-size:13px}
+ .folio .photoCard :is(small,em){font-size:10px}
+ .albumIntro{padding-top:11px;padding-bottom:10px}
+ .albumIntro h1{font-size:22px}
+}
+#sheet .scrollArt:not(.scrollArt--full) img{width:auto;max-width:none;object-fit:contain;height:100%}
+#sheet .scrollArt--right img{left:auto;right:0}
+#sheet .scrollArt--middle img{left:50%;transform:translateX(-39%)}
+#sheet .scrollArt--left img{left:0}
+#sheet .scrollArt--full{height:auto;aspect-ratio:3.9}
+#sheet .scrollArt--full img{padding-bottom:25px}
+.labLink{width:100%;font-size:12px;color:var(--cyan);border-bottom:1px solid #273440;min-height:47px;margin:-10px 0 12px;justify-content:flex-start}
+.labLink svg:last-child{margin-left:auto}
+#gallery .albumHead button{border:0}
+#photoZoom[open]{width:min(100%,1050px)}
+#photoZoom #zoomStage{display:flex;align-items:center;justify-content:center}
+#gallery .albumIntro h1{color:#f1f5f9}
+#gallery .photoCopy h2{color:#edf3f7}
+@media(max-height:500px) and (orientation:landscape){
+ #photoZoom .albumHead{height:44px}
+ #photoZoom .zoomBar{min-height:44px}
+ #photoZoom p{display:none}
+}
+
+#muralTarget{position:absolute;top:0;transform:translateX(-50%);border:6px solid transparent;border-top:10px solid #fff4cd;filter:drop-shadow(0 1px 3px #08101e)}
+#gallery .tourDoor{min-height:64px}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 32 36"><path d="M16 1v6M3 33h26M5 30h22M8 28v-6m16 6v-6M11 19v-5m10 5v-5M13 11V8m6 3V8M10 7q4 1 6-4 2 5 6 4M7 12q6 .5 9-3 3 3.5 9 3M5 18q7 1 11-4 4 5 11 4M2 23q7 2 14-4 7 6 14 4M13 30v-4q3-5 6 0v4"/></svg>窟行光枢</div><button id="choose"></button><button id="bookmark" aria-label="收藏当前看点"></button></header>
+<section id="scene"><img id="photo" draggable="false"><canvas id="surface"></canvas><canvas id="diagram"></canvas><video id="clip" muted playsinline preload="none" hidden></video>
+<div class="heading"><div id="where"></div><h1 id="name"></h1></div>
+<button id="full" aria-label="看完整资料图"></button><div id="bar"><span><svg viewBox="0 0 24 24"><path d="m9 8-4 4 4 4m6-8 4 4-4 4"/></svg></span></div>
+<div id="caption"></div></section>
+<div id="lens"><div id="mini"><img draggable="false" id="thumb"><div id="window"></div></div><div id="scrub" hidden><span id="lo"></span><input aria-label="调整演示进度" type="range" min="0" max="1000" value="0"><span id="hi"></span></div></div>
+<div class="flex" id="modes"></div>
+<article><div class="line"><span id="counter"></span><button id="info"></button></div><h2 id="question"></h2><p id="answer"></p></article>
+<div class="flex" id="player"><button id="play"></button><div id="steps" class="flex"></div><button id="prev" aria-label="上一节"></button><button id="next"></button></div>
+<nav></nav><section id="panel" hidden></section><div id="toast" hidden></div>
+<section id="journey" aria-label="窟行光枢参观助手"><header class="jh"><a class="jbrand" href="#today" aria-label="窟行光枢首页"></a><span id="journeyStatus" role="status"><i></i>演示行程</span></header><div id="journeyBody"></div><nav id="journeyNav" aria-label="主要导航"></nav><dialog id="sheet" aria-labelledby="sheetTitle"><div id="sheetIn"></div></dialog></section><section id="viewer" hidden><div class="row"><span id="picTitle"></span><button onclick="document.getElementById('viewer').hidden=true" aria-label="返回细看"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div class="flex" id="meshTabs"><button id="imageTab">原图全幅</button><button id="meshTab">立体浮雕</button></div><section id="meshPane" hidden><canvas id="meshCanvas"></canvas><img id="fallback" hidden><p id="meshHint">滑动画面改变视角 · 数字演绎，非实测起伏</p><div id="meshTools"><div class="flex"><span>平面</span><input aria-label="浮雕高度" type="range" id="depth" min="0" max="1000"><span>浮雕</span></div><div class="flex"><button id="meshReplay">重播成形</button><button id="meshZoom">看全幅</button></div></div></section><div id="scroll"><img id="whole" alt="完整资料图"></div><p id="picHint">轻点图片切换缩放 · 放大后可滑动查看</p></section></main>
+<dialog id="gallery" aria-labelledby="albumTitle"></dialog>
+<dialog id="photoZoom" aria-labelledby="zoomLabel">
+<div class="albumHead"><strong id="zoomLabel"></strong><button onclick="zoomBox.close()" aria-label="返回实拍图集">关闭　×</button></div>
+<div id="zoomStage"><img id="zoomOriginal" draggable="false" alt=""></div>
+<div class="zoomBar"><button onclick="scalePhoto(mag/1.6)" aria-label="缩小">－</button><span id="magValue">100%</span><button onclick="scalePhoto(mag*1.6)" aria-label="放大">＋</button><button onclick="scalePhoto(1)">适应全图</button></div>
+<p>双指缩放或双击 · 放大后拖动查看</p>
+</dialog>
+<script>
+const $=q=>document.querySelector(q),id=q=>document.getElementById(q),html=(q,v)=>id(q).innerHTML=v,txt=(q,v)=>id(q).textContent=v,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),num=i=>('0'+i).slice(-2);
+const icons={
+down:'M5 9l7 7 7-7',save:'M5 21V5q0-2 2-2h10q2 0 2 2v16l-7-5z',photo:'M3 4h18v16H3z M3 16l6-7 7 8 3-3 2 2M16 8h.3',relief:'m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5',line:'M3 20Q5 4 20 3 21 18 8 17M3 21 16 8M10 14v-4M13 11h4',story:'M4 4h16v16H4zM1 3v18M23 3v18M8 8h8M8 12h5M8 16h7',info:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M12 11v6M12 7v.5',play:'M6 3l14 9-14 9z',pause:'M6 4h4v16H6zM15 4h4v16h-4z',next:'M4 12h16m-6-6 6 6-6 6',prev:'m15 6-6 6 6 6',close:'M5 5l14 14M19 5 5 19',menu:'M3 21V10a9 9 0 1 1 18 0v11zM8 21v-9a4 4 0 1 1 8 0v9',focus:'M2 8V3h6M16 3h6v5M2 16v5h6M16 21h6v-5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0',history:'M3 5v6h6M3 11a9 9 0 1 1 2 7M12 7v6l4 2',go:'M9 6l6 6-6 6'};
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>';
+const pics={"257_2": ["assets/fd6a56f15ffd5ebea828.webp", "assets/be452fee7f713762539b.webp", "assets/2f6485ea0e6409d824dd.webp", 1950, 537], "257_0": ["assets/41f251126510d9cc87ae.webp", "assets/b20919884aa71b1a5625.webp", "assets/c0ef625d672b53845b4b.webp", 517, 650], "257_3": ["assets/d2cf81f75e1213ee1a12.webp", "assets/ac1a914efd85ce345c6a.webp", "assets/85b401e2fde638ec036a.webp", 581, 650], "158_0": ["assets/848b3ab11f28f019718e.webp", "assets/f7c678b5e2eb35eb3d53.webp", "assets/98ab0c9377ae2dda4bfd.webp", 575, 385], "158_1": ["assets/ff99468a42c36556d51a.webp", "assets/306b215e01e8e4f0803d.webp", "assets/b2f85909ff5724edef69.webp", 574, 386], "96_1": ["assets/4d2a73965c6d731c5afb.webp", "assets/916445d0a19406621bee.webp", "assets/f49566a95cb86eb63bb6.webp", 636, 800], "96_2": ["assets/de8356a6634f8f77500c.webp", "assets/0177691688c1753c7881.webp", "assets/6ee58703e16a3f776b73.webp", 800, 533], "96_0": ["assets/c614398beacd085f21e5.webp", "assets/1ededd9ab3445fcf297c.webp", "assets/e4c47e001fb12227e01e.webp", 542, 800], "96_3": ["assets/e8be3347ba3fd3e44369.webp", "assets/e34001a2b2957d7244f1.webp", "assets/13e1ec930eed57981faf.webp", 554, 800], "c285_8": ["assets/56f0c259fca90a72275f.webp", "assets/18ff94720db85a06203d.webp", "assets/e01154f2a54afbe2557c.webp", 813, 552], "c285_2": ["assets/1b30c2b9c9ec18338d34.webp", "assets/ed8e1469dcf2ba8b6ddb.webp", "assets/056285f95433b411ef67.webp", 1000, 667], "c285_5": ["assets/0f24dc25f1780d2e6959.webp", "assets/ac36c9d8ff49a1bc7a61.webp", "assets/405ecf0bc1d4c3bbae9f.webp", 1200, 334], "c285_1": ["assets/dd16090695831a324b4f.webp", "assets/5cc1cfe2cb6fddb7a5df.webp", "assets/6b426953b2baef7a2408.webp", 975, 1340], "16_1": ["assets/9f9124df123ffab39d8c.webp", "assets/3f34563786a02337ef07.webp", "assets/5bc24090e376e3064bb8.webp", 800, 533], "16_2": ["assets/0bf34ce03c6b3f2f6c68.webp", "assets/1446a2507b8b81292848.webp", "assets/ba62dfa25dcbbb458cd6.webp", 800, 538], "16_3": ["assets/0d323e0a169f73f79d62.webp", "assets/0291275128c6551fd0f7.webp", "assets/74a008053602999cb4e8.webp", 775, 900], "16_4": ["assets/71fbbd92350e8573f010.webp", "assets/d885b7522170020a9d27.webp", "assets/f573d432cb032f663acf.webp", 800, 516], "427_3": ["assets/4c779eb2cd9a211d8715.webp", "assets/f76fa97606f5e541e60a.webp", "assets/a2c14fb9f03c0da4a4cd.webp", 938, 467], "427_5": ["assets/129849b67dd630e4b1fe.webp", "assets/81c592b4068603b3fbf6.webp", "assets/ef0937edc668d5d707a7.webp", 938, 625], "427_2": ["assets/8d57d37ef42492d8712d.webp", "assets/80e4778148b19be7c12b.webp", "assets/5a4ed4bf595fb8135480.webp", 510, 750], "130_1": ["assets/89ca4a010509d3ae8780.webp", "assets/4ecaca2826e5c9046269.webp", "assets/15da6688a8c774a109d8.webp", 532, 800], "130_2": ["assets/4e473f1aa7f414094a40.webp", "assets/d2d6e809287966e96eb8.webp", "assets/1c253c9752163be25095.webp", 750, 506], "130_3": ["assets/2665d9eaf35c04cf2f9a.webp", "assets/64a6db83ac1406ffaed9.webp", "assets/495276267cc7809b7fba.webp", 750, 670], "196_1": ["assets/6b3617a60ee5b106f359.webp", "assets/4f2ab6ac6234b2367698.webp", "assets/4e46e1aec8050790f064.webp", 750, 512], "196_2": ["assets/a13594bf4117d0feffa6.webp", "assets/b026197f875925bbcbd7.webp", "assets/3ace168066c79585e1b4.webp", 750, 508], "196_5": ["assets/04b8b749f855e7e9e864.webp", "assets/103bae92124ccc3dfe01.webp", "assets/fb1d65a24852d45338ae.webp", 750, 474], "196_3": ["assets/d80c960a3c685a49e719.webp", "assets/66527f23009150b94575.webp", "assets/0336d6f17a87d9ea827c.webp", 424, 625], "96model": ["assets/d4781cf27afd88c32ead.webp", "assets/999d22bf3210f6e090dd.webp", "assets/facae1db0b08ad4202ff.webp", 1117, 1340], "96open": ["assets/3b9b2c9606bb797d8b7c.webp", "assets/f0fa835e031b1bd12f59.webp", "assets/8e9507ee0d5e018f416b.webp", 1200, 634], "85east": ["assets/159be52664ab62880345.webp", "assets/f0144cd24fd7e54c7834.webp", "assets/e5a3e210561eb4ba7e11.webp", 498, 742], "85sample": ["assets/6b3c5f7a774e85db5613.webp", "assets/602579ef9e763263f695.webp", "assets/4bb00c378250116a22c0.webp", 1044, 386]}, movie='assets/f15fb8dc4237492af25c.mp4', modelMovie='assets/73d36a5be7da6be7457f.mp4';
+const modelPics={site:'assets/d973bbbf9a78aacb5f71.jpg',explode:'assets/49a241c1ab2f636ff260.jpg',reveal:'assets/bd8105f28b43b3b4dcb7.jpg',face:'assets/0653f2adf774ebce2598.jpg'};
+const caveModelPics={257:['assets/db63144e8f0e01908cb8.jpg','assets/9f06a495f7d787caf5a5.jpg'],85:['assets/4b10693ace00506d1cae.jpg','assets/6dccb275cb4e4bb0da0c.jpg'],96:['assets/baf5dc8fa03f9184214a.jpg','assets/d6837d7c316e0d849458.jpg'],130:['assets/ea964d0a7af5d56bc693.jpg','assets/0731b6ce294880ab0dea.jpg'],158:['assets/f19686873f1689cad425.jpg','assets/399cbf264b89619bf6d1.jpg'],427:['assets/1fa2a4f9c68756dd6d5a.jpg','assets/416fffc71e4bca66cbd0.jpg'],16:['assets/5271d94d61c4d1d1b2bc.jpg','assets/0eae0ea45c32c1fee1dc.jpg'],285:['assets/3f190bb6de640c55fb69.jpg','assets/b2b40b44c3c741878aef.jpg'],196:['assets/08de809f11ddb5f78bdc.jpg','assets/41510131b19b8a0c0b0a.jpg']};
+const caves=[
+[257,'北魏','鹿王本生','西壁中段','读长卷',3548,'进窟后先找中心塔柱，再望向西壁中段。试着找出画里重复出现的白鹿，猜一猜故事在哪里结束。',[
+['257_2','同一只鹿，为什么出现了好几次？','画师把时间摊在一面墙上。鹿王每出现一次，故事就向前走了一步。试着沿下方小图左右移动，找出跪地许诺的人。',.362,.51,1],
+['257_2','跪在鹿王面前的人是谁？','鹿王从河中救起了他。他曾发誓保守秘密，后来却为了赏金向国王告密。看他合在胸前的双手。',.132,.58,1.35],
+['257_2','故事在画面中央收束','国王一行来到鹿王面前。鹿王讲出救人的经过，国王决定保护它。试试「读长卷」，看看两条线如何在这里相遇。',.531,.49,1.08],
+['257_0','退后一步，看中心塔柱','柱子朝东的一面开有大龛，佛像垂腿而坐。把视线从故事画移回窟心，还能看见前部人字披顶与后部平棋顶。',.5,.5,1]
+]],
+[85,'晚唐','壁画的剖面','东壁与画层样品','拆画层',0,'先看马群周围的蓝绿色山石，再把目光移到画层截面。今天看到的颜色，既与矿物颗粒有关，也与保存状况有关。',[
+['85east','一幅壁画有多厚？','东壁画师把蓝和绿调入山石。沿截面向里看，薄薄的颜色下还有底色、细泥和粗泥，最后才是崖壁。',.5,.55,1],
+['85east','绿色一定来自孔雀石吗？','检测在东壁和甬道中发现孔雀石，其他区域还发现了氯铜矿。只看照片的绿色，无法确定矿物种类。',.53,.74,1.58],
+['85sample','两处红色，厚度相同吗？','显微截面中，左样的画层约 100 微米，右样只有 10 至 30 微米。示意图列出常见范围，具体样品可以超出它。',.5,.5,1],
+['85east','看不见的盐怎样损伤壁画？','第85窟西部盐害较重。盐反复溶解和结晶，可使地仗松散、脱离，连带画层脱落。这里用东壁图作示例，未对画中斑痕定因。',.55,.44,1]
+]],
+[96,'初唐','九层楼与北大像','前殿与主室','展开楼阁',3648,'在楼前先辨认屋檐的层次。进窟后顺着大佛举起的右手向上看，再留意侧窗如何照亮佛面。',[
+['96_0','九层楼后面藏着什么？','楼阁依崖而建，背后是倚坐的弥勒大佛。初建的佛殿为四层，历经改建，到民国才形成九层的面貌。',.51,.61,1],
+['96_1','两只手，说着不同的话','画面左侧是佛的右手。右手上扬作施无畏印，寓意解除恐惧与痛苦。左手平伸作与愿印，寓意满足心愿。',.45,.44,1],
+['96_2','佛面是怎样塑出来的？','匠人先依崖凿出轮廓，用草泥垒出体量，再用麻泥细塑五官，最后敷彩。侧面看，窗光勾出了眼睑与鼻梁。',.73,.51,1],
+['96_3','一张从树枝间拍下的照片','1924 年，华尔纳透过树枝拍下佛首。那时佛殿上层已经塌毁。黑白照片记录了面形，无法据此判断当时的彩绘颜色。',.49,.45,1],
+['96model','用模型对照倚坐姿势','双腿自然下垂，视线向下。这里展示项目中的数字模型，便于理解轮廓和手势，细部以文物照片为准。',.5,.47,1]
+]],
+[130,'盛唐','仰望南大像','主室正面','看视差',3654,'先看扶膝的左手，再仰望微微俯下的面孔。离佛越近，头部离眼睛越远，匠人怎样处理这种视差？',[
+['130_1','为什么把佛头塑得更大？','大佛高 26 米，佛头就高 7 米。从脚下仰望，远处的头部显得更小。加大头部比例，让下方的人也能看清神情。',.49,.48,1],
+['130_2','佛像也在向下看','头部微微前俯，眼睑半垂，嘴角略带笑意。和第96窟对看，两尊弥勒都举起右手，这一尊的左手扶在膝上。',.48,.45,1.06],
+['130_3','向上收拢的窟室','洞窟底宽 17.26 米，顶宽 11.95 米。抬头看覆斗形窟顶，中央的团龙华盖藻井为北宋浮塑。',.5,.5,1]
+]],
+[158,'中唐','卧佛与举哀者','西壁佛坛','看平面',3663,'让视线从佛首移到双足，感受横向展开的窟室。再回到佛面，比较佛的表情与身后举哀者的姿态。',[
+['158_0','这座窟为什么这么宽？','长 15.6 米的涅槃像卧在西壁的通长佛坛上。窟室横长 17.20 米，前方没有遮挡，便于看清整尊卧佛。',.45,.65,1],
+['158_1','半闭的双眼，微扬的唇角','佛像表现释迦牟尼涅槃的情景。沿着眼睑和嘴角的弧线看，安详的神情与身后举哀的人群形成对照。',.34,.49,1.14],
+['158_0','塑像身后，悲伤被画在墙上','西壁的举哀者分成两排，上排有 19 身菩萨，下排有 17 身罗汉。画中的人和坛上的卧佛共同构成了涅槃场景。',.55,.48,1.44]
+]],
+[427,'隋','金彩千佛','主室东披','看阵列',3563,'先找东披还留着金彩的小佛，再沿一行看过去。绿、白、青、褐反复出现，同样的身形里藏着颜色的变化。',[
+['427_5','整面墙如何有了节奏？','佛像一排接一排，绿、白、青、褐交替出现。东披仍保存着几排金彩。试试「看阵列」，从一身小佛看向整片窟顶。',.48,.5,1.21],
+['427_3','三组塑像，怎样彼此呼应？','主室里，每组由一佛和两位菩萨构成。三组造像可能寓意过去、现在和未来。这个解释仍留有讨论空间。',.5,.47,1],
+['427_2','从千佛回到一尊主佛','把视线放在主佛双肩，再移向两侧菩萨。体量与站位的变化，把注意力引回中央。',.5,.48,1]
+]],
+[16,'晚唐','千佛与藏经洞','甬道与主室','看阵列',3607,'走过甬道时，留意北壁上通往第17窟的门。进入主室后，再找环绕佛坛的一排排小佛。',[
+['16_4','为什么要画这么多佛？','千佛是修禅时观想的对象。对出资开窟的供养人来说，绘佛、礼佛也有积累功德的意义。墙上的重复与反复诵念彼此呼应。',.25,.43,1.25],
+['16_1','藏经洞，开在另一窟里','第17窟藏经洞的入口位于第16窟甬道北壁。经过这条通道，才进入宽阔的主室。',.74,.47,1],
+['16_2','同一座窟，留着不同时代','马蹄形佛坛上的塑像是清代重塑。四壁表层的绿底千佛绘于北宋或西夏，底层还能见到晚唐壁画。',.5,.48,1],
+['16_3','抬头找四龙团凤','把目光从藻井外缘一层层移到井心。边饰围出方形，内部的龙凤纹样围成圆形。',.5,.5,1]
+]],
+[285,'西魏','山中的禅室','南北壁与窟顶','看平面',3698,'数一数左右两壁各有多少个小洞口。再看窟顶，山间的禅僧与现实中的禅修空间遥相呼应。',[
+['c285_8','为什么在窟里再开小窟？','南、北两壁各凿四个小禅窟，可供僧人坐禅。主室平面近方形，西壁另有三龛。试着在平面图上把它们分开。',.49,.65,1],
+['c285_1','坐禅时的身体姿势','看禅僧盘起的双腿和身前的手。西壁主龛两侧的龛里，禅僧像也以结跏坐的姿态出现。',.52,.53,1],
+['c285_2','伏羲与女娲为什么在这里？','窟顶东披画有伏羲、女娲，四披边沿又有山居禅僧。把神话人物与山林放在一起看，仿佛禅室向外延伸成了一片天地。',.5,.45,1],
+['c285_5','画师怎样分隔不同情节？','在《五百强盗成佛》故事画中，试着沿山石、树木和建筑寻找场景的边界。它们也承担了分隔情节的作用。',.46,.5,1]
+]],
+[196,'晚唐','绕坛观像','窟檐与主室','看平面',3589,'从木构窟檐进入，穿过甬道，看佛坛后方的背屏怎样接到窟顶。留意坛前和两侧通道宽度的差别。',[
+['196_2','为什么把佛坛放在中央？','中心佛坛让人可以沿坛绕行，坛前留出更宽的观看空间。背屏从佛坛后部接到窟顶，隔开了前后的视线。',.5,.48,1],
+['196_3','菩萨与主佛，姿态有何不同？','主佛结跏趺坐，双手作说法印。再看这身胁侍菩萨，身体的曲线、衣褶和手臂的姿势都更舒展。',.5,.49,1],
+['196_1','崖壁前的木构窟檐','从外面看，木构窟檐遮护前室。进深方向上，前室、甬道、主室依次衔接。',.49,.43,1],
+['196_5','西壁的斗法故事','西壁画《劳度叉斗圣变》。试着先找人物的手势，再看衣带的方向，画师用这些线条引导视线。',.5,.5,1]
+]]];
+
+let mineral=0;const stories=[
+['左端 · 救人','鹿王从河中驮起溺水者。画师把这段放在横卷最左端，先从这里向右读。'],
+['左端 · 许诺','获救的人跪在地上发誓保密。接下来的情节要跳到画卷最右端，再反向读回来。'],
+['右端 · 告密','王后索要鹿皮，国王悬赏。获救的人为了赏金，进宫说出了鹿王的住处。'],
+['右端 · 围猎','国王一行乘车出发，队伍向画卷中心逼近。右边的故事由右向左展开。'],
+['中央 · 陈情','鹿王当面讲出救人的经过。国王下令保护鹿王。两端的故事在画面中央相遇。']
+];
+const methods=[
+['看点一 · 五层截面','从岩体到画层，中间隔了什么？','粗泥找平，细泥收面，再铺底色、施彩。拖动滑杆拆开各层。厚度参考研究示意图，各层按便于观察的比例展开。'],
+['看点二 · 矿物与颜色','同一种矿物，为什么深浅不同？','第85窟检出蓝铜矿、氯铜矿和孔雀石等。点色样换颜料，拖动模拟研磨。部分矿物粗粒较浓、细磨偏浅。变化仅作示意。'],
+['看点三 · 显微样品','两个红色截面，有什么不同？','观察浅色底层上方的红带。左样约 100 微米，右样约 10 至 30 微米。图中白色标尺分别代表 100 微米。'],
+['看点四 · 盐害机制','为什么画层会跟着泥层脱落？','湿度变化时，盐可能反复溶解与结晶。晶体在孔隙中生长，使地仗逐渐松散、脱离。动画概括第85窟的一种病害机制。']
+];
+const explore={
+158:['横向展开的涅槃窟','西壁佛坛承托长 15.6 米的卧佛。窟内横长 17.20 米、进深 7.28 米。拖动视点，看看前方空地怎样留出连续的视野。'],
+196:['从甬道到中心佛坛','沿示意路线进入主室，先到宽阔的坛前，再从侧面绕过佛坛。通顶背屏把主像与坛后的空间分隔开。'],
+285:['左右八间小禅窟','从入口向西看，左右各有四间小禅窟，正对面另有三座佛龛。拖动滑杆，让两侧的小禅窟依次亮起。'],
+130:['把视点移近，佛头看起来怎样？','金色扇面是眼睛看到佛头的角度。靠近佛脚，视线变陡，佛头占的视角变小。模型采用 26 米像高、7 米头高，视点距离为假设。'],
+96:['九层楼后，大佛依崖而坐','拖动时间轴，把木构分层移开。大佛留在原位，露出它与崖体的关系。动画用于解释遮挡关系，未按实际施工次序拆解。'],
+16:['从一身到一壁','小佛成行展开，像反复念诵的佛名。这是用第16窟东壁局部演示重复构图。切回原图，可看实际的排列和保存状态。'],
+427:['从一身到一壁','从东披照片中截取四身小佛，顺次铺开。再切回原图，看看真实的排列和颜色变化。演示的行列数不代表实物数量。']
+};
+function lesson(){
+ if(no===85)return methods[step];
+ if(no===257)return ['横卷路径  /  '+num(step+1)+' · 05',...stories[step]];
+ return ['专题演示  /  '+c[4],...explore[no]]
+}
+const diagram=id('diagram'),g=diagram.getContext('2d'),gold='#efbf80',pale='#ffeacc',teal='#79c2b4',dim='#a4bdb3';
+function line(a,b,x,y,col=gold,w=1){g.beginPath();g.moveTo(a,b);g.lineTo(x,y);g.lineWidth=w;g.strokeStyle=col;g.stroke()}
+function box(x,y,w,h,fill,edge){g.fillStyle=fill;g.fillRect(x,y,w,h);if(edge){g.strokeStyle=edge;g.lineWidth=1;g.strokeRect(x,y,w,h)}}
+function poly(points,fill,edge){g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=fill;g.fill();if(edge){g.strokeStyle=edge;g.lineWidth=.9;g.stroke()}}
+function circ(x,y,r,fill,stroke){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=1;g.stroke()}}
+function label(t,x,y,size=12,color=pale,align='center',font='Microsoft Yahei'){g.textAlign=align;g.textBaseline='middle';g.fillStyle=color;g.font=size+'px "'+font+'",sans-serif';g.fillText(t,x,y)}
+function dot(x,y){g.shadowBlur=15;g.shadowColor=gold;circ(x,y,11,'#ebb66925',gold);circ(x,y,4,'#ffd390');g.shadowBlur=0}
+function path(points,p){let t=clamp(p)*(points.length-1),i=Math.min(points.length-2,Math.floor(t)),m=t-i;
+ let [x,y]=points[i], [a,b]=points[i+1];let u=x+(a-x)*m,v=y+(b-y)*m;
+ for(let j=1;j<points.length;j++)line(...points[j-1],...points[j],j<=i?gold:'#b5c8ac55',1.6);line(x,y,u,v,gold,1.6);dot(u,v)}
+function pic(k,x,y,w,h){let im=cache[k];if(im?.naturalWidth)g.drawImage(im,x,y,w,h);else preload(k)}
+function draw(p){
+ if(mode!==3||no===96)return;
+ let W=diagram.width,H=diagram.height;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
+ let margin=Math.min(87*W/scene.clientWidth,H*.36),bottom=H*.105, z=Math.min(W/390,(H-margin-bottom)/267);g.setTransform(z,0,0,z,W*.5-195*z,(H+margin-bottom)*.5-132*z);
+ for(let x=5;x<390;x+=12)for(let y=0;y<257;y+=12)box(x,y,1,1,'#e7e1be21');
+ if(no===257){
+  let s=step,xx=[43,116,346,273,195],names=['救人','许诺','告密','围猎','陈情'];
+  pic('257_2',12,11,366,101);box(12,11,366,101,'#04101015','#c2935a');
+  label('西壁中段  ·  局部影像',195,128,11,dim);
+  line(42,196,346,196,'#adc1a477',1);
+  for(let i=0;i<5;i++){let x=xx[i],a=i===s,j=i<=s;
+   if(i===1||i===3||i===4){let b=i===4?1:i-1,h=xx[b],end=x+Math.sign(h-x)*17,t=a?clamp(p*2):j?1:0;
+   line(h+Math.sign(end-h)*14,196,h+Math.sign(end-h)*14+(end-h-Math.sign(end-h)*14)*t,196,j&&t>0?gold:'transparent',1.7);if(j&&t>=1){let r=Math.sign(h-x);line(end,196,end+r*6,191);line(end,196,end+r*6,201)}}
+   if(i===4&&s===4){line(258,196,212,196,gold,1.7);line(212,196,218,191);line(212,196,218,201)}
+   if(a) {circ(x,196,21+3*p,'#e9b56d16','#edb67188');label(['左起','向右读','跳至右端','向左读','两线相遇'][s],x,155,11,gold)}
+   circ(x,196,14,a?gold:'#10272a',j?gold:'#6f887c');label(num(i+1),x,196,12,a?'#101f1e':j?gold:dim);label(names[i],x,232,14,a?gold:pale)
+  }
+ }else if(no===85){
+  if(step===0){
+   let names=['砂砾岩','粗泥层','细泥层','底色层','画层'],thick=['岩体','5–30 mm','4–5 mm','50–150 μm','5–50 μm'],colors=['#665b4d','#a2764b','#cfab72','#ebdbb8','#387c82'];
+   for(let i=0;i<5;i++){
+    let x=15+i*(12+30*p),y=70+i*(8+6*p),w=[24,13,8,4,2][i];
+    poly([[x,y],[x+89,y-53],[x+89+w,y-51],[x+w,y+2]],'#b9a17d','#d9c394');
+    poly([[x,y],[x+w,y+2],[x+w,y+116],[x,y+114]],colors[i],gold);
+    g.save();g.transform(1,-53/89,0,1,x+w,y+2);
+    box(0,0,89,114,colors[i],gold);
+    if(i===4)pic('85east',0,0,89,114);else for(let a=0;a<330;a++)circ((a*31.7)%88,(a*a*3.45)%113,(4-i)*.45,a%2?'#140e0936':'#ffedc133');
+    g.restore();
+    let tx=x+w+89,ty=y-51+(i===4?86:0),dy=22+i*49;
+    line(tx,ty,295,dy,'#edcd9288');circ(tx,ty,2.3,gold);label(names[i],305,dy,13,pale,'left');label(thick[i],305,dy+17,11,dim,'left')
+   }
+  }else if(step===1){
+   let col=['#2867a6','#32877d','#57a379','#c96a3c'];let nm=['蓝铜矿','氯铜矿','孔雀石','铅丹'];let hue=[208,171,146,16][mineral];
+   for(let i=0;i<4;i++){let x=58+91*i;circ(x,218,i===mineral?18:14,col[i],i===mineral?gold:dim);label(nm[i],x,249)}
+   g.save();circ(111,92,81,'#162f3a',gold);g.clip();
+   let r=13-10*p;
+   for(let j=-1;j<166/(r*1.4);j++)for(let i=-1;i<166/(r*1.25);i++){
+    let x=31+i*r*1.35+Math.sin(j*11)*r*.43,y=12+j*r*1.31+Math.sin(i*9)*r*.36;
+    let L=31+32*p+14*Math.cos(j*23+i*9);
+    poly([[x-r,y],[x-r*.31,y-r],[x+r*.78,y-r*.45],[x+r*.8,y+r],[x,y+r*.84]],'hsl('+hue+',58%,'+L+'%)','#1436548c');
+    poly([[x-r,y],[x+r*.78,y-r*.45],[x,y+r*.84]],'#c1eafa2a')
+   }g.restore();circ(111,92,81,'transparent',gold);
+   label(nm[mineral],226,51,21,pale,'left','SimSun');label(['Cu₃(CO₃)₂(OH)₂','Cu₂Cl(OH)₃','Cu₂CO₃(OH)₂','Pb₃O₄'][mineral],226,81,15,dim,'left','Arial');
+   box(226,109,126,24,'hsl('+hue+',58%,'+(32+p*32)+'%)');label(p<.33?'颗粒较粗':p<.67?'继续研磨':'颗粒较细',226,153,12,gold,'left')
+  }else if(step===2){
+   pic('85sample',10,43,370,137);
+   let x=18+p*354;line(x,34,x,188,gold,2);label('约 100 μm',102,209,16,gold);label('10–30 μm',288,209,16,gold);label('红色画层  ·  显微截面',195,242,12,dim)
+  }else{
+   let q=clamp((p-.3)*2),gap=clamp((p-.6)*3)*29;
+   box(26,24,99,203,'#705c49');box(125,24,85,203,'#ae8255');
+   for(let i=0;i<850;i++)circ(28+(i*33.1%178),26+(i*i*8.44%199),i%4*.8,'#231b1555');
+   for(let i=0;i<48;i++){let x=106+((i*i*3.72)%108),y=31+(i*47%192);circ(x,y,2+5*(1-q),'#9ed7e4aa');let r=q*(i%8+4);poly([[x-r,y],[x,y-r],[x+r,y],[x,y+r]],'#f6f6e7d9','#e6ebe9b3')}
+   for(let i=0;i<7;i++){let x=210+Math.sin(i*.5)*gap,y=24+i*29;box(x,y,19,29,'#dbc299');box(x+19,y,4,29,'#eee1d4');box(x+23,y,6,29,'#419295')}
+   label('地仗',151,244,12,dim);label('画层',244,244,12,dim);
+   ['盐溶解','结晶生长','局部脱离'].forEach((t,i)=>{let on=Math.min(2,Math.floor(p*3))===i;circ(290,73+53*i,4,on?gold:'#526761');label(t,305,73+53*i,14,on?gold:dim,'left')})
+  }
+ }else if(no===427||no===16){
+  let im=cache[no===427?'427_5':'16_4'],k=Math.ceil(p*54)+1;
+  if(im?.naturalWidth)for(let i=0;i<55;i++){
+   let x=15+(i%11)*33,y=17+Math.floor(i/11)*44;
+   if(i>=k){box(x,y,30,41,'#102324','#b1cfb533');continue}
+   g.save();g.globalAlpha=i===k-1?1:.85;
+   if(no===427)g.drawImage(im,[256,305,352,399][(i+Math.floor(i/11)*2)%4],210,46,76,x,y,30,41);
+   else g.drawImage(im,161,133,27,41,x,y,30,41);g.restore();
+   if(i===k-1)box(x,y,30,41,'#fbd97a2a',gold)
+  }
+  label('照片局部  ·  重复排列示意',195,253,12,gold)
+ }else if(no===130){
+  let x=138+p*124,y=239,a=70,b=9,t=9+243*7/26;
+  line(28,252,366,252,dim);pic('130_1',18,9,110,243);
+  box(32,9,95,243,'#0716184d',dim);
+  poly([[x,y],[a,b],[a,t]],'#f4b15a52',gold);
+  line(x,y,a,252,teal);dot(x,y);label('视点',x,216,12,pale);
+  let angle=(Math.atan2(y-b,x-a)-Math.atan2(y-t,x-a))*180/Math.PI;
+  label(angle.toFixed(1)+'°',292,51,30,gold,'center','Georgia');label('佛头所占视角',292,84,12,dim);
+  label('7 m',149,33,15,gold);label('26 m',56,229,13,pale)
+ }else if(no===158){
+  box(23,53,344,146,'#142e2e',dim);box(27,56,336,47,'#876c48',gold);box(39,64,312,30,'#d7ab6c',gold);
+  label('卧佛    15.6 m',195,79,14,'#1d231c');label('西壁佛坛',195,34,13,gold);
+  let x=62+p*266;poly([[39,98],[351,98],[x,181]],'#f2c48726','#d3ae74');dot(x,181);
+  line(23,219,367,219,dim);label('17.20 m',195,239,14,gold);label('进深 7.28 m',x>195?85:304,182,11,dim);
+ }else if(no===285){
+  box(96,26,198,198,'#162e2f',dim);
+  for(let i=0;i<3;i++){let x=132+63*i;circ(x,27,19,'#826442',gold);label('龛',x,27,12)}
+  for(let i=0;i<8;i++){let x=i<4?58:294,y=182-42*(i%4);let on=p*8>=i;box(x,y,38,26,on?'#37645c':'#183637',on?gold:dim);label(num(i+1),x+19,y+13,11,on?gold:dim)}
+  label('西壁三龛',195,70,12,gold);label('主  室',195,125,20,pale);label('南',33,137);label('北',356,137);box(173,221,44,6,'#162e2f');label('东侧入口',195,244,12,gold)
+ }else{
+  box(85,6,220,187,'#142c2b',dim);box(172,193,46,35,'#133032',dim);box(128,227,134,30,'#133032',dim);
+  box(135,61,120,66,'#775c40',gold);box(135,60,120,6,gold);label('中心佛坛',195,96,14);label('背屏',195,47,11,gold);label('前室',231,242,11,dim);label('甬道',150,210,11,dim);
+  path([[195,242],[195,155],[112,155],[112,30],[278,30],[278,155],[195,155]],p)
+ }
+}
+
+const viewer=id('viewer'), meshPane=id('meshPane'),meshCanvas=id('meshCanvas'),depthControl=id('depth');
+let gl=null,meshProgram,nIndices,meshReady=false,rotX=-.23,rotY=-.42,dist=2.95,level=1,meshTimer,meshDrag,meshError=false;
+function setupMesh(tex,orig){
+ gl=meshCanvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true});if(!gl)throw new Error('WebGL unavailable');
+ meshProgram=gl.createProgram();
+ function shader(type,text){
+  let sh=gl.createShader(type);gl.shaderSource(sh,text);gl.compileShader(sh);
+  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh));
+  gl.attachShader(meshProgram,sh)
+ }
+ shader(gl.VERTEX_SHADER,`#version 300 es
+ precision highp float;
+ uniform sampler2D elevation;
+ uniform float h,ax,ay,zoom,ratio;
+ out vec2 uv;
+ out vec3 n;
+ out float wall;
+ float getH(vec2 st){return .009+.045*texture(elevation,st).r;}
+ void main(){
+  int i=gl_VertexID%(975*269);
+  uv=vec2(float(i%975)/974.,float(i/975)/268.);
+  float z=getH(uv);
+  wall=gl_VertexID>=975*269?1.:0.;
+  vec3 pt=vec3((uv.x-.5)*1.948,(.5-uv.y)*.536,((1.-wall)*z-.014)*h);
+  vec2 u=vec2(1./974.,0.),v=vec2(0.,1./268.);
+  vec3 norm=normalize(vec3((getH(uv-u)-getH(uv+u))*h,(getH(uv+v)-getH(uv-v))*h,.004));
+  float a=ax*h,b=ay*h;
+  mat3 R=mat3(cos(b),0.,-sin(b),0.,1.,0.,sin(b),0.,cos(b))*mat3(1.,0.,0.,0.,cos(a),sin(a),0.,-sin(a),cos(a));
+  pt=R*(pt+vec3(.27*(zoom-1.)/1.95,0.,0.));
+  n=R*norm;
+  gl_Position=vec4(pt.x*.94*zoom,pt.y*.94*zoom*ratio,-pt.z*.4,1.-pt.z*.26);
+ }`);
+ shader(gl.FRAGMENT_SHADER,`#version 300 es
+ precision highp float;
+ uniform sampler2D original;
+ uniform float h;
+ in vec2 uv;
+ in vec3 n;
+ in float wall;
+ out vec4 frag;
+ void main(){
+  vec3 a=texture(original,uv).rgb;
+  vec3 N=normalize(n),L=normalize(vec3(-.85,.52,.28));
+  float lam=max(0.,dot(N,L));
+  float shine=pow(max(0.,dot(N,normalize(L+vec3(0.,0.,1.)))),26.);
+  float value=dot(a,vec3(.3,.59,.11));
+  vec3 col=vec3(.08,.083,.069)+vec3(1.,.696,.379)*(.17+value*.93)*(.12+.91*lam)+vec3(.27,.21,.1)*shine;
+  col=mix(col,vec3(.37,.218,.087),smoothstep(.0,.15,wall));
+  frag=vec4(mix(a,col,smoothstep(0.,1.,h)),1.);
+ }`);
+ gl.linkProgram(meshProgram);if(!gl.getProgramParameter(meshProgram,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(meshProgram));
+ gl.useProgram(meshProgram);gl.enable(gl.DEPTH_TEST);
+ for(let [i,im] of [tex,orig].entries()){
+  let tx=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tx);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+  for(let p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE);
+  for(let p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.LINEAR);
+  gl.uniform1i(gl.getUniformLocation(meshProgram,i?'original':'elevation'),i)
+ }
+ let W=975,H=269,B=W*H,arr=new Uint32Array(6*((W-1)*(H-1)+2*(W-1)+2*(H-1))),m=0;
+ function quad(a,b,c,d){arr[m++]=a;arr[m++]=b;arr[m++]=c;arr[m++]=c;arr[m++]=b;arr[m++]=d}
+ for(let y=0;y<H-1;y++)for(let x=0;x<W-1;x++){let a=y*W+x;quad(a,a+W,a+1,a+W+1)}
+ for(let x=0;x<W-1;x++)for(let i of [x,x+B-W])quad(i,i+1,i+B,i+B+1);
+ for(let y=0;y<H-1;y++)for(let i of [y*W,y*W+W-1])quad(i,i+W,i+B,i+W+B);
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,arr,gl.STATIC_DRAW);nIndices=m;meshReady=true;
+}
+function renderMesh(){
+ if(!meshReady||meshPane.hidden||viewer.hidden)return;
+ const W=Math.round(meshCanvas.clientWidth*Math.min(2,devicePixelRatio)),H=Math.round(meshCanvas.clientHeight*Math.min(2,devicePixelRatio));
+ if(!W||!H)return;
+ if(meshCanvas.width!==W||meshCanvas.height!==H){meshCanvas.width=W;meshCanvas.height=H}
+ gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ for(let [k,val] of Object.entries({ax:rotX,ay:rotY,h:level,zoom:dist,ratio:W/H}))gl.uniform1f(gl.getUniformLocation(meshProgram,k),val);
+ gl.drawElements(gl.TRIANGLES,nIndices,gl.UNSIGNED_INT,0)
+}
+function changeDepth(d){level=d;depthControl.value=d*1000;renderMesh()}
+function animateMesh(){
+ cancelAnimationFrame(meshTimer);let begin=performance.now();
+ function frame(t){if(viewer.hidden||meshPane.hidden)return;let r=clamp((t-begin)/3200);changeDepth(.5-.5*Math.cos(Math.PI*r));if(r<1)meshTimer=requestAnimationFrame(frame)}
+ meshTimer=requestAnimationFrame(frame)
+}
+async function meshTab(on){
+ id('scroll').hidden=on;id('picHint').hidden=on;meshPane.hidden=!on;
+ id('meshTab').classList.toggle('on',on);id('imageTab').classList.toggle('on',!on);
+ if(!on)return;
+ if(!meshReady&&!meshError)try{
+  let both=await Promise.all([img('assets/beb872a24aedee2e8359.png'),img(pics['257_2'][0])]);setupMesh(...both)
+ }catch(e){meshError=true;id('meshTools').hidden=meshCanvas.hidden=true;id('fallback').hidden=false;id('fallback').src='assets/d4368c231481d64dda95.png';txt('meshHint','此设备使用 Blender 侧光预渲染图')}
+ if(meshReady)animateMesh()
+}
+function initViewer(){id('meshTabs').hidden=current!=='257_2';meshTab(current==='257_2'&&mode===1)}
+id('meshTab').onclick=()=>meshTab(true);id('imageTab').onclick=()=>meshTab(false);
+depthControl.oninput=()=>{cancelAnimationFrame(meshTimer);changeDepth(+depthControl.value/1000)};
+id('meshReplay').onclick=animateMesh;
+id('meshZoom').onclick=()=>{dist=dist>1.2?1:2.95;txt('meshZoom',dist>1.2?'看全幅':'看鹿王');renderMesh()};
+meshCanvas.onpointerdown=e=>{meshCanvas.setPointerCapture(e.pointerId);meshDrag=[e.clientX,e.clientY,rotX,rotY]};
+meshCanvas.onpointermove=e=>{if(meshDrag){rotY=clamp(meshDrag[3]+(e.clientX-meshDrag[0])*.009,-1.27,1.27);rotX=clamp(meshDrag[2]+(e.clientY-meshDrag[1])*.009,-1.2,1.2);renderMesh()}};
+meshCanvas.onpointerup=meshCanvas.onpointercancel=()=>meshDrag=null;
+new ResizeObserver(renderMesh).observe(meshCanvas);
+
+
+/* Catalogue order is separate from the earlier lesson IDs saved in local storage. */
+const photoFiles={"face96":"assets/80faa64cec7d8356e8a5.webp","base96":"assets/a2e1edb865d99bf094e3.webp","sleep158":"assets/5de1bf2750ec8c963b03.webp","west257":"assets/009cadc2cb4f81e0a6b6.webp","96_4":"assets/b68767cab94727d5b657.webp","96_5":"assets/e82931b17629d8f8a609.webp","257_1":"assets/4b3d686532a58c422642.webp","130_0":"assets/fa72252ed81cf41aaf85.webp","130_5":"assets/c8c5477c0cf69406003a.webp","16_0":"assets/a47cd28da7efc0d9d406.webp","16_5":"assets/dae6b41e0b4c24cfe09c.webp","427_0":"assets/eb266a74e8c7f84833bb.webp","427_1":"assets/c3d9b4bee4f4ac5f36c4.webp","427_4":"assets/bb22b9bf4e7aa62bbea5.webp","196_0":"assets/e99728c85663738909c3.webp","196_4":"assets/e4742b6a2bb4f7e2f47f.webp","c285_3":"assets/bde50480dd2364a487eb.webp","c285_4":"assets/00c75fde031374a8f4c6.webp","c285_10":"assets/4d1e01b2b30235feb3fd.webp","hall85":"assets/9eae827253fafaac281b.webp","altar85":"assets/164004d9cc8d8cf59982.webp","survey85":"assets/b6d7b22a80eba12e485f.webp","north85":"assets/e7f41099093b7286d204.webp","south85":"assets/e965d568996a8406305b.webp","west85":"assets/52329254b05d9ac3484d.webp","east85":"assets/9e8c98397881e529e47e.webp"}
+const fieldNotes={
+96:['与北大像对望','佛首正面 · 殿内仰视 · 历史影像',[
+ ['face96','正面','大佛在看哪里？','顺着大佛的目光往下看，再留意嘴角。点「回到 1924」，对照老照片里同一张脸。'],
+ ['96_1','仰望','往后退，能看见几层衣褶？','从殿内往上看，右掌在画面左边，几乎和脸一样醒目。留意领口往下层叠的弧线。'],
+ ['base96','座前','贴近佛座抬头','这张照片从底层向上拍，能看见双手和楼顶。试着从这张照片找出上一张里抬起的那只手。'],
+ ['96_2','侧影','一束光把鼻梁勾了出来','沿着亮处往上看，先是下颌、嘴唇，接着是鼻尖。再回到正面，看看光线怎样改变了表情。'],
+ ['96_3','1924','一百年前的目光','华尔纳拍摄的北大像佛首。辨认眉心和耳垂，再对照彩色照片里的梁架。两张照片的机位不同。'],
+ ['96_0','楼外','走出窟门，再看九层楼','楼檐贴着崖面向上叠起。试着把刚刚看到的佛首，放回楼阁后方的空间里。'],
+ ['96_4','殿顶','从檐下看向崖顶','沿屋脊看向两端，檐角的曲线在天空下格外清楚。'],
+ ['96_5','柱础','时间藏在脚下','这些石头曾经托起柱子。看一看每块石头上方留下的圆形轮廓。']
+]],
+257:['鹿王本生','西壁故事全卷 · 八幕循迹',[
+ ['west257','西壁全卷','一面墙，两个开头','从左边的河水和右边的宫殿出发，两条线在鹿王面前相遇。'],
+ ['257_0','窟心','鹿王藏在柱子背后','进门先看见中心塔柱。要找鹿王，视线得绕到柱子后方的西壁。'],
+ ['257_2','鹿王','同一只鹿出现了几次？','看上方伏卧的鹿，再看下方昂首的鹿。同一片赭红色里，时间已经向前走了一步。'],
+ ['257_3','北壁','顺着画带往北走','这里换成了须摩提女的故事。找找人物身后飞扬的衣带，和鹿王画里的线条有什么不同？'],
+ ['257_1','南壁','另一条故事线','南壁这段画带表现沙弥守戒的故事。留意画师如何用屋檐把不同时间隔开。']
+]],
+85:['从窟顶到画层','主室 · 四壁 · 显微截面',[
+ ['hall85','主室','一座窟，能看到几面墙？','从窟顶的方形藻井向下看，四面斜坡接上直立的墙壁。沿下方视图逐面展开。'],
+ ['east85','东壁','先找回入口','东壁正中的留白对应门洞。顺着洞口两边的画面，看看人物的高度如何变化。'],
+ ['north85','北壁','墙上的长队','从下缘的小画格向上看，大幅画面里的建筑与人物层层叠起。'],
+ ['west85','西壁','颜色消失的地方','放大右上方，看一看不规则的边缘。只凭照片，很难判断每处缺损的原因。'],
+ ['south85','南壁','走到另一侧','和北壁对着看。两面墙下缘都能找到一连串小画格，哪一侧更容易看清？'],
+ ['altar85','佛坛','三尊像，三种高度','中间的坐佛与两旁的弟子各有自己的台座。沿台座边缘向下看，还有一层更宽的平台。'],
+ ['85east','山石','蓝绿之间','山石的颜色和颗粒、保存状况都有关系。照片能带你找到颜色，确认矿物还需要检测。'],
+ ['85sample','显微','红色下面有什么？','这是两块画层样品的显微截面。最外面的红色只是薄薄一层，下面还能分出几种颜色？'],
+ ['survey85','保护','把人放回画面里','研究人员在窟内记录壁画。用他们的身高作参照，再看窟顶有多远。']
+]],
+130:['仰望南大像','正面佛首 · 主像 · 藻井',[
+ ['130_2','佛首','当你仰头，佛像也在低头','微俯的头部让人从下方也能看清眼睑和微微上扬的嘴角。'],
+ ['130_1','主像','找一找扶膝的手','从暗处的衣纹往上看。与北大像相比，这尊弥勒的左手落在膝上。'],
+ ['130_3','窟顶','把目光再抬高一点','一重重方框把视线引到中央。试着从圆形纹饰中分辨龙的轮廓。'],
+ ['130_5','甬道','褪色后的队伍','甬道北壁的供养人画像已有些模糊。放大看看还能辨认出几个人。'],
+ ['130_0','崖外','把大佛放回山里','从崖前回望，栈道与洞口的尺度让人更容易想象大像窟的高度。']
+]],
+158:['卧佛与举哀者','涅槃窟内景 · 佛首近观',[
+ ['158_0','内景','为什么这座窟这么宽？','顺着西壁看，佛坛横向展开。把视线从卧佛移向身后的壁画，看画里的人怎样表达悲伤。'],
+ ['sleep158','佛首','安静的一张脸','沿着眉弓到眼睑，再看唇角。身后的菩萨与安静的面庞出现在同一个画面里。'],
+ ['158_1','侧光','把光线调暗之后','换一张光线更暗的照片。最先浮现的是鼻梁，还是衣纹？']
+]],
+427:['金彩千佛','前室 · 中心柱 · 千佛',[
+ ['427_3','主室','三组造像如何相遇？','先看中间，再看左右两边。站在这里，几组造像同时进入视野。'],
+ ['427_1','前室','进门，再进一扇门','透过中央的开口，能看到后方的主室。把视线移到两侧，找找守在门旁的身影。'],
+ ['427_2','柱东','一佛与两位菩萨','留意主尊的肩线，再看两侧菩萨的站姿。'],
+ ['427_4','柱西','绕到柱子另一边','换到中心柱西面。把这组造像的头光和手势，与东面放在一起比较。'],
+ ['427_5','千佛','一排里有几种颜色？','顺着一行小佛看过去。像是在重复，衣色却不断改变。东披还保留着金彩。'],
+ ['427_0','窟檐','回头看一眼屋檐','木构窟檐把入口框了起来。留意柱子之间的间距。']
+]],
+16:['藏经洞旁的甬道','主室 · 甬道 · 藻井',[
+ ['16_2','主室','正面看佛坛','佛坛与背后的千佛在同一条视线上。先看两端伸出的部分，再看中间的造像。'],
+ ['16_1','甬道','身旁还有一个入口','第 17 窟藏经洞开在第 16 窟甬道北壁。往主室走时，很容易错过旁边的门。'],
+ ['16_4','东壁','千佛之间的一扇门','退远一点，成排的佛像像一层细密的纹样。放大后，看看它们的衣色。'],
+ ['16_3','窟顶','方框里藏着一个圆','从外面的方形边饰往里找。井心里，龙与凤围成一圈。'],
+ ['16_5','供养','看手中的花','把目光移到菩萨手中的花，再顺着衣带的走向看。'],
+ ['16_0','外景','从崖外辨认窟口','屋檐下的阴影与向阳的崖壁之间，就是刚才走过的入口。']
+]],
+285:['山中的禅室','禅窟 · 西壁 · 窟顶',[
+ ['c285_8','北壁','一座窟里，还有几座窟？','沿着墙脚数一数，北壁开了四间小禅窟。打开全景，再转身找另一侧的四间。'],
+ ['c285_1','西壁','坐禅的人','西壁小龛里的禅僧双腿盘起。把目光落在双手交叠的地方。'],
+ ['c285_3','日天','白昼在这一边','西壁南侧上方，日天与诸星排在一起。切到下一张，另一边是谁？'],
+ ['c285_4','月天','夜晚也在同一面墙上','西壁北侧上方是月天与七曜。和日天一侧对照，人物的排列有什么不同？'],
+ ['c285_2','窟顶','抬头看伏羲与女娲','沿着弯曲的身躯寻找两个人首。它们就在窟顶东披。'],
+ ['c285_5','南壁','画师在哪里切换场景？','《五百强盗成佛》故事中，一座山、一棵树或一间屋子，都可能意味着下一幕。'],
+ ['c285_10','东壁','面向入口再抬头','东壁说法图里，人物的视线把你的目光引向了哪里？']
+]],
+196:['绕坛观像','中心佛坛 · 背屏 · 木构窟檐',[
+ ['196_2','佛坛','为什么佛坛放在中间？','沿着两侧看，佛坛周围留出了绕行的空间。向上看，背屏一直伸向窟顶。'],
+ ['196_3','胁侍','站着的身体如何转弯？','沿肩、腰、膝连成一条线，再看垂下的衣带怎样顺着身体弯曲。'],
+ ['196_4','窟顶','边角也值得看','在藻井边饰里找一段重复的花纹，试着看它到了转角怎样接下去。'],
+ ['196_5','西壁','衣带指向哪边？','《劳度叉斗圣变》的四魔女各有不同的姿态。试着只看手势，猜猜人物在做什么。'],
+ ['196_1','窟檐','一座木构门面','把目光从木柱移到横梁，再沿屋檐看向两侧的崖面。'],
+ ['196_0','外景','退到树影下','从外面回看，木构窟檐和崖壁连在一起。现在能找到刚刚细看的门面吗？']
+]]}
+const muralStops=[
+ ['落水',.057,'河水里，有人在呼救','先看最左边的浅色水面。落水人伸出了手，岸上的鹿正回过头。'],
+ ['救人',.102,'鹿背上多了一个人','看那只跃起的鹿。画师让同一只鹿再次出现，几步之间，救人的动作就接上了。'],
+ ['许诺',.18,'跪着的人答应了什么？','鹿王只请他保守秘密。先记住这个人，再跳到画卷最右端。'],
+ ['求鹿',.92,'宫殿里，有人梦见了一只鹿','王后想要梦中九色鹿的皮。故事从右端重新开始，这次，目光要往左走。'],
+ ['告密',.801,'门外，又有人跪了下来','他就是受救的人。第一次跪下是为了谢恩，这一次却为了赏金说出了鹿王的下落。'],
+ ['出发',.665,'哪匹马没有人骑？','白马拉着有篷的车，队伍正往左走。再往前，国王已经换乘了坐骑。'],
+ ['惊醒',.287,'还有谁比马蹄声更快？','往上看，鹿王还卧在山间。故事里，乌鸦飞来把它叫醒。'],
+ ['陈情',.391,'鹿王和国王终于相遇','鹿王讲出了救人的经过。两条故事线在这里相遇，国王下令保护鹿王。']
+]
+
+let originLab=false,ci=0,c,no,step=0,idx=0,mode=1,split=.29,focus=.36,fy=.5,zoom=1,light=-.76,ly=-.55,playing=false,prog=.7,tick=0,uid=0,manual=0,prepared=false,cache={},current='',layout={},archive=[],saved=[],pausedAt=0;
+let scene=id('scene'),photo=id('photo'),surface=id('surface'),ctx=surface.getContext('2d'),clip=id('clip'),slider=$('input'),panel=id('panel'),windowEl=id('window'),mini=id('mini');
+let tile=document.createElement('canvas'),buffer=tile.getContext('2d',{willReadFrequently:true}),pixels,albedo,out,w,h;
+const get=(key)=>{try{return JSON.parse(localStorage.getItem('kujian3'+key))||[]}catch{return[]}};
+archive=get('archive');saved=get('saved');
+function commit(){try{localStorage.setItem('kujian3archive',JSON.stringify(archive));localStorage.setItem('kujian3saved',JSON.stringify(saved))}catch{notice('当前浏览器仅在本次打开时保存')}}
+let toast;
+function notice(t){txt('toast',t);id('toast').hidden=false;clearTimeout(toast);toast=setTimeout(()=>id('toast').hidden=true,1850)}
+function place(){return [ci,idx,mode,step,focus,fy,zoom,split,prog,light,ly,mineral]}
+function pin(a){return [a[0],a[2]===3?0:a[1],a[2],a[3]].join('/')}
+function remember(){if(!id("journey").hidden||!panel.hidden)return;let a=place();archive=[a,...archive.filter(x=>pin(x)!==pin(a))].slice(0,36);commit();updateSave()}
+function updateSave(){let v=saved.some(x=>pin(x)===pin(place()));id('bookmark').classList.toggle('on',v);id('bookmark').setAttribute('aria-pressed',v)}
+id('bookmark').onclick=()=>{let a=place(),old=saved.length;saved=saved.filter(x=>pin(x)!==pin(a));if(saved.length===old){saved.unshift(a);notice('已加入「重温」')}else notice('已取消收藏');commit();updateSave()};
+function preload(k){if(cache[k])return;let im=cache[k]=new Image();im.onload=()=>draw(prog);im.src=pics[k][0]}
+function img(url){return new Promise(ok=>{let a=new Image();a.onload=()=>ok(a);a.src=url})}
+function resize(){
+ let [W,H]=[scene.clientWidth,scene.clientHeight];if(!W||!H)return;
+ let D=Math.min(2.6,window.devicePixelRatio||1.5);
+ for(let cv of [diagram,surface]){cv.width=Math.round(W*D);cv.height=Math.round(H*D)}
+ fit();draw(prog)
+}
+function fit(){
+ if(!current||mode===3)return;
+ let W=scene.clientWidth,H=scene.clientHeight,[,,,a,b]=pics[current],r=a/b;
+ let s=zoom*Math.max(W/a,H/b),dw=a*s,dh=b*s;
+ let left=clamp(W*.5-focus*dw,W-dw,0),top=clamp(H*.535-fy*dh,H-dh,0);
+ Object.assign(photo.style,{left:left+'px',top:top+'px',width:dw+'px',height:dh+'px'});
+ layout={dw,dh,W,H,left,top};
+ Object.assign(windowEl.style,{width:100*W/dw+'%',left:-100*left/dw+'%'});
+ id('thumb').style.objectPosition='50% '+fy*100+'%';
+ id('bar').style.left=(split*100)+'%';
+ surface.style.clipPath='inset(0 0 0 '+(split*100)+'%)';
+ if(prepared)paint()
+}
+async function prepare(){
+ let key=++uid;prepared=false;ctx.clearRect(0,0,surface.width,surface.height);
+ if(mode===3||!mode)return;
+ let d=pics[current],a=await img(d[mode]),b=await img(d[0]);if(key!==uid)return;
+ let scale=Math.min(1,790/Math.min(a.width,a.height),1500/Math.max(a.width,a.height));
+ w=tile.width=Math.round(a.width*scale);h=tile.height=Math.round(a.height*scale);
+ buffer.drawImage(a,0,0,w,h);pixels=buffer.getImageData(0,0,w,h).data;
+ buffer.drawImage(b,0,0,w,h);albedo=buffer.getImageData(0,0,w,h).data;
+ out=buffer.createImageData(w,h);prepared=true;paint()
+}
+function paint(){
+ if(!mode||mode===3||!prepared)return;
+ let {dw,dh,W,H,left,top}=layout;
+ let x0=Math.max(0,Math.floor(-left*w/dw)-2),x1=Math.min(w,Math.ceil((W-left)*w/dw)+2),y0=Math.max(0,Math.floor(-top*h/dh)-2),y1=Math.min(h,Math.ceil((H-top)*h/dh)+2);
+ let lz=.34,inv=1/Math.hypot(light,ly,lz),X=light*inv,Y=ly*inv,Z=lz*inv,d=out.data,n=pixels;
+ for(let y=y0;y<y1;y++)for(let i=(y*w+x0)*4,end=(y*w+x1)*4;i<end;i+=4){
+  if(mode===1){
+   let x=(n[i]-127.5)/126.225,v=(n[i+1]-127.5)/126.225,z=Math.sqrt(Math.max(0,1-x*x-v*v)),ao=n[i+2]/255;
+   let lam=x*X+v*Y+z*Z,shine=Math.max(0,2*lam*z-Z);shine*=shine;shine*=shine;shine*=shine;shine*=shine;
+   let tone=(albedo[i]+albedo[i+1]*1.6+albedo[i+2]*.4)/765;
+   let a=ao*(.27+.94*tone)*(.21+1.7*Math.max(0,lam))+.16*(1-z),spec=shine*ao*70;
+   d[i]=21+246*a+spec;d[i+1]=24+167*a+spec;d[i+2]=19+90*a+spec;
+  }else{
+   let a=Math.min(1,Math.max(0,(n[i]-17)/220));let u=Math.abs(albedo[i]-albedo[i+4]||0)+Math.abs(albedo[i]-albedo[i+4*w]||0);a=clamp(a*.46+u*.029);d[i]=9+243*a;d[i+1]=30+176*a;d[i+2]=31+100*a
+  }d[i+3]=255
+ }
+ buffer.putImageData(out,0,0,x0,y0,x1-x0,y1-y0);let f=surface.width/W;ctx.drawImage(tile,left*f,top*f,dw*f,dh*f)
+}
+const modeNames=['原图','浮雕','金线'];
+function count(){return mode===3?(no===257?5:no===85?4:1):c[7].length}
+function index(){return mode===3?step:idx}
+function labels(){
+ let last=mode===3,N=count(),k=index();
+ let title=last?lesson():['细看  /  '+num(k+1)+' · '+num(N),...c[7][idx].slice(1,3)];
+ if(last&&no===85)title[0]=title[0].replace('看点','图解');
+ txt('counter',title[0]);txt('question',title[1]);txt('answer',title[2]);
+ html('modes',[...modeNames,no===85?['拆画层','磨颜料','看截面','看盐害'][step]:c[4]].map((n,i)=>'<button data-mode="'+i+'" class="'+(mode===i?'on':'')+'">'+icon(['photo','relief','line','story'][i])+n+'</button>').join(''));
+ html('steps',Array.from({length:N},(_,i)=>'<button data-step="'+i+'" aria-label="第'+(i+1)+'节"><i style="width:'+(i<k?100:i===k?100:0)+'%"></i></button>').join(''));
+ html('next',(k+1<N?(last?'下一节':'下一处'):last?'回原图':c[4])+icon('next'));
+ id('prev').style.visibility=k||last?'visible':'hidden';
+ let left=current==='96model'?'模型演绎':current==='96_3'?'历史影像':no===85?'研究图版':'文物照片';
+ let a=mode===1?'浮雕演绎 · 滑动图面移光':mode===2?'提取金线 · 拖线对照':layout.dw>layout.W+3?'拖动看细节 · 双击缩放':'双击放大细节';
+ if(last){left=no===96?'Blender · 结构示意':no===85?['研究剖面 · 非等比例','粒度与颜色示意','研究图版 · 图 13.41','病害机制示意'][step]:no===257?'叙事示意 · 非整卷':'原理示意 · 非测绘';a=no===257?'点下方分段看剧情':'拖动下方滑杆'}
+ html('caption','<span>'+left+'</span><span>'+a+'</span>');
+ let ranges=no===85?[['合拢','分层'],['粗颗粒','细颗粒'],['左样','右样'],['溶解','脱离']][step]:no===96?['片头','片尾']:no===130?['近','远']:no===158?['左侧','右侧']:no===257?['救人','陈情']:no===285?['南壁','北壁']:no===196?['入窟','绕坛']:['一身','成片'];
+ txt('lo',ranges[0]);txt('hi',ranges[1]);
+}
+function loadScene(reset=true){
+ c=caves[ci];no=c[0];let row=c[7][idx];current=row[0];
+ if(reset){[focus,fy,zoom]=row.slice(3);split=mode===1?.29:.17;light=-.76;ly=-.55;prog=mode===3?(no===96?0:no===85&&step===0?.96:no===257?1:.65):0}
+ let last=mode===3;let movieOn=last&&no===96;
+ scene.classList.toggle('science',last);
+ html('choose',originLab?'← 实验室':'第 '+no+' 窟 '+icon('down'));id('choose').setAttribute('aria-label',originLab?'返回洞窟选择':'选择洞窟');txt('where',c[1]+'   ·   '+c[3]);txt('name',c[2]);
+ id('full').hidden=last;id('full').setAttribute('aria-label',current==='257_2'?'查看完整图与立体浮雕':'看完整资料图');id('full').style.width=current==='257_2'?'65px':'35px';id('full').style.borderRadius='25px';id('full').style.fontSize='12px';html('full',icon('focus')+(current==='257_2'?'3D':''));photo.hidden=last;surface.hidden=last||!mode;id('bar').hidden=last||!mode;diagram.style.display=last&&!movieOn?'block':'none';clip.hidden=!movieOn;
+ mini.hidden=last;id('scrub').hidden=!last;
+ if(!last){photo.src=pics[current][0];photo.alt=c[2]+' · '+row[1];id('thumb').src=pics[current][0]}
+ if(movieOn){if(!clip.getAttribute('src'))clip.src=movie;clip.onloadedmetadata=()=>clip.currentTime=prog*clip.duration;if(clip.duration)clip.currentTime=prog*clip.duration}
+ slider.value=1000*(no===257&&last?step/4:prog);prepared=false;fit();prepare();labels();draw(prog);remember();updatePlay()
+}
+function updatePlay(){
+ html('play',icon(playing?'pause':'play'));id('play').setAttribute('aria-label',playing?'暂停':'播放导览')
+}
+function stop(){playing=false;clip.pause();updatePlay()}
+function jump(k,autoplay=false){
+ stop();if(mode===3)step=k;else idx=k;
+ loadScene();if(autoplay)play(true)
+}
+function change(m){stop();if(mode===3&&no===85&&idx!==step){idx=step;[focus,fy,zoom]=c[7][idx].slice(3)}mode=m;step=mode===3&&no===85?idx:0;
+ if(mode===3){loadScene();if(no!==85||step!==2)play(true)}
+ else{split=mode===1?.29:.14;prog=0;loadScene(false)}
+}
+function advance(dir){
+ let k=index()+dir;
+ if(k>=0&&k<count())jump(k);
+ else if(mode===3){change(0)}else if(dir>0)change(3)
+}
+function play(newStart=false){
+ if(playing){stop();remember();return}
+ if(newStart||prog>=.995){if(!newStart&&prog>=.995&&index()===count()-1&&count()>1)jump(0);prog=0}
+ playing=true;tick=performance.now();updatePlay();if(mode===3&&no===96){if(clip.duration)clip.currentTime=prog*clip.duration;clip.play().catch(()=>stop())}
+}
+let prevTime=0;
+function run(t){
+ requestAnimationFrame(run);
+ if(!id("journey").hidden||panel.hidden===false||document.hidden)return;
+ if(t-prevTime<41)return;prevTime=t;
+ if(playing){
+  let dt=Math.min(100,t-tick);tick=t;
+  if(mode===3&&no===96){prog=clip.currentTime/(clip.duration||12.29);if(clip.ended)prog=1}
+  else prog=clamp(prog+dt/(mode===3&&no===257?4400:mode===3&&no===85?7900:7400));
+  if(mode===3){draw(prog);slider.value=no===257?step*250:prog*1000}
+  else {
+   if(mode===1){light=-.9*Math.cos(prog*5);ly=-.4-.38*Math.sin(prog*6)}
+   if(mode){split=.47+.36*Math.sin(prog*6.28-.55);fit()}
+   else {let row=c[7][idx];zoom=row[5]*(1+.14*prog);fit()}
+  }
+  let seg=$('#steps button:nth-child('+(index()+1)+') i');if(seg)seg.style.width=prog*100+'%';
+  if(prog>=1){if(index()+1<count())jump(index()+1,true);else{stop();remember()}}
+ }else if(mode===1&&t>manual&&prepared&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&t%90<48){light=-.7+.36*Math.sin(t*.00058);ly=-.54+.32*Math.cos(t*.00072);paint()}
+}
+let drag=null,lastTap=0;
+function pos(e,el){let r=el.getBoundingClientRect();return [clamp((e.clientX-r.left)/r.width),clamp((e.clientY-r.top)/r.height)]}
+html('full',icon('focus'));
+id('full').onclick=()=>{stop();id('viewer').hidden=false;initViewer();let el=id('whole');el.src=pics[current][0];el.style.width='100%';txt('picTitle','第 '+no+' 窟 · '+(current==='96model'?'模型演绎':no===85?'研究图版':'资料图'));id('scroll').scrollLeft=0};
+id('whole').onclick=e=>{let el=e.currentTarget,rect=el.getBoundingClientRect(),view=id('scroll'),r=(e.clientX-rect.left)/rect.width;
+el.style.width=el.style.width==='100%'?Math.max(190,Math.min(550,pics[current][3]/pics[current][4]*140))+'%':'100%';view.scrollLeft=el.offsetWidth*r-view.clientWidth/2};
+scene.onpointerdown=e=>{
+ if(e.target.closest('#full'))return;
+ if(mode===3&&no===85&&step===1){
+ let [x,y]=pos(e,scene),mat=g.getTransform().inverse(),pt=new DOMPoint(x*diagram.width,y*diagram.height).matrixTransform(mat);
+ if(pt.y>187&&pt.y<264){mineral=clamp(Math.round((pt.x-58)/91),0,3);draw(prog);remember()}
+ return
+ }
+ if(mode===3)return;stop();let [x,y]=pos(e,scene);scene.setPointerCapture(e.pointerId);
+ drag=[x,y,focus,fy,mode===2||mode===1&&Math.abs(x-split)<.09?'split':mode===1?'light':'pan'];
+};
+scene.onpointermove=e=>{
+ if(!drag||mode===3)return;let [x,y]=pos(e,scene),[a,b,f,u,type]=drag;
+ if(type==='split')split=clamp(x,.017,.983);
+ if(type==='light'){light=2*x-1;ly=2*y-1;manual=performance.now()+12000}
+ if(type==='pan'){focus=clamp(f+(a-x)*layout.W/layout.dw);fy=clamp(u+(b-y)*layout.H/layout.dh)}
+ fit()
+};
+scene.onpointerup=e=>{
+ if(!drag)return;
+ let [x,y]=pos(e,scene);
+ if(Math.abs(x-drag[0])+Math.abs(y-drag[1])<.025){
+  let time=Date.now();
+  if(time-lastTap<350){let row=c[7][idx];if(zoom>row[5]+.4)[focus,fy,zoom]=row.slice(3);
+  else{focus=(x*layout.W-layout.left)/layout.dw;fy=(y*layout.H-layout.top)/layout.dh;zoom=row[5]*1.9}fit()}
+  lastTap=time
+ }drag=null;remember()
+};
+scene.onpointercancel=()=>drag=null;
+mini.onpointerdown=e=>{stop();mini.setPointerCapture(e.pointerId);focus=pos(e,mini)[0];fit()};
+mini.onpointermove=e=>{if(mini.hasPointerCapture(e.pointerId)){focus=pos(e,mini)[0];fit()}};
+mini.onpointerup=remember;
+slider.oninput=()=>{stop();prog=+slider.value/1000;if(no===257){step=Math.round(prog*4);labels();prog=1}
+ else if(no===96&&clip.duration)clip.currentTime=prog*clip.duration;draw(prog);updateSave()};
+slider.onchange=remember;
+id('play').onclick=()=>play();id('next').onclick=()=>advance(1);id('prev').onclick=()=>advance(-1);
+id('modes').onclick=e=>{let b=e.target.closest('button');if(b)change(+b.dataset.mode)};
+id('steps').onclick=e=>{let b=e.target.closest('button');if(b)jump(+b.dataset.step)};
+html('bookmark',icon('save'));html('info',icon('info')+'图文来源');html('prev',icon('prev'));
+function nav(v){$('nav').innerHTML=['回到行程','互动细看','我的重温'].map((x,i)=>'<button class="'+(i===v?'on':'')+'" data-nav="'+i+'">'+icon(['menu','focus','history'][i])+x+'</button>').join('')}
+function closePanel(){panel.hidden=true;nav(1);id('journey').hidden=true}
+function openPanel(t,body,v=0){
+ stop();nav(v);panel.hidden=false;id('journey').hidden=true;panel.innerHTML='<div class="row"><h2>'+t+'</h2><button aria-label="关闭" onclick="closePanel()">'+icon('close')+'</button></div>'+body;panel.scrollTop=0
+}
+function entry(i,func,sub='',j=0){let x=caves[i];return '<button class="list" onclick="'+func+'"><img alt="" src="'+(func.startsWith('preview')?photoCover(i):pics[x[7][j][0]][0])+'"><span><small>第 '+x[0]+' 窟 · '+x[1]+'</small><b>'+(sub||x[2])+'</b></span>'+icon('go')+'</button>'}
+function directory(){openPanel('实拍图集','<p>按现场窟号选择，先看一眼进窟后值得留意的地方。实际开放和参观路线以现场安排为准。</p>'+caves.map((x,i)=>i).sort((a,b)=>caves[a][0]-caves[b][0]).map(i=>entry(i,'preview('+i+')')).join(''))}
+const caveSpaceNotes={257:'中心塔柱和主龛构成窟心焦点。平面关系图强调柱体与周围礼佛、观画空间的关系。',85:'用独立画层剖面展示粗泥、细泥、底色与颜料层的层次关系。层次图为保护研究主题示意，不能代表所有部位的采样结果。',96:'从窟前进入主室，视线对准北大像。这里的体块帮助理解楼阁背后与洞内造像的联系，造像细节请看专门影像。',130:'高大造像和向上收拢的窟室构成仰望体验。这里仅示意主像、主室与观看方向的关系。',158:'卧佛沿佛坛横向展开。俯视图把主室长轴、佛坛和洞内观看区域放在一起比较。',427:'三个佛与胁侍组合将视线引向主室。重复小点表示千佛题材的阵列节奏，不是壁画重绘。',16:'甬道把入口与主室连起来。点选平面观察主室和甬道的串联关系，北侧小开口示意第17窟入口。',285:'两侧各四处禅窟与西壁三龛分开呈现，便于比较主室、侧壁小室和造像龛的位置。',196:'从前室经甬道进入主室，中心佛坛后有接近窟顶的背屏。平面图突出绕坛观像的空间关系。'};
+function preview(i){showAlbum(i)}
+function enter(i,fromLab=false){originLab=fromLab;ci=i;idx=step=0;mode=0;closePanel();loadScene()}
+function restore(type,j){let a=(type?saved:archive)[j];if(a[2]===4){showAlbum(a[0],a[1],a[3],a[4]);return}[ci,idx,mode,step,focus,fy,zoom,split,prog,light,ly,mineral=0]=a;closePanel();loadScene(false);manual=performance.now()+12000}
+function recs(arr,v){return arr.map(([i,j,m,s],n)=>m===4?photoRecord(arr[n],v,n):entry(i,'restore('+v+','+n+')',caves[i][2]+' · '+(m===3?(caves[i][0]===85?['分层','研磨','截面','盐害'][s]:caves[i][4]+(caves[i][0]===257?' '+num(s+1):'')):modeNames[m]+' '+num(j+1)),j)).join('')}
+function historyPage(){openPanel('我的重温','<p>在这台设备的当前浏览器里，接着上次的位置看。清除浏览器数据会移除记录。</p><h3>我的收藏　'+saved.length+'</h3>'+(recs(saved,1)||'<p>在细看页轻点右上角的书签，保存你喜欢的画面与观察方式。</p>')+'<h3>最近看过</h3>'+recs(archive,0),2)}
+function info(){let book=no===85;openPanel('图文与方法','<h3>第 '+no+' 窟 · '+c[2]+'</h3><p>'+(book?'材料与病害依据敦煌研究院与盖蒂保护研究所的第85窟合作研究。参见英文版第157页图13.4、第172页表13.1、第180页图13.41、13.42及第233页。':'图像与解说依据敦煌研究院第'+no+'窟介绍。'+(no===96?'黑白佛首为华尔纳1924年摄。彩色模型及楼阁展开动画来自本项目 Blender 工程。':'')+(no===257?'鹿王图为研究院发布的局部。叙事顺序根据整卷说明另绘，图中没有展示全部情节。':''))+'</p><a target="_blank" rel="noopener" href="'+(book?'https://www.getty.edu/publications/virtuallibrary/9781606061572.html':'https://www.dha.ac.cn/info/1425/'+c[5]+'.htm')+'">查看原始资料 ↗</a><h3>如何看图</h3><p>右上角取景框可查看完整资料图。鹿王故事局部另有可调整高度与角度的立体浮雕。原图可拖动、双击放大。浮雕模式下，拖分界线比较，滑动图面移光。金线是从明暗边缘提取的线条。下方小图可定位横向细节。播放键可按顺序讲解各处看点。</p><h3>数字演绎的范围</h3><p>浮雕由影像明暗和局部手工轮廓生成，金线也会显示裂隙和色块边界。两者均为视觉辅助，不能用作实测深度或原始笔迹。图解只展示文献支持的关系。矿物及盐害案例仅对应第85窟。</p><h3>使用范围</h3><p>项目内部设计研究。影像权利归原权利人，公开发布需另行核实许可。</p>',1)}
+$('nav').onclick=e=>{let b=e.target.closest('button');if(!b)return;if(+b.dataset.nav===0){panel.hidden=true;journeyTab=0;renderJourney()}else if(+b.dataset.nav===1){let enterBtn=panel.querySelector('.primary');if(!panel.hidden&&enterBtn)enterBtn.click();else closePanel()}else setJourneyTab(3)};
+id('choose').onclick=()=>originLab?digitalLab():directory();id('info').onclick=info;
+document.onkeydown=e=>{if(gallery.open||!id('journey').hidden)return;if(e.key==='Escape'&&!panel.hidden){panel.querySelector('.row button').click();return}if(!id('viewer').hidden){if(e.key==='Escape')id('viewer').hidden=true;return}if(e.key==='Escape'){setJourneyTab(2);return}if(!panel.hidden||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')advance(1);if(e.key==='ArrowLeft')advance(-1)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();remember()}});
+nav(1);loadScene();resize();new ResizeObserver(resize).observe(scene);requestAnimationFrame(run);
+for(let k of ['257_2','85east','85sample','16_4','427_5','130_1'])preload(k);
+
+const gallery=id('gallery')
+const allViews=i=>fieldNotes[caves[i][0]][2]
+const getPhoto=k=>photoFiles[k]||pics[k][0]
+const photoCover=i=>getPhoto(allViews(i)[0][0])
+const tourLinks={257:'绕到中心柱西侧，找西壁上的鹿王。',285:'进入主室，转向两侧找小禅窟。'}
+function photoCredit(n,key){
+ if(key==='face96')return ['Tony Law · National Geographic','https://www.nationalgeographic.com/photo-of-the-day/photo/cave-buddha-china']
+ if(key==='west257')return ['宋利良 摄 · 可视化星球','https://m.thepaper.cn/baijiahao_8037285']
+ if(key==='base96')return ['巫鸿供图 · 图 29','https://www.thepaper.cn/newsDetail_forward_18149593']
+ if(key==='sleep158')return ['敦煌研究院 · 丝绸之路文博会','https://www.gswbj.gov.cn/a/2021/08/20/10566.html']
+ if(n===85)return ['敦煌研究院 × 盖蒂保护研究所','https://www.getty.edu/publications/virtuallibrary/9781606061572.html']
+ return [key==='96_3'?'华尔纳 摄 · 敦煌研究院':'敦煌研究院','https://www.dha.ac.cn/info/1425/'+caves.find(a=>a[0]===n)[5]+'.htm']
+}
+function albumTile(i){
+ const n=caves[i][0],d=fieldNotes[n]
+ const count=d[2].length
+ return '<button class="jcave photoCard" data-cave="'+n+'" onclick="openCavePreview('+i+')"><img src="'+photoCover(i)+'" alt=""><span><small>第 '+n+' 窟　/　'+caves[i][1]+'</small><b>'+d[0]+'</b><em>'+count+' 张实拍'+(tourLinks[n]?' · 在线全景':'')+icon('next')+'</em></span></button>'
+}
+let albumIndex=0,plate=0,verse=-1,pan=.39
+function photoPlace(){return [albumIndex,plate,4,verse,pan]}
+function photoMark(){
+ const mark=id('photoMark')
+ const isSaved=saved.some(a=>pin(a)===pin(photoPlace()))
+ mark.setAttribute('aria-pressed',isSaved)
+ mark.setAttribute('aria-label',isSaved?'取消收藏':'收藏当前画面')
+ mark.innerHTML=icon('save')+'<span>'+(isSaved?'已收藏':'收藏')+'</span>'
+}
+function recordPhoto(){
+ let a=photoPlace()
+ archive=[a,...archive.filter(b=>pin(b)!==pin(a))].slice(0,36)
+ commit();photoMark()
+}
+function togglePhoto(){
+ const a=photoPlace(),len=saved.length
+ saved=saved.filter(b=>pin(b)!==pin(a))
+ if(saved.length===len)saved.unshift(a)
+ commit();photoMark()
+}
+function photoRecord(a,v,j){
+ let [i,p,,s]=a,d=allViews(i)[p],n=caves[i][0]
+ return '<button class="list photoRecord" onclick="restore('+v+','+j+')"><img alt="" src="'+getPhoto(d[0])+'"><span><small>第 '+n+' 窟 · 实拍</small><b>'+fieldNotes[n][0]+' · '+(s>=0?muralStops[s][0]:d[1])+'</b></span>'+icon('go')+'</button>'
+}
+function showAlbum(i,p=0,s=-1,f=.39){
+ stop();quiet()
+ albumIndex=i
+ const [n,era]=caves[i],d=fieldNotes[n],tour=tourLinks[n]
+ gallery.innerHTML='<div class="albumHead"><button aria-label="返回上一页" onclick="gallery.close()">'+icon('prev')+'返回</button><strong>第 '+n+' 窟　/　'+era+'</strong><button id="photoMark" onclick="togglePhoto()"></button></div>'+
+ '<div id="albumScroll"><div class="albumIntro"><h1 id="albumTitle">'+d[0]+'</h1><span>'+d[1]+'</span></div><section id="plateArea"></section>'+
+ '<div class="albumNav"><button id="priorPic" aria-label="上一张照片" onclick="turnPlate(-1)">'+icon('prev')+'</button><div id="plateNames"></div><button id="nextPic" aria-label="下一张照片" onclick="turnPlate(1)">'+icon('go')+'</button></div>'+
+ '<div class="filmStrip">'+d[2].map(([key,label],k)=>'<button data-plate="'+k+'" onclick="pickPlate('+k+')"><img src="'+getPhoto(key)+'" alt=""><span>'+label+'</span></button>').join('')+'</div>'+
+ (tour?'<a class="tourDoor" target="_blank" rel="noopener noreferrer" href="https://www.e-dunhuang.com/cave/10.0001/0001.0001.'+String(n).padStart(4,'0')+'#edunhuangvr"><span><b>进入数字敦煌全景　↗</b><small>'+tour+'需联网</small></span>'+icon('focus')+'</a>':'')+
+ '<div class="sourceLine" id="photoSource"></div><p class="scopeNote">'+(n===96?'正面照呈现佛首，殿内视角分张展示。暂未收录正面全身照。':n===257?'全卷为同一摄影作品的四段连续刊图，按原次序拼接。全卷仅指《鹿王本生》画带。':n===85?'四壁图取自照明监测图版的摄影底图。门洞及缺损处保留原貌。':'照片按拍摄范围展示。')+' 影像仅供设计研究，权利归原权利人。</p></div>'
+ if(!gallery.open)gallery.showModal()
+ pickPlate(p,s,f)
+ gallery.scrollTop=0
+ id('albumScroll').scrollTop=0
+}
+gallery.addEventListener('close',()=>{
+ if(!id('journey').hidden&&journeyTab===3&&!id('sheet').open)renderJourney(id('journeyBody').scrollTop)
+})
+function turnPlate(dir){
+ const n=allViews(albumIndex).length
+ pickPlate((plate+dir+n)%n)
+}
+function pickPlate(k,s=-1,f=.39){
+ const n=caves[albumIndex][0],rows=allViews(albumIndex)
+ plate=k;verse=-1;pan=f
+ const [key,label,title,copy]=rows[k],src=getPhoto(key),[author,url]=photoCredit(n,key)
+ const whole=key==='west257'
+ let strip=gallery.querySelector('.filmStrip')
+ for(let b of strip.children)b.setAttribute('aria-pressed',Number(b.dataset.plate)===k)
+ strip.scrollLeft=strip.children[k].offsetLeft-strip.clientWidth/2+strip.children[k].offsetWidth/2
+ id('plateNames').innerHTML='<span>'+num(k+1)+' / '+num(rows.length)+'</span>　'+label
+ id('photoSource').innerHTML='<span>影像来源</span><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+author+' ↗</a>'
+ let action=''
+ if(n===96&&(k===0||k===4))action='<button class="timeDoor" onclick="pickPlate('+(k?0:4)+')">'+icon('history')+(k?'回到正面':'回到 1924')+'</button>'
+ const access='<button class="viewOriginal" onclick="enlargePhoto()">'+icon('focus')+'看全图</button>'
+ const standard='<button class="photoPlate" aria-label="打开实拍原图" onclick="enlargePhoto()"><img id="plateImage" draggable="false" src="'+src+'" alt="第 '+n+' 窟 · '+label+'"></button>'
+ const scroll=whole?'<div id="muralView"><img alt="第 257 窟鹿王本生全卷" draggable="false" id="plateImage" src="'+src+'"><i id="positionBand"></i><b id="muralTarget" hidden></b></div><div id="muralLens"><img alt="所选画段放大" draggable="false" src="'+src+'"></div><div class="muralRange"><small>河岸</small><input id="muralPan" type="range" min="0" max="1000" aria-label="横向浏览鹿王故事全卷" oninput="freePan(this.value/1000)" onchange="recordPhoto()"><small>王宫</small></div>':''
+ id('plateArea').innerHTML=(whole?scroll:standard)+'<div class="photoActions">'+(whole?'<button class="timeDoor" id="readVerse" onclick="readVerse()"></button>':action||'<span>轻点照片放大</span>')+access+'</div>'+
+ (whole?'<div class="storyBeats">'+muralStops.map(([name],j)=>'<button onclick="chooseVerse('+j+')" data-verse="'+j+'">'+name+'</button>').join('')+'</div>':'')+
+ '<div class="photoCopy" aria-live="polite"><h2 id="photoQ">'+title+'</h2><p id="photoA">'+copy+'</p></div>'
+ if(whole){setupMural();chooseVerse(s,f)}
+ else recordPhoto()
+}
+function freePan(x){
+ if(verse>=0){chooseVerse(-1,x)}else setMural(x)
+}
+function setMural(x){
+ pan=clamp(x)
+ const viewport=id('muralLens'),im=viewport.firstElementChild
+ const w=viewport.getBoundingClientRect().height*5701/934,span=viewport.clientWidth/w
+ const left=clamp(pan-span/2,0,Math.max(0,1-span))
+ im.style.transform='translate3d('+(-left*w)+'px,0,0)'
+ Object.assign(id('positionBand').style,{width:100*Math.min(1,span)+'%',left:100*left+'%'})
+ id('muralPan').value=Math.round(1000*pan)
+}
+function chooseVerse(j,f=.39){
+ verse=j
+ const r=muralStops[j]
+ setMural(r?r[1]:f)
+ id('muralTarget').hidden=!r
+ if(r)id('muralTarget').style.left=(r[1]*100)+'%'
+ const fallback=allViews(0)[0]
+ txt('photoQ',r?r[2]:fallback[2]);txt('photoA',r?r[3]:fallback[3])
+ txt('readVerse',j===7?'回到全卷':j<0?'从河岸读起 →':j===2?'转到王宫 →':'读下一幕 →')
+ for(const b of gallery.querySelectorAll('[data-verse]'))b.setAttribute('aria-pressed',Number(b.dataset.verse)===j)
+ recordPhoto()
+}
+function readVerse(){chooseVerse(verse===7?-1:verse+1)}
+function setupMural(){
+ for(const el of [id('muralView'),id('muralLens')]){
+  const top=el.id==='muralView'
+  let origin,start
+  el.onpointerdown=e=>{
+   el.setPointerCapture(e.pointerId)
+   origin=e.clientX;start=pan
+   if(top)freePan((origin-el.getBoundingClientRect().left)/el.clientWidth)
+  }
+  el.onpointermove=e=>{
+   if(!el.hasPointerCapture(e.pointerId))return
+   freePan(top?(e.clientX-el.getBoundingClientRect().left)/el.clientWidth:start-(e.clientX-origin)/(el.getBoundingClientRect().height*5701/934))
+  }
+  el.onpointerup=()=>recordPhoto()
+ }
+}
+new ResizeObserver(()=>{if(gallery.open&&id('muralLens'))setMural(pan)}).observe(gallery)
+const zoomBox=id('photoZoom'),zoomStage=id('zoomStage'),zoomImage=id('zoomOriginal')
+let mag=1,offX=0,offY=0,fitW=0,fitH=0
+const touches=new Map()
+function displayZoom(){
+ if(!zoomBox.open||!zoomImage.naturalWidth)return
+ const w=zoomStage.clientWidth,h=zoomStage.clientHeight,scale=Math.min(w/zoomImage.naturalWidth,h/zoomImage.naturalHeight)
+ fitW=zoomImage.naturalWidth*scale;fitH=zoomImage.naturalHeight*scale
+ const mx=Math.max(0,(mag*fitW-w)/2),my=Math.max(0,(mag*fitH-h)/2)
+ offX=clamp(offX,-mx,mx);offY=clamp(offY,-my,my)
+ Object.assign(zoomImage.style,{width:fitW+'px',height:fitH+'px',transform:'translate3d('+offX+'px,'+offY+'px,0) scale('+mag+')'})
+ txt('magValue',Math.round(mag*100)+'%')
+}
+function scalePhoto(factor,x=0,y=0){
+ const before=mag
+ mag=clamp(factor,1,16)
+ offX=x+(offX-x)*mag/before;offY=y+(offY-y)*mag/before
+ displayZoom()
+}
+function enlargePhoto(){
+ const row=allViews(albumIndex)[plate]
+ txt('zoomLabel','第 '+caves[albumIndex][0]+' 窟 · '+row[1])
+ zoomImage.alt=row[2];zoomImage.onload=displayZoom;zoomImage.src=getPhoto(row[0])
+ mag=1;offX=offY=0;tapAt=0;touches.clear();zoomBox.showModal();displayZoom()
+}
+new ResizeObserver(displayZoom).observe(zoomStage)
+function touchPos(e){const b=zoomStage.getBoundingClientRect();return [e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2]}
+let tapAt=0,tapStart
+zoomStage.onpointerdown=e=>{
+ zoomStage.setPointerCapture(e.pointerId)
+ touches.set(e.pointerId,touchPos(e));tapStart=touches.size===1?touchPos(e):null
+}
+zoomStage.onpointermove=e=>{
+ if(!touches.has(e.pointerId))return
+ const prev=touches.get(e.pointerId),p=touchPos(e)
+ touches.set(e.pointerId,p)
+ if(touches.size===1){
+  offX+=p[0]-prev[0];offY+=p[1]-prev[1];displayZoom()
+ }else if(touches.size===2){
+  const a=[...touches.entries()].find(([k])=>k!==e.pointerId)[1]
+  const distance=v=>Math.max(1,Math.hypot(v[0]-a[0],v[1]-a[1]))
+  scalePhoto(mag*distance(p)/distance(prev),(p[0]+a[0])/2,(p[1]+a[1])/2)
+ }
+}
+zoomStage.onpointerup=e=>{
+ const p=touchPos(e);touches.delete(e.pointerId)
+ if(tapStart&&Math.hypot(p[0]-tapStart[0],p[1]-tapStart[1])<8){
+  const now=Date.now()
+  if(now-tapAt<340){scalePhoto(mag>1?1:(id('muralLens')?6:2.5),...p);tapAt=0}else tapAt=now
+ }
+}
+zoomStage.onpointercancel=e=>touches.delete(e.pointerId)
+zoomStage.onwheel=e=>{e.preventDefault();scalePhoto(mag*Math.exp(-e.deltaY*.002),...touchPos(e))}
+document.addEventListener('keydown',e=>{
+ if(!gallery.open)return
+ e.stopImmediatePropagation()
+ if(e.target.tagName==='INPUT')return
+ if(zoomBox.open){
+  if(e.key==='+'||e.key==='=')scalePhoto(mag*1.5)
+  if(e.key==='-')scalePhoto(mag/1.5)
+  if(e.key==='0')scalePhoto(1)
+ }else if(e.key==='ArrowLeft'||e.key==='ArrowRight')turnPlate(e.key==='ArrowRight'?1:-1)
+},true)
+
+Object.assign(icons,{
+sun:'M3 19h18M2 16h20M6 16a6 6 0 1 1 12 0M12 3v3m-9 1 2 2m16-2-2 2M2 12h1m18 0h1',
+map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16',
+desk:'M3 17h18M4 17a8 8 0 1 1 16 0M2 20h20M12 9V5m-2 0h4',
+bus:'M5 18V5q0-2 2-2h10q2 0 2 2v13zM5 12h14M3 7v4m18-4v4M7 18v3m10-3v3M8 15h1m6 0h1M5 6h14',
+water:'M12 2C10 6 5 10 5 14a7 7 0 0 0 14 0c0-4-5-8-7-12zM9 14q0 3 3 3',
+wc:'M6 3a1.5 1.5 0 1 0 .1 0M18 3a1.5 1.5 0 1 0 .1 0M4 21l.8-12H3v6m5 6L7.4 9H9v6M4 9h4M16 21v-4h-2l3-8h2l3 8h-2v4',
+aid:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',seat:'M5 14V5h14v9M2 14h20v3H2zM6 17v4m12-4v4M5 9h14',
+audio:'M3 14v-2a9 9 0 1 1 18 0v2M3 12h4v8H5q-2 0-2-3zM21 12h-4v8h2q2 0 2-3z',
+book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',check:'M4 12l5 5L20 6',
+tower:'M2 21h20M5 18v-4m14 4v-4M7 12V9m10 3V9M9 7V5m6 2V5M2 14q4 1 10-4 6 5 10 4M4 9q4 1 8-3 4 4 8 3M7 5q2 1 5-3 3 4 5 3M10 21v-4h4v4'
+})
+const tripStages=[
+['行前','核对预约信息','查看凭证上的入场时间和集合地点。','准备清单'],
+['到达','前往数字展示中心','按预约信息找到入口，备好凭证，跟随现场指引检票。','查看导览'],
+['候场','先看九层楼','等候观影时，看看木构楼阁背后的大佛。','窟前预览'],
+['接驳','从车窗望向崖壁','沿着崖壁找洞口、栈道和层层挑出的屋檐。','途中讲解'],
+['入窟','按窟号找看点','先听讲解员确认参观顺序，再按窟号查看。','选择洞窟'],
+['回程','确认返程乘车点','跟随出口标识找回程车站，离场后可重看收藏。','我的重温']]
+const navItems=[['今日','sun'],['导览','map'],['窟览','menu'],['重温','history'],['服务','desk']]
+const order=[2,0,1,5,4,7,6,3,8]
+let journeyTab=0,stageIndex=0,filterBy=0,stopIndex=0,lessonIndex=0,modelStep=0,labModelReturn=false
+let checks=get('check'),large=!!get('type')[0]
+const facilities=[
+['wc','卫生间','留意展示中心和窟区的卫生间标识。需要无障碍卫生间时，请工作人员指引。'],
+['water','饮水补给','入窟前安排饮水。请在现场导览图上查找饮水点，或向服务台咨询。'],
+['seat','休息与无障碍','需要休息、减少台阶或使用轮椅时，请先联系现场工作人员确认可通行路线。'],
+['aid','紧急求助','如有不适，请停下休息，向讲解员或附近工作人员说明所在窟号和情况，寻求现场协助。'],
+['bus','离场与回程','按现场出口指引找到返程乘车点。请向工作人员确认当日末班车时间。'],
+['book','参观与拍摄','请遵守洞窟内的拍摄规定，跟随讲解员参观。离场后，可从「重温」查看收藏的图像。']]
+const shortcuts=[['map','路线图','setJourneyTab(1)'],['wc','卫生间','facility(0)'],['audio','途中讲解','onBus(0)'],['aid','求助','facility(3)']]
+function title(t,sub=''){return '<div class="pageTitle"><h1>'+t+'</h1><span>'+sub+'</span></div>'}
+function section(t,other=''){return '<div class="sec"><h2>'+t+'</h2>'+other+'</div>'}
+function link(t,f){return '<button class="jl" onclick="'+f+'">'+t+icon('go')+'</button>'}
+function stageMarkup(){
+ let [tag,task,note,cta]=tripStages[stageIndex]
+ return '<section class="ticket"><div class="tbar"><b>今日行程</b><span>'+num(stageIndex+1)+' / 06</span></div><div class="jroute">'+tripStages.map(([s],i)=>'<button class="jstop '+(i===stageIndex?'active':'')+'" aria-pressed="'+(i===stageIndex)+'" onclick="pickStage('+i+')"><i></i>'+s+'</button>').join('')+'</div><div class="stub"><div><h2>'+task+'</h2><p>'+note+'</p></div><button class="ticketGo" onclick="tripContinue()">'+icon('next')+cta+'</button></div></section>'
+}
+function todayPage(){
+ return '<div class="heroModel"><img src="'+modelPics.site+'" alt="Blender全崖模型，包含崖体、窟檐、栈道与九层楼"><div class="heroShade"></div><div class="heroOver"><h1>莫高窟<br><em>从崖外，到窟内</em></h1><button class="heroCTA" onclick="digitalLab()">进入数字实验室 <span>↗</span></button></div><div class="heroFoot"><span>Blender 全崖数字模型</span></div></div><div id="journeyTicket">'+stageMarkup()+'</div><div class="jpage"><div id="homeStorySpot">'+homeStoryCard()+'</div><div class="quick">'+shortcuts.map(([ic,t,f])=>'<button onclick="'+f+'">'+icon(ic)+t+'</button>').join('')+'</div>'+section('窟前预览',link('查看九窟','setJourneyTab(2)'))+'<div class="featured">'+[2,0].map((i,n)=>'<button onclick="openCavePreview('+i+')"><img alt="" src="'+getPhoto(n?'257_2':'face96')+'"><span>第 '+caves[i][0]+' 窟　/　'+caves[i][1]+'</span><strong>'+['九层楼与大佛','鹿王本生'][n]+'</strong></button>').join('')+'</div><p class="fine">模型覆盖范围与资料依据见模型页。现场开放窟号、线路和接驳安排以当日通知为准。</p></div>'
+}
+function exploreModel(step=0){
+ modelStep=step;let nav=['看全崖','楼阁展开','显露大佛','进入洞窟'];
+ let visual=step===0?'<img class="modelVisual" src="'+modelPics.site+'" alt="Blender全崖模型全貌">':step===1?'<video class="modelVisual modelVideo" id="modelVideo" controls playsinline preload="metadata" poster="'+modelPics.explode+'"><source src="'+modelMovie+'" type="video/mp4"></video>':step===2?'<img class="modelVisual" src="'+modelPics.reveal+'" alt="九层楼与北大像并置的模型帧">':'<img class="modelVisual" src="'+getPhoto('face96')+'" alt="第96窟北大像正面实拍">';
+ let copy=[['从崖体认识洞窟','山体、窟檐、栈道与楼阁在同一视野中。选择下一步，观察外部空间如何连接到窟内。'],['展开、显露，再归位','播放 Blender 结构展示，再由同一段画面反向回到完整楼阁。复位用于观展转场，不代表真实拆建流程。'],['木构之后，是北大像','楼阁展开帧同时呈现第96窟北大像。模型以公开图像为参照，遮挡面与背部细节属于数字推演。'],['进入第96窟影像导览','从正面看北大像眉眼，再对照殿内仰视和 1924 年的照片。摄影 Tony Law / National Geographic。']][step];
+ html('journeyBody','<div class="modelPage" id="modelExperience"><div class="modelToolbar"><button onclick="' + (labModelReturn?'backFromLabModel()':'setJourneyTab(0)') + '">' + (labModelReturn?'&#8592; 数字实验室':'&#8592; 返回行程') + '</button><span>空间导览 <i>'+('0'+(step+1)).slice(-2)+' / 04</i></span><button onclick="setJourneyTab(1)">参观路线　↗</button></div><div class="modelSteps">'+nav.map((n,i)=>'<button class="'+(i===step?'active':'')+'" onclick="exploreModel('+i+')"><i>0'+(i+1)+'</i>'+n+'</button>').join('')+'</div><div class="modelStage">'+visual+'<span class="stageTag">'+['DRONE VIEW · 全崖外观模型','EXPLODED VIEW · 九层楼动画','REVEAL · 楼阁与造像','CAVE VIEW · 第96窟影像'][step]+'</span></div><div class="modelCopy"><small>从外部空间，到窟内观看</small><h1>'+copy[0]+'</h1><p>'+copy[1]+'</p>'+(step===3?'<button class="modelPrimary" onclick="openCavePreview(2)">打开第 96 窟实拍图集　↗</button>':'<button class="modelPrimary" onclick="exploreModel('+(step+1)+')">'+(step===0?'展开九层楼':'继续进入')+'　↗</button>')+'</div><div class="modelDisclosure"><b>模型覆盖说明</b><p>全崖外观模型呈现崖体、廊道和多处窟檐。建筑外观建模集中在第96、130、196、427、16窟。第158、257、285窟在全崖模型中为约位表达，洞内内容来自图像资料与辅助演示，均不代表已完成实景扫描或测绘复原。</p></div></div>');
+ if(step===1){let v=id('modelVideo');v.currentTime=0;v.play().catch(()=>{})}
+}
+
+// Optional story progress and visitor-confirmed stops are stored on this device.
+const storySaved = get('routeStory')
+const story = {
+ token: Boolean(storySaved.token),
+ gift: Boolean(storySaved.gift && storySaved.token),
+ stops: Array.isArray(storySaved.stops) ? storySaved.stops : [],
+ seen: Array.isArray(storySaved.seen) ? storySaved.seen : [],
+ notices: storySaved.notices !== false,
+ scrollEnds: Array.isArray(storySaved.scrollEnds) ? storySaved.scrollEnds : [],
+ view: [0,1,2].includes(storySaved.view) ? storySaved.view : -1,
+ aligned: Boolean(storySaved.gift || storySaved.aligned),
+ scene: ['left','right','middle'].includes(storySaved.scene) ? storySaved.scene : '',
+ postcard: storySaved.postcard && typeof storySaved.postcard === 'object' ? storySaved.postcard : null
+}
+const storyAssets = {"trace":"assets/052e5217b15add725ffc.webp","token":"assets/8c454f38da8d3b86b0ec.webp","deer":"assets/e41eba1b5792a2983199.webp","chase":"assets/eb881cd6f33eafa91e86.webp","cliff":"assets/b37f431167c718fe5dae.webp","smallGate":"assets/2141e0574e78f1913b56.webp","gate":"assets/88e603036a3919b0450c.webp","relief":"assets/7518726199bd7a28f672.webp","tower":["assets/69d80555527e1bdcaa71.webp","assets/a8590c076a300d233bba.webp","assets/1a6f96b4cf15ab872de6.webp","assets/0e316e891a7cc4529615.webp","assets/f7c60f3145293c0effdc.webp","assets/61bf006f0289577b3dc2.webp","assets/77509f660cc22babfdd1.webp","assets/5094e2216f6fe67c6eef.webp","assets/1e81a76a5edde51f29fa.webp","assets/1416ba3cded422ab9d59.webp","assets/96280226e5f63b6fb079.webp"]}
+storyAssets.scroll=photoFiles.west257
+const trailChapters = [
+ ['arrival','数字展示中心','墙里跑来一只鹿','接过九色鹿托付的信物'],
+ ['bus','去程区间车','车窗里先找什么？','听一句提示，再从车窗找一个细节'],
+ ['gate','窟区入口','认出进窟的牌坊','对照票种和地图上的两个入口'],
+ ['tower','九层楼','把楼檐借我一下','亲手拉开 Blender 模型的楼檐'],
+ ['scroll','第 257 窟 · 数字长卷','一幅画，两个开头','找到两端的线索，再用信物读结尾'],
+ ['return','回程乘车点','把今天带回家','选一幕，做成敦煌明信片']
+]
+let chosenPostcard = ''
+let postcardUrl = ''
+
+function saveStory(){
+ try { localStorage.setItem('kujian3routeStory', JSON.stringify(story)) } catch {}
+}
+function refreshStory(){
+ saveStory()
+ if (document.querySelector('.guidePage')) {
+   html('routeStorySpot', routeStoryCard())
+   document.querySelector('.routeActions').innerHTML = routeActions()
+   html('stationPrompt', stationPrompt())
+ }
+ if (id('homeStorySpot')) html('homeStorySpot', homeStoryCard())
+ const collection = id('storyCollection')
+ if (collection) collection.innerHTML = memoryCard()
+}
+function storyButton(text, action, type='primary'){
+ return `<button class="trailButton trailButton--${type}" onclick="${action}">${text}</button>`
+}
+function storyTitle(kicker, title, text){
+ return `<div class="storyCopy"><span>${kicker}</span><h3>${title}</h3><p>${text}</p></div>`
+}
+function focusStory(control=''){
+ const dialog = id('sheet')
+ dialog.classList.add('trailSheet')
+ dialog.scrollTop = 0
+ const target = control ? dialog.querySelector(control) : id('sheetTitle')
+ if (target) {
+   if (!control) target.tabIndex = -1
+   target.focus({preventScroll:true})
+ }
+}
+function showStory(header, body, control=''){
+ sheet(header, '<div class="trailBody">'+body+'</div>')
+ focusStory(control)
+}
+function closeStory(){
+ if (id('sheet').open) id('sheet').close()
+}
+function setStoryNotices(){
+ story.notices = !story.notices
+ refreshStory()
+ const button = id('storyNotices')
+ if (button) {
+   button.setAttribute('aria-pressed',story.notices)
+   button.querySelector('strong').textContent = story.notices ? '已开启' : '已关闭'
+ }
+}
+function storySettings(){
+ return `<button class="trailSetting" id="storyNotices" onclick="setStoryNotices()" aria-pressed="${story.notices}">
+ <span>到站惊喜与故事提示</span><strong>${story.notices?'已开启':'已关闭'}</strong></button>`
+}
+function homeStoryCard(){
+ const text=story.gift?'重看鹿王的回礼':story.token?'带信物去第 257 窟':'遇见九色鹿'
+ return `<button class="homeTrail" onclick="${story.gift?'openStoryGift()':story.token?"openRouteStory('scroll')":"openRouteStory('arrival')"}">
+ <span class="homeTrailArt"><img src="${story.token?storyAssets.token:storyAssets.deer}" alt=""></span>
+ <strong>${text}</strong>${icon('go')}</button>`
+}
+function memoryCard(){
+ return `<section class="memoryTrail"><img src="${story.token?storyAssets.token:storyAssets.deer}" alt="">
+ <span><h2>${story.gift?'已收下鹿王的回礼':story.token?'信物在你的行记里':'沿途故事'}</h2>
+ </span>
+ <div class="trailPair">${storyButton(story.gift?'打开回礼':story.token?'继续读长卷':'打开故事册',story.gift?'openStoryGift()':story.token?"openRouteStory('scroll')":'openTrailNotebook()')}${storyButton('做张明信片',"openRouteStory('return')",'quiet')}</div></section>${savedPostcardCard()}`
+}
+function openTrailNotebook(){
+ const entries = trailChapters.map(([key,place,title],i) => {
+   const completed = (key==='arrival' && story.token) || (key==='scroll' && story.gift)
+   return `<button class="trailIndexRow" onclick="openRouteStory('${key}')"><i>${num(i+1)}</i><span><small>${place}</small><b>${title}</b></span>${completed?'<em>已收下</em>':icon('go')}</button>`
+ }).join('')
+ showStory('沿途故事', `
+ <div class="trailIndex">${entries}</div>${storySettings()}`)
+}
+function mapStoryKey(){
+ if (mapFocus==='tower') return 'tower'
+ if (mapFocus==='museum') return 'museum'
+ if (stopIndex !== 3 && (mapFocus==='smallGate' || mapFocus==='gate')) return 'gate'
+ return ['arrival','bus','gate','return'][stopIndex]
+}
+function routeStoryCard(){
+ const key = mapStoryKey()
+ const chapter = key === 'museum'
+   ? ['museum','藏经洞博物馆','一封藏起来的信','猜猜第 17 窟的文书曾藏在哪里']
+   : trailChapters.find(row => row[0]===key)
+ const thumb = {arrival:'deer',bus:'cliff',gate:ticketKind?'gate':'smallGate',tower:'tower',museum:'relief',return:'scroll'}[key]
+ const art = thumb==='tower' ? storyAssets.tower[0] : storyAssets[thumb]
+ return `<button class="routeTrailCard routeTrailCard--${key}" onclick="openRouteStory('${key}')">
+ <span class="routeTrailArt"><img src="${art}" alt=""></span>
+ <span><small>${story.seen.includes(key)?'再看这段':'沿途故事'}</small><strong>${chapter[2]}</strong></span>${icon('go')}</button>`
+}
+function routeActions(){
+ const here = ['已到展示中心','已上区间车','已到窟区','已到回程点'][stopIndex]
+ const active = story.stops.includes(stopIndex)
+ if (!active) return `<button id="confirmStopButton" class="routeConfirm" type="button" onclick="confirmStoryStop()">${here}</button>`
+ const next = ['接驳','入窟','回程'][stopIndex]
+ return `<span class="routeArrived" tabindex="-1">${icon('check')}已确认此站</span>
+ ${next?link('接着看'+next,`advanceRoute(${stopIndex+1})`):link('我的重温','setJourneyTab(3)')}`
+}
+function stationPrompt(){
+ const key = mapStoryKey()
+ const stories = {
+   arrival: '一只鹿跑进了你的画面',
+   bus: '坐稳后，听一句车窗提示',
+   gate: '有空时，做一次牌坊辨认',
+   museum: '等候时，打开那封藏起来的信',
+   tower: '在窟外试着拉开楼檐',
+   return: '等车时，选一幕做明信片'
+ }
+ const cue = stopIndex===2
+   ? `<button class="caveCue" onclick="showCaveCue()">${icon('book')}进窟前看一句${icon('go')}</button>`
+   : ''
+ const notice = story.notices && story.stops.includes(stopIndex) && !story.seen.includes(key)
+   ? `<button class="routeNotice" onclick="openRouteStory('${key}')"><span>${stories[key]}</span>${icon('go')}</button>`
+   : ''
+ return cue + notice
+}
+function advanceRoute(next){
+ goStop(next)
+ document.querySelector('.legSelect [aria-pressed=true]').focus({preventScroll:true})
+}
+function confirmStoryStop(){
+ if (story.stops.includes(stopIndex)) return
+ story.stops.push(stopIndex)
+ refreshStory()
+ txt('routeLive', '已确认此站。')
+ document.querySelector('.routeArrived').focus({preventScroll:true})
+ if(stopIndex===0 && story.notices && !story.token)openRouteStory('arrival')
+}
+function showCaveCue(){
+ closeStory()
+ const cue = stopIndex===2 && mapFocus==='tower'
+   ? '看第 96 窟时，留意大佛的双脚怎样落在座前。'
+   : '如果今天参观第 257 窟，留意同一只鹿在一面墙上出现了几次。'
+ showStory('进窟前看一句', `<p class="caveCueText">${cue}</p>
+ <div class="trailPair">${storyButton('知道了','closeStory()')}</div>`)
+}
+function openRouteStory(key){
+ quiet()
+ if (!story.seen.includes(key)) {
+   story.seen.push(key)
+   saveStory()
+ }
+ const match = {
+   arrival: showArrivalStory,
+   bus: showBusStory,
+   gate: showGateStory,
+   tower: showTowerStory,
+   museum: showMuseumStory,
+   scroll: () => showScrollStory('full'),
+   return: showPostcardStory
+ }[key]
+ const trigger = document.activeElement
+ if (match) match()
+ if (id('stationPrompt') && !trigger?.closest('.routeNotice')) html('stationPrompt', stationPrompt())
+}
+
+function showArrivalStory(){
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ showStory('数字展示中心', `
+ <figure class="storyChase arriving" id="storyChase">
+   <img class="chaseMural" src="${storyAssets.chase}" alt="">
+   <span class="chaseBeam"></span>
+   <img class="chaseDeer" src="${storyAssets.deer}" alt="从第 257 窟壁画跃出的九色鹿">
+   <button class="chaseToken" aria-label="拾取鹿纹信物" onclick="takeStoryToken()"><img src="${storyAssets.token}" alt=""></button>
+   <figcaption>第 257 窟 · 壁画演绎</figcaption>
+ </figure>
+ <div class="arrivalActions">
+ ${reduced?'':'<button class="arrivalReplay" onclick="showArrivalStory()" aria-label="重播九色鹿跃出">'+icon('history')+'</button>'}
+ <button class="arrivalCollect" onclick="takeStoryToken()">${story.token?'查看鹿纹信物':'接住鹿纹信物'} ${icon('next')}</button></div>`)
+}
+function takeStoryToken(){
+ story.token=true
+ refreshStory()
+ showStory('鹿纹信物已收入「重温」', `<div class="tokenReveal"><img src="${storyAssets.token}" alt="鹿纹信物，带有圆形和菱形印记"></div>
+ <div class="tokenActions"><button onclick="returnToStoryMap()">回到参观路线</button><button onclick="openRouteStory('scroll')">去第 257 窟 ${icon('next')}</button></div>`)
+}
+function returnToStoryMap(){
+ closeStory()
+ if (!document.querySelector('.guidePage')) {
+   setJourneyTab(1)
+   goStop(0)
+ }
+}
+
+const busLooks = [
+ ['屋檐','等看见崖壁时，找找像书页一样一层层叠起来的屋檐。',32,45],
+ ['洞口','望向崖壁，先找一扇透不进光的洞口。看看它旁边还有几个。',63,56],
+ ['廊道','沿崖找一条横着走的线。看看哪段廊道把两个窟口连在了一起。',52,76]
+]
+function showBusStory(view=story.view,replay=false){
+ const buttons = busLooks.map(([title],i)=>`<button data-look="${i}" aria-pressed="${view===i}" onclick="chooseBusView(${i})">${title}</button>`).join('')
+ showStory(replay?'重温 · 车窗一瞥':'去程区间车', `
+ ${storyTitle('车窗一瞥','先看窗外','坐稳后，听一句提示。看到崖壁时，再抬头找一眼。')}
+ <button id="say" class="windowAudio" onclick="readAloud()">${icon('audio')}播放一句提示</button>
+ <p class="storyFeedback" id="subtitle" aria-live="polite"></p>
+ <p id="speechNote" class="fine" aria-live="polite"></p>
+ <div class="busWindow"><img src="${storyAssets.cliff}" alt="用 Blender 模型表现崖壁、洞口、楼檐与沿崖廊道"><i id="lookFinder" hidden></i><span>崖面模型</span></div>
+ <div class="trailChoices" role="group" aria-label="留下你留意的崖面细节">${buttons}</div>
+ <p class="busMemoryStatus" id="busMemoryStatus" role="status"></p>
+ <div class="trailPair">${storyButton('更多途中讲解','onBus(0)','quiet')}</div>`)
+ updateBusView(view,replay)
+}
+function updateBusView(view,replay=false){
+ const look = busLooks[view]
+ txt('subtitle',look ? look[1] : '看到崖壁时，留意屋檐、洞口或廊道。选一个你想留意的细节。')
+ if (!look) return
+ const finder = id('lookFinder')
+ finder.hidden = false
+ finder.style.left = look[2]+'%'
+ finder.style.top = look[3]+'%'
+ txt('busMemoryStatus',replay?'上次留意的是「'+look[0]+'」。':'已把「'+look[0]+'」留在行记里。')
+ document.querySelectorAll('[data-look]').forEach((button,i) => button.setAttribute('aria-pressed',i===view))
+}
+function chooseBusView(index){
+ quiet()
+ txt('say','播放一句提示')
+ story.view = index
+ saveStory()
+ updateBusView(index)
+}
+
+
+function showGateStory(){
+ const choices = ['小牌坊','大牌坊'].map((name,i)=>`<button class="gateChoice" data-gate="${i}" aria-pressed="false" onclick="chooseStoryGate(${i})"><img src="${i?storyAssets.gate:storyAssets.smallGate}" alt=""><span>${name}</span></button>`).join('')
+ showStory('窟区入口', `
+ ${storyTitle(ticketKind?'应急票路线':'常规票路线','认出进窟的牌坊',ticketKind?'下车后，哪座牌坊出现在你过桥进入窟区的路线里？':'下车后，沿藏经洞博物馆一侧走，先认哪座牌坊？')}
+ <div class="gateChoices" role="group" aria-label="选择牌坊">${choices}</div>
+ <p id="gateFeedback" class="storyFeedback" aria-live="polite">看看地图里的地标，选一座试试。</p>
+ <div class="trailPair">${storyButton('看入窟路线','showGateOnMap()')}${storyButton('找九层楼',"openRouteStory('tower')",'quiet')}</div>`)
+}
+function chooseStoryGate(index){
+ const correct = index === ticketKind
+ const name = ticketKind?'大牌坊':'小牌坊'
+ document.querySelectorAll('[data-gate]').forEach((button,i)=>{
+   button.setAttribute('aria-pressed',i===index)
+   button.classList.toggle('gateCorrect',correct && i===index)
+ })
+ txt('gateFeedback', correct ? '找到了。你选的票种经'+name+'进入窟区。入窟时听从现场指引。'
+   : '两座都在图上。这张票对应的是'+name+'方向。点下方按钮回地图看一眼。')
+}
+function showGateOnMap(){
+ closeStory()
+ if (!document.querySelector('.guidePage')) setJourneyTab(1)
+ goStop(2,ticketKind?'gate':'smallGate')
+}
+function showMuseumStory(){
+ showStory('藏经洞博物馆地标', `
+ ${storyTitle('听一段窟边故事','一封藏起来的信','要把信藏上千年，你会选哪里？')}
+ <div class="trailChoices"><button onclick="readMuseumStory()" aria-controls="museumAnswer">大殿里</button><button onclick="readMuseumStory()" aria-controls="museumAnswer">小室里</button></div>
+ <p class="storyFeedback" id="museumAnswer" aria-live="polite"></p>
+ ${storyButton('看第 16 窟甬道实拍','previewCaveFromStory(6)','quiet')}`)
+}
+function readMuseumStory(){
+ txt('museumAnswer','第 16 窟甬道旁的小室就是第 17 窟，曾藏有大量文书和文物。')
+}
+
+function showTowerStory(){
+ showStory('九层楼', `
+ <figure class="towerStoryFigure"><img id="storyTowerFrame" src="${storyAssets.tower[0]}" alt="Blender 数字演示，九层楼挡在北大像前方"><figcaption>Blender 结构演示</figcaption></figure>
+ ${storyTitle('动手拉开楼檐','楼檐后面是谁？','拖动滑杆，开合楼檐。')}
+ <div class="towerControl"><span>合拢</span><input id="storyTowerSlider" type="range" min="0" max="${storyAssets.tower.length-1}" value="0" aria-label="九层楼展开程度" aria-valuetext="合拢" oninput="scrubStoryTower(this.value)"><span>展开</span></div>
+ <div class="trailPair">${storyButton('看完整模型','modelFromStory()','quiet')}${storyButton('打开鹿王长卷',"openRouteStory('scroll')")}</div>`)
+}
+function scrubStoryTower(value){
+ const img = id('storyTowerFrame')
+ img.src = storyAssets.tower[Number(value)]
+ img.alt = Number(value)>=4?'展开的楼檐露出北大像':'九层楼合拢在洞窟前方'
+ id('storyTowerSlider').setAttribute('aria-valuetext',Number(value)===0?'合拢':Number(value)>=4?'露出北大像':'正在展开')
+}
+function modelFromStory(){
+ closeStory()
+ exploreModel(1)
+}
+function previewCaveFromStory(index){
+ showAlbum(index,index===6?1:0)
+}
+
+
+const scrollPanels = {
+ full: ['壁画全卷','先读两端，再用信物打开中间的故事。'],
+ left: ['左端 · 河里伸出一双手','鹿王把落水人驮出水。那人跪在它面前，答应不说出它的下落。'],
+ right: ['右端 · 有人想要一张鹿皮','王后想要九色鹿的皮，国王派人寻鹿。曾经获救的人为了赏赐，带着队伍去找它。'],
+ middle: ['中间 · 鹿王开口了','两条故事线在这里相遇。鹿王讲出救人的经过，国王听后决定保护它。']
+}
+const muralClues = {left:'许诺', right:'告密'}
+const sealAngles = [0,45,90,135,180,225,270,315]
+let sealPosition = 0
+
+function hasMuralClues(){
+ return Object.keys(muralClues).every(part => story.scrollEnds.includes(part))
+}
+
+function showScrollStory(part, control='', replay=false){
+ if (part==='middle' && !story.aligned && !replay) {
+   if (hasMuralClues() && story.token) showStorySeal()
+   else showCluePrompt()
+   return
+ }
+ const [title, copy] = scrollPanels[part]
+ const choices = [['full','全卷'],['left','左端'],['right','右端'],['middle','中间']]
+ const switcher = choices.map(([key,label])=>{
+   const clue = muralClues[key] && story.scrollEnds.includes(key)
+   return `<button data-scroll-part="${key}" aria-pressed="${part===key}" onclick="turnStoryScroll('${key}')">${label}${clue?'<i aria-label="已找到线索"></i>':''}</button>`
+ }).join('')
+ const saveScene = part!=='full' && (!replay || part!=='middle' || story.aligned)
+   ? `<button class="trailButton trailButton--quiet" id="rememberScene" aria-pressed="${story.scene===part}" onclick="rememberMuralScene('${part}')">${story.scene===part?'已留在行记里':'记住这一幕'}</button>`
+   : ''
+ const action = part==='middle' && (!replay || story.aligned)
+   ? storyButton(story.gift?'打开鹿王的回礼':'收下鹿王的回礼',story.gift?'openStoryGift()':'claimStoryGift()')
+   : storyButton('看第 257 窟实拍图集','previewCaveFromStory(0)','quiet')
+ const foundClue = muralClues[part] && story.scrollEnds.includes(part)
+ return showStory('鹿王本生 · 数字长卷', `
+ <figure class="scrollArt scrollArt--${part}"><img src="${storyAssets.scroll}" alt="${title}，第 257 窟鹿王本生壁画"><figcaption>第 257 窟西壁 · 宋利良 摄</figcaption></figure>
+ <div class="trailChoices scrollChoices" role="group" aria-label="选择壁画段落">${switcher}</div>
+ ${storyTitle(foundClue?'找到线索 · '+muralClues[part]:'两边开头，中间收束',title,copy)}
+ <div class="trailPair">${action}${saveScene}</div>`, control)
+}
+function turnStoryScroll(part){
+ if (muralClues[part] && !story.scrollEnds.includes(part)){
+   story.scrollEnds.push(part)
+   saveStory()
+ }
+ showScrollStory(part, '[data-scroll-part="'+part+'"]')
+}
+function showCluePrompt(){
+ const foundClues = Object.keys(muralClues).filter(part=>story.scrollEnds.includes(part))
+ const title = hasMuralClues()?'只差鹿留下的信物':'中间还有一段没读出来'
+ const note = hasMuralClues()?'两端都找到了。先收下鹿纹信物，再来对齐两条线索。'
+   : '画的两端各藏着一条线索。先读完整，再回来看看两件事怎样连在一起。'
+ const left = storyButton('读左端',"turnStoryScroll('left')",'quiet')
+ const right = storyButton('读右端',"turnStoryScroll('right')",'quiet')
+ const token = storyButton('去收下鹿纹信物',"openRouteStory('arrival')")
+ showStory('鹿王本生 · 数字长卷', `
+ ${storyTitle('故事还没读完',title,note)}
+ <p class="storyFeedback">已找到 ${foundClues.length} / 2 条线索${foundClues.length?' · '+foundClues.map(part=>muralClues[part]).join('、'):''}</p>
+ <div class="trailPair">${hasMuralClues()?token:left+right}${storyButton('看全卷',"showScrollStory('full')",'quiet')}</div>`)
+}
+function showStorySeal(){
+ sealPosition = 0
+ showStory('把信物放回画里', `
+ <div class="storySeal">
+  <img class="sealMural" src="${storyAssets.scroll}" alt="">
+  <span class="sealClue sealClue--promise">许诺</span>
+  <span class="sealClue sealClue--betrayal">告密</span>
+  <span class="sealTarget sealTarget--promise" aria-hidden="true"></span>
+  <span class="sealTarget sealTarget--betrayal" aria-hidden="true"></span>
+  <div id="sealDial" class="sealDial" aria-hidden="true">
+   <img src="${storyAssets.deer}" alt="">
+   <span class="sealMark sealMark--promise"></span><span class="sealMark sealMark--betrayal"></span>
+  </div>
+ </div>
+ ${storyTitle('两条线索 · 一枚信物','让两个印记对上','用滑杆转动鹿纹信物，让圆印对准「许诺」，让菱印对准「告密」。')}
+ <div class="sealControl">
+   <button onclick="rotateStorySeal(-1)" aria-label="逆时针转四十五度">↶</button>
+   <input id="sealRange" type="range" min="0" max="7" value="0" aria-label="转动鹿纹信物" oninput="setStorySeal(this.value)">
+   <button onclick="rotateStorySeal(1)" aria-label="顺时针转四十五度">↷</button>
+ </div>
+ <p class="storyFeedback" id="sealStatus" aria-live="polite"></p>
+ <div class="trailPair">${storyButton('回看线索',"showScrollStory('full')",'quiet')}
+ <button id="sealReveal" class="trailButton trailButton--primary" onclick="revealStoryEnding()" disabled>揭开结局</button></div>`)
+ setStorySeal(0)
+}
+function setStorySeal(value){
+ sealPosition = Number(value)
+ id('sealDial').style.setProperty('--seal-angle',sealAngles[sealPosition]+'deg')
+ id('sealRange').value = sealPosition
+ const ready = sealPosition===7
+ id('sealReveal').disabled = !ready
+ id('sealDial').parentElement.classList.toggle('sealAligned', ready)
+ txt('sealStatus', ready ? '两条线索对上了。' : sealPosition===0 ? '两个印记就在目标旁边。试试逆时针转一格。' : '圆印和菱印还没对齐。')
+ id('sealRange').setAttribute('aria-valuetext',sealAngles[sealPosition]+'度，'+(ready?'线索已对齐':'线索未对齐'))
+}
+function rotateStorySeal(direction){
+ setStorySeal((sealPosition+direction+sealAngles.length)%sealAngles.length)
+}
+function revealStoryEnding(){
+ if (!story.token || !hasMuralClues() || sealPosition!==7) return
+ story.aligned = true
+ refreshStory()
+ showScrollStory('middle')
+}
+function rememberMuralScene(part){
+ if (!['left','right','middle'].includes(part) || (part==='middle' && !story.aligned)) return
+ story.scene = story.scene===part ? '' : part
+ refreshStory()
+ const button = id('rememberScene')
+ button.setAttribute('aria-pressed',story.scene===part)
+ button.textContent = story.scene===part?'已留在行记里':'记住这一幕'
+}
+function claimStoryGift(){
+ if (!story.token || !hasMuralClues() || !story.aligned) return
+ story.gift = true
+ refreshStory()
+ openStoryGift()
+}
+
+
+function openStoryGift(){
+ showStory('鹿王的回礼', `
+ <figure class="giftArt"><img src="${storyAssets.relief}" alt="鹿王本生壁画的侧光数字浮雕"><figcaption>《鹿王本生》数字浮雕</figcaption></figure>
+ ${storyTitle('回礼已收入重温','留一束光给这面墙','滑动移光，看鹿王从壁上浮起。')}
+ <div class="trailPair">${storyButton('打开互动浮雕','openGiftRelief()')}${storyButton('做成明信片',"openRouteStory('return')",'quiet')}</div>`)
+}
+function openGiftRelief(){
+ closeStory()
+ enter(0)
+ change(1)
+}
+const postcardScenes = {
+ cliff: ['初见九层楼','从崖下望去，楼檐一层叠一层。','全崖数字模型','tower'],
+ scroll: ['鹿王的回信','一面墙，两头开场，中间相遇。','第 257 窟 · 鹿王本生','scroll'],
+ relief: ['留在壁上的光','把卷轴合上，回家还有光。','第 257 窟 · 数字浮雕','relief']
+}
+function postcardOptions(){
+ return story.gift ? Object.keys(postcardScenes) : ['cliff','scroll']
+}
+function postcardRecord(){
+ return {image:chosenPostcard, view:story.view, scene:story.scene}
+}
+function rememberedFragments(record){
+ const fragments = []
+ if ([0,1,2].includes(record.view)) fragments.push(['bus-'+record.view,'车窗里找过'+busLooks[record.view][0]])
+ if (['left','right','middle'].includes(record.scene)) fragments.push(['mural-'+record.scene,'长卷里留下了「'+scrollPanels[record.scene][0].split(' · ').at(-1)+'」'])
+ return fragments
+}
+function postcardStoryKey(record){
+ const fragments = rememberedFragments(record)
+ return fragments.at(-1)?.[0] || postcardScenes[record.image][3]
+}
+function postcardStoryUrl(record){
+ const url = new URL(location.href)
+ url.hash = 'story=' + postcardStoryKey(record)
+ return url.href
+}
+function savedPostcardCard(){
+ const record = story.postcard
+ if (!record || !Object.hasOwn(postcardScenes,record.image)) return ''
+ const [title,,,fallback] = postcardScenes[record.image]
+ const fragments = rememberedFragments(record)
+ const links = (fragments.length ? fragments : [[fallback,'重温这段故事']])
+   .map(([key,text])=>`<button type="button" onclick="openRememberedStory('${key}')"><span>${text}</span>${icon('go')}</button>`).join('')
+ return `<section class="savedPostcard"><h2>我的明信片</h2><p>${title}</p>${links}
+ ${storyButton('打开已保存的明信片','showPostcardStory(true)','quiet')}</section>`
+}
+let showingSavedPostcard = false
+function showPostcardStory(useSaved=false){
+ showingSavedPostcard = useSaved && Boolean(story.postcard)
+ const choices = postcardOptions()
+ if (showingSavedPostcard) chosenPostcard = story.postcard.image
+ if (!choices.includes(chosenPostcard)) chosenPostcard = story.gift ? 'relief' : 'cliff'
+ const variants = choices.map(key=>`<button data-postcard="${key}" aria-pressed="${key===chosenPostcard}" onclick="pickPostcard('${key}')">${postcardScenes[key][0]}</button>`).join('')
+ showStory('回程 · 敦煌明信片', `
+ <canvas id="storyPostcard" width="1000" height="740" aria-label="敦煌明信片预览"></canvas>
+ <div class="trailChoices postcardChoices" role="group" aria-label="选择明信片画面">${variants}</div>
+ <div id="postcardFragments"></div>
+ <p class="storyFeedback" id="postcardStatus" aria-live="polite"></p>
+ <div class="trailPair"><a id="postcardDownload" class="trailButton trailButton--primary" download="敦煌明信片.png" aria-disabled="true" onclick="savePostcardToMemory(event)">保存明信片</a>${storyButton('回程路线','showReturnMap()','quiet')}</div>
+ <div class="trailPair">${storyButton('复制重温链接','copyPostcardLink()','quiet')}</div><input id="postcardShare" type="text" readonly hidden aria-label="重温链接">`)
+ drawPostcard()
+}
+function activePostcard(){
+ const record = showingSavedPostcard ? story.postcard : postcardRecord()
+ return {...record, image:chosenPostcard}
+}
+function savePostcardToMemory(event){
+ if (event.currentTarget.getAttribute('aria-disabled')==='true'){
+   event.preventDefault()
+   return
+ }
+ story.postcard = activePostcard()
+ refreshStory()
+ txt('postcardStatus','明信片已收入「重温」。想回来继续看，也可以复制重温链接。')
+}
+async function copyPostcardLink(){
+ const field = id('postcardShare')
+ const url = postcardStoryUrl(activePostcard())
+ try {
+   await navigator.clipboard.writeText(url)
+   if (field.isConnected) txt('postcardStatus',location.protocol==='file:'
+     ? '已复制。同一台设备可用此链接打开本地原型里的那段故事。'
+     : '已复制。打开链接可回到这段故事。')
+ } catch {
+   if (!field.isConnected) return
+   field.value = url
+   field.hidden = false
+   field.select()
+   txt('postcardStatus','可手动复制下方的重温链接。')
+ }
+}
+function pickPostcard(key){
+ chosenPostcard = key
+ document.querySelectorAll('[data-postcard]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.postcard===key))
+ drawPostcard()
+}
+function showReturnMap(){
+ closeStory()
+ if (!document.querySelector('.guidePage')) setJourneyTab(1)
+ goStop(3)
+}
+function openRememberedStory(key){
+ const bus = /^bus-([0-2])$/.exec(key)
+ const part = /^mural-(left|right|middle)$/.exec(key)
+ if (bus){
+   showBusStory(Number(bus[1]),true)
+ } else if (part){
+   showScrollStory(part[1],'',true)
+ } else if (key==='relief'){
+   showStory('《鹿王本生》数字浮雕', `<figure class="giftArt"><img src="${storyAssets.relief}" alt="鹿王本生壁画的侧光数字浮雕"></figure>
+   <div class="trailPair">${storyButton('打开互动浮雕','openGiftRelief()')}</div>`)
+ } else if (key==='tower' || key==='scroll'){
+   openRouteStory(key)
+ }
+}
+function restoreStoryLink(){
+ const key = new URLSearchParams(location.hash.slice(1)).get('story')
+ if (key) openRememberedStory(key)
+}
+async function drawPostcard(){
+ const canvas = id('storyPostcard')
+ const link = id('postcardDownload')
+ const record = activePostcard()
+ const key = record.image
+ const [title,copy,credit] = postcardScenes[key]
+ const fragments = rememberedFragments(record)
+ const fragmentList = fragments.map(([fragment,text])=>`<button onclick="openRememberedStory('${fragment}')">${text}${icon('go')}</button>`).join('')
+ html('postcardFragments',fragmentList)
+ if (id('postcardShare')) id('postcardShare').hidden = true
+ txt('postcardStatus',fragments.length?'这张明信片会带上你留过的片段。':'选一幅画面保存。车窗里选过的细节和长卷里记下的一幕也能印上去。')
+ const art = new Image()
+ art.src = storyAssets[key]
+ link.removeAttribute('href')
+ link.setAttribute('aria-disabled','true')
+ try {
+   await art.decode()
+   if (!canvas.isConnected || chosenPostcard!==key) return
+   const ctx = canvas.getContext('2d')
+   const w = canvas.width
+   const h = canvas.height
+   ctx.fillStyle = '#0a1822'
+   ctx.fillRect(0,0,w,h)
+   const ratio = Math.max(910/art.width,354/art.height)
+   const aw = art.width*ratio, ah = art.height*ratio
+   ctx.save()
+   ctx.beginPath()
+   ctx.rect(45,42,910,354)
+   ctx.clip()
+   ctx.drawImage(art,45+(910-aw)/(key==='scroll'?2.1:2),42+(354-ah)/2,aw,ah)
+   const shade = ctx.createLinearGradient(0,240,0,396)
+   shade.addColorStop(0,'#08151800')
+   shade.addColorStop(1,'#07131bcc')
+   ctx.fillStyle = shade
+   ctx.fillRect(45,42,910,354)
+   ctx.restore()
+   ctx.strokeStyle = '#d2aa6b'
+   ctx.lineWidth = 2
+   ctx.strokeRect(24,23,952,694)
+   ctx.fillStyle = '#e6be84'
+   ctx.font = '27px "Microsoft YaHei", "PingFang SC", sans-serif'
+   ctx.fillText(credit,71,373)
+   ctx.font = '600 59px "Microsoft YaHei", "PingFang SC", sans-serif'
+   ctx.fillStyle = '#f2e7da'
+   ctx.fillText(title,64,480)
+   ctx.font = '28px "Microsoft YaHei", "PingFang SC", sans-serif'
+   ctx.fillStyle = '#b2c7c8'
+   ctx.fillText(copy,68,536)
+   ctx.fillStyle = '#e1b980'
+   ctx.font = '27px "Microsoft YaHei", "PingFang SC", sans-serif'
+   fragments.forEach(([,text],i)=>ctx.fillText(text,68,584+i*36))
+   ctx.font = '20px "Microsoft YaHei", "PingFang SC", sans-serif'
+   ctx.fillText('窟行光枢 · 重温 → 我的明信片',68,679)
+   ctx.textAlign = 'right'
+   ctx.fillText('敦煌 · 莫高窟',932,679)
+   ctx.textAlign = 'left'
+   canvas.setAttribute('aria-label',['敦煌明信片预览',title,copy,...fragments.map(([,text])=>text)].join('。'))
+   canvas.toBlob(blob=>{
+     if (!blob || !canvas.isConnected || chosenPostcard!==key) return
+     if (postcardUrl) URL.revokeObjectURL(postcardUrl)
+     postcardUrl = URL.createObjectURL(blob)
+     link.href = postcardUrl
+     link.download = '敦煌明信片-'+title+'.png'
+     link.removeAttribute('aria-disabled')
+   })
+ } catch {
+   if (canvas.isConnected) txt('postcardStatus','明信片暂时无法生成，仍可返回地图查看回程。')
+ }
+}
+
+
+// Relative locations and circulation: Dunhuang Academy, /skxl/mgk.htm#guidemap.
+// The centre and grotto grounds are two independent diagrams, not a continuous road.
+let ticketKind=0, mapFocus=''
+function routeInfo(){
+ const alt=ticketKind===1
+ return [
+ [alt?'到展 2 馆检票':'到展 1 馆检票', alt?'按应急票凭证到数字展示中心展 2 馆检票，再跟随乘车标识前往接驳区。':'到数字展示中心展 1 馆检票。观影结束后，按乘车标识前往接驳区。',1,'行前清单','checklist()'],
+ ['乘区间车去窟区',alt?'从展 2 馆乘车。下车后，按现场指引前往大牌坊。':'从展 1 馆乘车。到窟区下车后，沿藏经洞博物馆一侧前往小牌坊。',3,'途中讲解','onBus(0)'],
+ [alt?'经大牌坊进入窟区':'经小牌坊进入窟区',alt?'从大牌坊进入，沿崖辨认九层楼。参观范围和顺序听从现场安排。':'从小牌坊进入，沿崖找九层楼。跟随讲解员参观，以当日开放窟号为准。',4,'按窟号预览','setJourneyTab(2)'],
+ ['去窟区回程乘车点','按返程指引经过大牌坊，过桥后前往窟区乘车点，乘区间车返回数字展示中心。',5,'回看收藏','setJourneyTab(3)']
+ ]
+}
+function mapLines(){
+ const alt=ticketKind===1
+ const lines=[
+ [alt?'M302 393H326V341':'M99 384L164 361L217 337',alt?[[326,380,-90]]:[[143,369,-19],[199,345,-25]]],
+ [alt?'M326 341H373Q385 341 385 330V256Q385 244 374 244H352':'M217 337H373Q385 337 385 325V256Q385 244 374 244H352',alt?[[385,296,-90]]:[[284,337,0],[385,296,-90]]],
+ alt?['M352 244L243 228L243 123Q243 118 233 118H139L135 110H14V158L86 157L138 166',[[295,235,188],[243,151,-90],[193,118,180],[58,110,180],[14,136,90],[85,157,0]]]:
+ ['M352 244L310 133L253 109H138V166',[[330,186,-111],[291,125,-157],[184,109,180],[138,140,90]]],
+ ['M138 166L236 172V235L352 251',[[189,169,4],[236,217,90],[292,243,8]]]
+ ]
+ if(stopIndex===3){
+   // The return vehicle uses the same schematic connection, with reversed arrows.
+   lines[1][1]=lines[1][1].map(([x,y,a])=>[x,y,a+180])
+ }
+ const colors=['#73fcf2','#fff6da','#73fcf2','#ffce7d']
+ return lines.map(([line,arrows],i)=>{
+ const active=stopIndex===i, dash=i===1?' stroke-dasharray="4 6"':''
+ return `<g class="leg${i}" opacity="${active||stopIndex===0?1:.72}">
+ <path d="${line}" stroke="#062127" stroke-width="${active?8:6}" opacity=".87"/>
+ <path d="${line}" stroke="${colors[i]}" stroke-width="${active?4:2.6}"${dash}/>
+ ${arrows.map(([x,y,a])=>`<path d="M-5-5L5 0L-5 5Z" fill="${colors[i]}" stroke="#0a222a" stroke-width="1" transform="translate(${x} ${y}) rotate(${a})"/>`).join('')}
+ </g>`
+ }).join('')
+}
+function mapLandmarks(){
+ const alt=ticketKind===1
+ const marks=[
+ ['tower','九层楼',79,70,2],['smallGate','小牌坊',240,67,2],['museum','藏经洞博物馆',338,104,alt?2:1],
+ ['gate','大牌坊',183,199,alt?2:3],['return','窟区乘车点',306,278,3],
+ ['start',alt?'展 2 馆检票':'展 1 馆检票',alt?243:92,390,0],['bus','乘车',alt?355:217,alt?365:363,1]
+ ]
+ return marks.map(([key,t,x,y,i])=>`<button class="waymark" id="mark-${key}" aria-pressed="${mapFocus===key||(!mapFocus&&['start','bus','tower','return'][stopIndex]===key)}" style="left:${x/4}%;top:${y/4.2}%" onclick="goStop(${i},'${key}')"><span>${['bus','return'].includes(key)?icon('bus'):key==='tower'?icon('tower'):''}${t}</span></button>`).join('')
+}
+function sceneOverlay(){
+ const alt=ticketKind===1
+ const [x,y]=alt?[302,393]:[99,384], bx=alt?326:217
+ return `<svg class="routeOverlay" aria-hidden="true" viewBox="0 0 400 420">
+ <path stroke="#bce9f27a" stroke-dasharray="2 4" d="M0 302H400"/>
+ ${mapLines()}
+ <g stroke="#0c2532" stroke-width="2.5" fill="#79ffef">
+ <circle cx="${x}" cy="${y}" r="6"/><circle cx="${bx}" cy="${alt?341:337}" r="6"/>
+ <circle cx="138" cy="109" r="5"/><circle cx="352" cy="247" r="7" fill="#ffce7d"/>
+ </g></svg>
+ <b class="siteName">莫高窟窟区</b><b class="siteName centre">数字展示中心</b>
+ ${mapLandmarks()}`
+}
+function travelCard(){
+ let [t,p,,action,fn]=routeInfo()[stopIndex]
+ if(mapFocus==='tower'){
+ t='九层楼 · 第 96 窟';p='在窟外抬头看一眼，哪些屋檐从崖壁伸了出来？';action='展开九层楼';fn='exploreModel(1)'
+ }else if(mapFocus==='smallGate'){
+ t='小牌坊';p=ticketKind?'应急票路线经大牌坊进入窟区。小牌坊是常规票路线上的地标。':'由藏经洞博物馆一侧到小牌坊，再沿崖前往九层楼方向。'
+ }else if(mapFocus==='museum'){
+ t='藏经洞博物馆';p=ticketKind?'这里是常规票入窟途中的地标。持应急票请按大牌坊方向的现场指引行走。':'在窟区下车后，沿藏经洞博物馆一侧走向小牌坊，再跟随讲解员入窟。'
+ }else if(mapFocus==='gate'){
+ t='大牌坊';p=ticketKind?'从乘车点过桥，经大牌坊进入窟区。回程再经大牌坊，过桥乘车。':'看到大牌坊后，按返程指引过桥，前往窟区乘车点。'
+ }
+ return `<div><small>${mapFocus && !['start','bus','return'].includes(mapFocus) ? '地图地标' : '这一站怎么走'}</small><h2>${t}</h2></div>${link(action,fn)}<p>${p}</p><div class="routeActions">${routeActions()}</div><div id="stationPrompt">${stationPrompt()}</div>`
+}
+function mapPage(){
+ mapFocus=''
+ return `<div class="jpage guidePage">
+ <div class="pageTitle"><h1>参观路线</h1><div class="ticketSelect" role="group" aria-label="按票种查看路线">${['常规票','应急票'].map((t,i)=>`<button onclick="switchRoute(${i})" aria-pressed="${ticketKind===i}">${t}</button>`).join('')}</div></div>
+ <div class="legSelect" role="group" aria-label="参观阶段">${['检票','接驳','入窟','回程'].map((t,i)=>`<button aria-pressed="${stopIndex===i}" onclick="goStop(${i})"><i>${num(i+1)}</i>${t}</button>`).join('')}</div>
+ <div class="stopCard">${travelCard()}</div>
+ <span id="routeLive" class="sr-status" role="status"></span>
+ <section class="atlas" aria-label="莫高窟场景导览示意图">
+ <div class="mapWindow" tabindex="0" aria-label="放大后可滑动查看地图"><div class="mapArt"><div id="mapOverlay">${sceneOverlay()}</div></div></div>
+ <button class="zoomRoute" aria-label="放大地图" onclick="zoomRoute()" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15"/></svg></button>
+ <div class="mapKey"><span>去程</span><span>回程</span><span>接驳</span><em>示意图 · 无定位</em></div></section>
+ <div id="routeStorySpot">${routeStoryCard()}</div>
+ <div class="sec routeServiceHead"><h2>沿途服务</h2>${link('更多服务','setJourneyTab(4)')}</div><div class="quick">${['卫生间','饮水','休息','求助'].map((t,i)=>'<button onclick="facility('+i+')">'+icon(facilities[i][0])+t+'</button>').join('')}</div>
+ <div class="routeFoot"><p class="fine">依据<a href="https://www.dha.ac.cn/skxl/mgk.htm#guidemap" target="_blank" rel="noopener">敦煌研究院导览图 ↗</a>绘制，以现场指引为准。</p>${link('打开故事册','openTrailNotebook()')}</div></div>`
+}
+function updateMap(){
+ const focus=document.activeElement?.id
+ html('mapOverlay',sceneOverlay())
+ if(focus?.startsWith('mark-'))id(focus)?.focus({preventScroll:true})
+ document.querySelectorAll('.ticketSelect button').forEach((el,i)=>el.setAttribute('aria-pressed',i===ticketKind))
+ document.querySelectorAll('.legSelect button').forEach((el,i)=>el.setAttribute('aria-pressed',i===stopIndex))
+ document.querySelector('.guidePage .stopCard').innerHTML=travelCard()
+ html('routeStorySpot',routeStoryCard())
+}
+function switchRoute(i){
+ if(i===ticketKind)return
+ ticketKind=i;mapFocus='';updateMap();centerMap()
+}
+function goStop(i,key=''){
+ stopIndex=i;stageIndex=routeInfo()[i][2];mapFocus=key;updateMap()
+ if(!key)centerMap()
+ if (!key && id('journeyBody').scrollTop > 0) id('journeyBody').scrollTop = 0
+ const headline = document.querySelector('.stopCard h2')
+ txt('routeLive', headline.textContent)
+ if (key && document.activeElement?.id === 'mark-'+key) {
+   headline.tabIndex = -1
+   headline.focus({preventScroll:true})
+   id('journeyBody').scrollTop = 0
+ }
+}
+function centerMap(){
+ const el=document.querySelector('.mapWindow')
+ const [x,y]=[[ticketKind ? .79 : .25,.92],[ticketKind ? .82 : .56,.84],[.345,.23],[.76,.54]][stopIndex]
+ el.scrollLeft=x*el.scrollWidth-el.clientWidth/2;el.scrollTop=y*el.scrollHeight-el.clientHeight/2
+}
+function zoomRoute(){
+ const zoom=document.querySelector('.atlas').classList.toggle('zoomed'),btn=document.querySelector('.zoomRoute')
+ btn.setAttribute('aria-pressed',zoom);btn.setAttribute('aria-label',zoom?'缩回地图':'放大地图')
+ btn.querySelector('path').setAttribute('d',zoom?'M4 9H9V4M15 4V9H20M4 15H9V20M15 20V15H20':'M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15')
+ centerMap()
+}
+
+function digitalLab(){
+ stop()
+ const cards=[[2,'96','楼阁展开','结构','96_0'],[0,'257','鹿王浮雕','浮雕','257_2'],[1,'85','壁画层析','拆层','85east'],[3,'130','南大像','视差','130_1'],[4,'158','涅槃窟','空间','158_0'],[7,'285','禅窟','平面','c285_8'],[5,'427','千佛','阵列','427_5'],[6,'16','甬道','动线','16_4'],[8,'196','中心佛坛','动线','196_2']]
+ html('journeyBody','<section class="labPage"><header class="labHead"><button onclick="exitLab()">← 今日</button><span>数字实验室</span><i>9 窟 / 1 个总览</i></header><button class="labWhole" onclick="openLabModel()"><img src="'+modelPics.site+'" alt=""><span>全崖模型</span><i>山体 · 栈道 · 九层楼　↗</i></button><div class="labFilm"><video id="labFilm" muted playsinline loop autoplay preload="metadata" poster="'+modelPics.site+'"><source src="'+modelMovie+'" type="video/mp4"></video><span>拖动屋檐，显露北大像</span><button onclick="toggleLabFilm()" id="labFilmToggle" aria-label="暂停动画">Ⅱ</button></div><div class="labContent"><div class="labTitle"><h1>选洞窟</h1><span>图像 · 浮雕 · 结构</span></div><div class="labGrid">'+cards.map(([i,n,title,type,photo],j)=>'<button class="labTile labTile--'+['structure','relief','layers','perspective','space','plan','pattern','route','route'][j]+'" '+(j===0?'data-lab-mode="structure"':'')+' onclick="launchLab('+i+')"><img src="'+getPhoto(photo)+'" alt=""><span class="labTileNo">'+n+'</span><b>'+title+'</b><i>'+type+'　↗</i></button>').join('')+'</div><p class="labFoot">互动演绎辅助观察　·　实物照片在「窟览」</p></div></section>')
+ id('journey').hidden=false
+ id('journeyBody').scrollTop=0
+ id('labFilm').play().catch(()=>{txt('labFilmToggle','播放');id('labFilmToggle').setAttribute('aria-label','播放动画')})
+}
+function openLabModel(){labModelReturn=true;exploreModel(0)}
+function backFromLabModel(){labModelReturn=false;digitalLab()}
+function exitLab(){originLab=false;labModelReturn=false;setJourneyTab(0)}
+  function launchLab(i){originLab=true;ci=i;idx=step=0;mode=0;closePanel();loadScene();change(3)}
+  function toggleLabFilm(){const v=id('labFilm');if(!v)return;if(v.paused){v.play();txt('labFilmToggle','Ⅱ');id('labFilmToggle').setAttribute('aria-label','暂停动画')}else{v.pause();txt('labFilmToggle','播放');id('labFilmToggle').setAttribute('aria-label','播放动画')}}
+function cavePage(){
+ let list=[order,[2,7,8],[0,1,5,6],[3,4,2]][filterBy]
+ return '<div class="jpage">'+title('洞窟图录','9 窟实拍 · 开放以现场为准')+'<div class="filters">'+['全部','建筑','壁画','造像'].map((t,i)=>'<button aria-pressed="'+(i===filterBy)+'" onclick="filterBy='+i+';renderJourney()">'+t+'</button>').join('')+'</div><div class="folio">'+list.map(albumTile).join('')+'</div></div>'
+}
+function collectionPage(){
+ let nums=[...new Set(archive.map(a=>caves[a[0]][0]))]
+ return '<div class="jpage">'+title('我的重温','保存在本机')+'<div class="memo"><small>敦煌 · 莫高窟</small><h2>洞窟行记</h2><p>看过 '+nums.length+' 窟　收藏 '+saved.length+' 处</p></div><div id="storyCollection">'+memoryCard()+'</div>'+section('我的收藏')+(saved.length?recs(saved,1):'<p class="fine">打开实拍照片，点右上角收藏，留下喜欢的画面。</p>'+link('去挑一座洞窟','setJourneyTab(2)'))+section('最近看过')+(archive.length?recs(archive,0):'<p class="fine">打开洞窟细看后，就能从这里继续。</p>')+'<p class="fine">最近 36 条记录保存在当前浏览器。清理本机数据可能会移除记录。</p></div>'
+}
+function servicePage(){
+ return '<div class="jpage">'+title('现场服务','未接入实时设施信息')+'<button class="help" onclick="facility(3)">'+icon('aid')+'紧急求助'+icon('go')+'</button>'+[0,1,2,4,5].map(i=>'<button class="serviceRow" onclick="facility('+i+')">'+icon(facilities[i][0])+facilities[i][1]+icon('go')+'</button>').join('')+section('故事设置')+storySettings()+section('阅读设置')+'<button class="jtype" aria-pressed="'+large+'" onclick="toggleTypeSize()">较大字号<i></i></button><p class="fine">行程与讲解正文支持放大。九窟资料和动画可离线查看，原始资料链接需联网。</p></div>'
+}
+function sheet(t,body){
+ id('sheet').classList.remove('trailSheet')
+ id('sheetIn').innerHTML='<div class="row"><h2 id="sheetTitle">'+t+'</h2><button aria-label="关闭" onclick="document.querySelector(\'#sheet\').close()">'+icon('close')+'</button></div>'+body
+ if(!id('sheet').open)id('sheet').showModal()
+}
+function facility(i){let [ic,t,p]=facilities[i];sheet(t,'<p>'+p+'</p><p class="fine">演示版暂无设施坐标和实时运营信息。</p>'+(i===4?'<button class="solid" onclick="document.querySelector(\'#sheet\').close();setJourneyTab(1);goStop(3)">查看回程环节</button>':''))}
+function checklist(){
+ sheet('行前准备',['核对预约日期与入场时段','确认预约凭证上的集合地点','备好入场凭证和所需证件'].map((s,i)=>'<label><input type="checkbox" '+(checks[i]?'checked':'')+' onchange="markCheck('+i+',this.checked)">'+s+'</label>').join('')+'<button class="solid" onclick="document.querySelector(\'#sheet\').close();pickStage(1);setJourneyTab(0)">前往下一步'+icon('next')+'</button>')
+}
+function markCheck(i,b){checks[i]=b;try{localStorage.setItem('kujian3check',JSON.stringify(checks))}catch{}}
+let speech=null
+function quiet(){if(speech){speech.onend=null;speech.onerror=null;window.speechSynthesis.cancel();speech=null}}
+function onBus(i){
+ quiet();lessonIndex=i
+ let [t,p]=[['崖壁上的洞口','从远处看，先找崖面上成行的洞口。再看沿崖延伸的栈道，它把不同高度的洞窟连接起来。'],['层檐后的大佛','看见红色的九层楼了吗？木构楼阁后面是第九十六窟。想象把一层层屋檐移开，就能看到依崖而坐的弥勒大佛。'],['寻找白鹿','在第二百五十七窟西壁，画师把不同时刻画在同一面墙上。沿着画面寻找反复出现的白鹿，就能跟着鹿王的脚步读故事。']][i]
+ sheet('途中讲解　'+num(i+1)+' / 03','<div class="busPic" '+(i?'style="background-image:url('+pics[i===1?'96_0':'257_2'][0]+')"':'')+'></div><h3>'+t+'</h3><p id="subtitle">'+p+'</p><div class="speech"><button id="say" onclick="readAloud()">'+icon('audio')+'朗读</button><button onclick="onBus('+(i+1)%3+')">'+(i===2?'从头看':'下一段')+icon('next')+'</button></div><p class="fine" id="speechNote">使用设备中文语音，未安装时可阅读字幕。</p>')
+}
+function readAloud(){
+ let btn=id('say')
+ if(speech){quiet();btn.textContent='重新朗读';return}
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){txt('speechNote','设备不支持朗读，请阅读字幕。');return}
+ let u=speech=new SpeechSynthesisUtterance(id('subtitle').textContent);u.lang='zh-CN';u.rate=.88;btn.textContent='停止朗读'
+ u.onend=u.onerror=e=>{if(speech!==u)return;speech=null;btn.textContent='重新朗读';if(e.type==='error')txt('speechNote','当前语音不可用，请阅读字幕。')}
+ window.speechSynthesis.speak(u)
+}
+function renderJourney(y=0){
+ stop();panel.hidden=true;id('journey').hidden=false
+ html('journeyNav',navItems.map(([t,ic],i)=>'<button data-jtab="'+i+'" aria-current="'+(journeyTab===i?'page':'false')+'">'+icon(ic)+t+'</button>').join(''))
+ html('journeyBody',[todayPage,mapPage,cavePage,collectionPage,servicePage][journeyTab]())
+ id('journeyBody').scrollTop=y
+}
+function setJourneyTab(i){journeyTab=i;if(i===1)stopIndex=[0,0,0,1,2,3][stageIndex];renderJourney()}
+function pickStage(i){stageIndex=i;if(journeyTab===0)html('journeyTicket',stageMarkup())}
+function tripContinue(){[checklist,()=>setJourneyTab(1),()=>openCavePreview(2),()=>onBus(0),()=>setJourneyTab(2),()=>setJourneyTab(3)][stageIndex]()}
+function openCavePreview(i){showAlbum(i)}
+function toggleTypeSize(){
+ large=!large;document.documentElement.classList.toggle('type-large',large);document.querySelector('.jtype')?.setAttribute('aria-pressed',large)
+ try{localStorage.setItem('kujian3type',JSON.stringify([large]))}catch{}
+}
+document.documentElement.classList.toggle('type-large',large)
+document.querySelector('.jbrand').innerHTML=icon('tower')+'窟行光枢'
+document.querySelector('.jbrand').onclick=e=>{e.preventDefault();setJourneyTab(0)}
+id('sheet').onclose=()=>{
+ quiet()
+ if (document.activeElement?.closest('.routeNotice')){
+   document.querySelector('.routeArrived')?.focus({preventScroll:true})
+   html('stationPrompt', stationPrompt())
+ }
+ if (postcardUrl && !id('sheet').open) {
+   URL.revokeObjectURL(postcardUrl)
+   postcardUrl = ''
+ }
+}
+id('journeyNav').onclick=e=>{let b=e.target.closest('[data-jtab]');if(b)setJourneyTab(+b.dataset.jtab)}
+renderJourney()
+restoreStoryLink()
+window.addEventListener('hashchange', restoreStoryLink)
+
+</script></html>
+
+
